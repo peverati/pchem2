@@ -4,39 +4,40 @@ aliases:
 ---
 
 # The Hydrogen Atom {#sec-Hydrogen}
+
 The hydrogen atom, one proton and one electron, is the most important system in this book: it is the only atom for which we can solve the TISEq exactly, and its solutions, the hydrogen orbitals, are the building blocks that we will use for every other atom and molecule. Since the proton is about $1{,}836$ times heavier than the electron, we can place it at the origin and think of the electron as moving around it (strictly speaking, the mass that enters the equations is the reduced mass of the two particles, $\mu$, which is almost exactly the mass of the electron).
 
-The potential energy is the Coulomb attraction between the electron and the proton (@eq-coulomb6 in @sec-Classical):
+The potential energy is the spherically symmetric Coulomb attraction between the electron and proton (@eq-coulomb6 in @sec-Classical):
 
 $$
 V(r) = - \frac{e^2}{4 \pi \varepsilon_0 r},
 $$ {#eq-HA1}
 
-which depends only on the distance $r$ between the two particles. The kinetic energy operator is the three-dimensional version of the one that we used for the particle in a box:
+which depends solely on the electron–proton separation $r$. The three-dimensional kinetic energy operator extends our particle-in-a-box expression to all three Cartesian axes:
 
 $$
 K = - \frac{\hbar^2}{2 \mu} \nabla^2,
 $$ {#eq-HA2}
 
-where the *Laplacian*, $\nabla^2=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}$, simply adds up the second derivatives along the three directions of space. The TISEq for the hydrogen atom is therefore:
+where the *Laplacian* $\nabla^2 = \frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}$ sums the second spatial derivatives. The hydrogen-atom TISEq is therefore:
 
 $$
 \left(-\frac{\hbar^{2}}{2\mu}\nabla^{2}-\frac{e^{2}}{4\pi\varepsilon_{0}r}\right)\psi =E\psi.
 $$ {#eq-HA2b}
 
-Since the potential depends only on $r$, it is much easier to work in spherical coordinates, $(r,\theta,\phi)$, where the Laplacian becomes (@sec-MathCoordinates):
+Because $V(r)$ depends only on $r$, spherical coordinates $(r, \theta, \phi)$ are the natural choice. Rewriting the Laplacian in spherical coordinates (@sec-MathCoordinates) gives:
 
 $$
 -\frac{\hbar^{2}}{2\mu}\left[\frac{1}{r^{2}}\frac{\partial}{\partial r}\left(r^{2}\frac{\partial \psi }{\partial r}\right)+\frac{1}{r^{2}\sin \theta }\frac{\partial }{\partial \theta }\left(\sin \theta \frac{\partial \psi }{\partial \theta }\right)+\frac{1}{r^{2}\sin ^{2}\theta }\frac{\partial ^{2}\psi }{\partial \phi ^{2}}\right]-\frac{e^{2}}{4\pi \varepsilon _{0}r}\psi =E\psi.
 $$ {#eq-HA3}
 
-This equation looks scary, but we have already met most of it. The terms with $\theta$ and $\phi$ are exactly the ones of the particle on a sphere, @eq-RR1 in @sec-Models, and the potential does not depend on the angles at all. This means that we can write the wave function as a product of a *radial* part, which depends only on $r$, and an *angular* part, which is a spherical harmonic:
+Despite its length, most of @eq-HA3 is already familiar: the terms in $\theta$ and $\phi$ match the particle-on-a-sphere equation (@eq-RR1 in @sec-Models), and $V(r)$ has no angular dependence. Separation of variables therefore splits the wave function into a *radial* factor depending only on $r$ and an *angular* factor given by a spherical harmonic:
 
 $$
 \psi_{n\ell m_{\ell}}(r,\theta,\phi) = R_{n\ell}(r)\,Y_{\ell}^{m_{\ell}}(\theta,\phi).
 $$ {#eq-HA6}
 
-The angular part is already solved: it is the same for every potential that depends only on $r$. All the physics that is specific to the hydrogen atom is in the radial part, which obeys the *radial equation*:
+Because the angular part is identical for any central potential $V(r)$, all physics specific to the Coulomb interaction resides in the *radial equation*:
 
 $$
 - \frac{\hbar^2}{2 \mu r^2} \frac{d}{dr} \left( r^2 \frac{dR}{dr}
@@ -45,87 +46,80 @@ $$ {#eq-HA4}
 
 Notice the extra term $\frac{\hbar^2 \ell(\ell+1)}{2 \mu r^2}$, which acts as an additional, repulsive potential energy. It is the rotational energy of the electron, $L^2/2I$ with $I=\mu r^2$ (@sec-Operators), and it pushes electrons with larger angular momentum away from the nucleus. Its solutions are a decaying exponential multiplied by a polynomial in $r$, which we will look at in a moment.
 
-The solutions are labeled by three quantum numbers, one for each dimension of space:
+Because the electron moves in three dimensions, each eigenstate is labeled by three quantum numbers:
 
-- $n=1,2,3,\ldots$, the **principal quantum number**, which comes from the radial equation and fixes the energy;
-- $\ell =0,1,2,\ldots ,n-1$, the **angular momentum quantum number**;
-- $m_{\ell}=-\ell ,\ldots ,+\ell$, the **magnetic quantum number**.
+- $n = 1, 2, 3, \ldots$, the **principal quantum number**, emerging from the radial equation and determining the energy;
+- $\ell = 0, 1, 2, \ldots, n - 1$, the **angular momentum quantum number**;
+- $m_\ell = -\ell, \ldots, +\ell$, the **magnetic quantum number**.
 
 The functions $\psi_{n\ell m_\ell}$ are the **hydrogen atom orbitals** that you first encountered in general chemistry. Notice that an orbital is, by definition, a wave function that describes *one* electron, and that, as for the particle on a ring and on a sphere, it is in general a complex function.
 
-The energies are:
+The allowed energy eigenvalues are:
 
 $$
 E_n = - \frac{1}{n^2}\frac{e^2}{8 \pi \varepsilon_0 a_0} \quad (n=1,2,3,\ldots),
 $$ {#eq-HA7}
 
-where $a_0 = \frac{\varepsilon_0 h^2}{\pi \mu e^2} \approx 0.529\,\text{Å}$ is the *Bohr radius*, the same length that we found with the Bohr model in @sec-Motivation. The energy depends only on $n$, and not on $\ell$ and $m_\ell$: all the orbitals with the same $n$ have the same energy. Some of this degeneracy comes from the rotational symmetry of the atom (the energy cannot depend on $m_\ell$), and some from a special property of the $1/r$ potential (the energy does not depend on $\ell$ either), as we discussed in @sec-CommutingH. So, for example:
-
-- In the hydrogen atom, the $2s$ and $2p$ orbitals have the same energy.
-
-This is often a surprise for students, since general chemistry textbooks usually show the $2s$ orbital below the $2p$. That splitting, however, only exists in atoms with more than one electron, as we will see in @sec-Atoms. (Very precise experiments show a tiny difference between $2s$ and $2p$ even in hydrogen, called the *Lamb shift*, but it comes from effects beyond the Schrödinger equation, it is less than a millionth of the energy of the level, and it has nothing to do with the splitting of general chemistry.) The energy levels of the hydrogen atom are plotted in @fig-fig0c5.
+where $a_0 = \frac{\varepsilon_0 h^2}{\pi \mu e^2} \approx 0.529\,\text{Å}$ is the *Bohr radius* from @sec-Motivation. Crucially, $E_n$ depends only on $n$, not on $\ell$ or $m_\ell$: all $n^2$ orbitals sharing a given $n$ are degenerate. Independence of $m_\ell$ follows from spherical symmetry, whereas independence of $\ell$ is a special consequence of the exact $1/r$ Coulomb potential (@sec-CommutingH). In particular, *the $2s$ and $2p$ orbitals of the hydrogen atom have the exact same energy*. This often surprises students accustomed to general chemistry diagrams placing $2s$ below $2p$; as we will see in @sec-Atoms, that splitting arises strictly from electron–electron repulsion in multi-electron atoms. (High-precision spectroscopy detects a minute $2s$–$2p$ shift in hydrogen called the *Lamb shift*, roughly one part in a million, arising from quantum electrodynamics beyond the Schrödinger equation and unrelated to multi-electron splitting.) @Fig-fig0c5 maps out the first five energy levels and their degeneracies.
 
 ![Energy level diagram and degeneracy pattern for the first five levels of the hydrogen atom, with energies in atomic units (see the next section).](img/H_levels.png){#fig-fig0c5 fig-alt="Energy level diagram of the hydrogen atom for n equals 1 to 5, with levels getting closer together as n increases towards the ionization limit at zero, and each level split into its degenerate orbitals." width="90%"}
 
-
-
 ## Atomic Units {#sec-AtomicUnits}
-The hydrogen atom energies in @eq-HA7 contain a combination of fundamental constants, $\frac{e^2}{4\pi\varepsilon_0 a_0}$, that will appear over and over again whenever we deal with electrons in atoms and molecules. Writing $\hbar$, $m_e$, $e$, and $4\pi\varepsilon_0$ in every equation quickly becomes tedious, and the numbers that come out (energies of the order of $10^{-18}\;\text{J}$, distances of the order of $10^{-11}\;\text{m}$) are inconvenient. For this reason, chemists and physicists who work with atoms and molecules use a set of units tailored to them, called **atomic units (a.u.)**. Atomic units are built by choosing the units of mass, charge, angular momentum, and permittivity so that:
+
+The cluster of fundamental constants $\frac{e^2}{4\pi\varepsilon_0 a_0}$ in @eq-HA7 recurs throughout atomic and molecular quantum mechanics, and carrying SI factors produces awkward powers of ten ($10^{-18}\;\text{J}$, $10^{-11}\;\text{m}$). Quantum chemists and atomic physicists therefore work in **atomic units (a.u.)**, defined by setting the electron's fundamental constants to unity:
 
 $$
 \hbar = m_e = e = 4\pi\varepsilon_0 = 1.
 $$ {#eq-au0}
 
-With this choice, the constants simply disappear from the equations. The unit of length becomes the Bohr radius, $a_0$, and the unit of energy, called the **hartree** ($E_h$), is twice the ionization energy of the hydrogen atom:
+With this convention, the fundamental constants vanish from the equations. The unit of length is the Bohr radius $a_0$ (one *bohr*), and the unit of energy is the **hartree** ($E_h$), equal to twice the ionization energy of hydrogen:
 
 $$
 1\,E_h = \frac{e^2}{4\pi\varepsilon_0 a_0} = 27.211\text{ eV} = 2{,}625.5\text{ kJ/mol}, \qquad 1\,a_0 = 0.529\,\text{Å}.
 $$ {#eq-aunits}
 
-In atomic units, the energy levels of the hydrogen atom, @eq-HA7, take the very simple form:
+In atomic units, @eq-HA7 simplifies to:
 
 $$
 E_n = -\frac{1}{2n^2}\;E_h,
 $$ {#eq-HA7au}
 
-so the ground state is at $-\frac{1}{2}\,E_h$ ($-13.6\;\text{eV}$, the value that we found with the Bohr model in @sec-Motivation), the first excited level at $-\frac{1}{8}\,E_h$, and so on, as shown in @fig-fig0c5. Similarly, the Hamiltonian of the hydrogen atom becomes $\hat{H}=-\frac{1}{2}\nabla^2-\frac{1}{r}$, and the radial wave functions in the next section, which we write in terms of $r/a_0$, are already in atomic units. In the rest of this textbook we will often report energies in hartrees and distances in bohrs ($a_0$), together with their values in more familiar units. Atomic units are also the units used internally by all quantum chemistry programs.
+placing the ground state at $-\frac{1}{2}\,E_h$ ($-13.6\;\text{eV}$, matching @sec-Motivation), the first excited level at $-\frac{1}{8}\,E_h$, and so on (@fig-fig0c5). The hydrogen Hamiltonian likewise reduces to $\hat{H} = -\frac{1}{2}\nabla^2 - \frac{1}{r}$, and the radial functions below (written in terms of $r/a_0$) are naturally expressed in atomic units. Throughout the rest of this book we will frequently state energies in hartrees and distances in bohrs alongside more familiar units, matching the internal convention of quantum chemistry software.
 
 ::: {#tip-the-red-line-of-hydrogen .callout-tip collapse="true" icon="false"}
 ## The red line of hydrogen
 
-What is the wavelength of the light emitted when a hydrogen atom goes from $n=3$ to $n=2$?
+Find the wavelength of the photon emitted when a hydrogen atom relaxes from $n = 3$ to $n = 2$.
 
-**Step 1: energy difference in atomic units.** Using @eq-HA7au:
-
-$$
-\Delta E=E_3-E_2=-\frac{1}{18}\,E_h-\left(-\frac{1}{8}\,E_h\right)=\frac{5}{72}\,E_h=0.0694\,E_h.
-$$
-
-**Step 2: convert to familiar units.** $0.0694\,E_h\times27.211\;\text{eV}/E_h=1.89\;\text{eV}$, or $0.0694\times2625.5=182\;\text{kJ/mol}$.
-
-**Step 3: wavelength.** $\Delta E=0.0694\times4.360\times10^{-18}\;\text{J}=3.03\times10^{-19}\;\text{J}$, so:
+*Solution:* From @eq-HA7au, the energy difference in atomic units is:
 
 $$
-\lambda=\frac{hc}{\Delta E}=\frac{(6.626\times10^{-34}\;\text{J s})(2.998\times10^{8}\;\text{m/s})}{3.03\times10^{-19}\;\text{J}}=656\;\text{nm}.
+\Delta E=E_3-E_2=-\frac{1}{18}\,E_h-\left(-\frac{1}{8}\,E_h\right)=\frac{5}{72}\,E_h=0.0694\,E_h,
 $$
 
-This is the red line of the Balmer series, the brightest line in the visible spectrum of hydrogen (@sec-Motivation).
+which equals $0.0694 \times 27.211\;\text{eV} = 1.89\;\text{eV}$ ($182\;\text{kJ/mol}$, or $3.03 \times 10^{-19}\;\text{J}$ per photon using $1\,E_h = 4.360 \times 10^{-18}\;\text{J}$). The emitted wavelength is therefore:
+
+$$
+\lambda=\frac{hc}{\Delta E}=\frac{(6.626\times10^{-34}\;\text{J s})(2.998\times10^{8}\;\text{m/s})}{3.03\times10^{-19}\;\text{J}}=656\;\text{nm},
+$$
+
+reproducing the red Balmer line of hydrogen (@sec-Motivation).
 :::
 
 ## The Radial Wave Functions
 
-The radial wave functions for the first three energy levels are listed in the box below. They all have the same structure: a polynomial in $r$ multiplied by a decaying exponential, $e^{-r/na_0}$. The exponential makes sure that the wave function goes to zero far from the nucleus, and it decays more slowly for larger $n$, so orbitals with larger $n$ extend farther out. The polynomial is responsible for the nodes.
+Every radial eigenfunction $R_{n\ell}(r)$ shares the same form: a polynomial in $r$ multiplied by a decaying exponential $e^{-r/na_0}$. The exponential ensures normalizability at large $r$ and decays more slowly as $n$ increases, causing higher-$n$ orbitals to extend farther from the nucleus, while the polynomial generates the radial nodes. The explicit forms for $n = 1, 2, 3$ are collected below.
 
 ::: {.callout-note collapse="true" icon="false"}
 ## Details: the radial wave functions
 
-For any $n$ and $\ell$, the radial functions can be written as:
+For general $n$ and $\ell$, the normalized radial wave functions are:
 
 $$
 R_{n\ell}(r) = - \left[ \frac{(n - \ell - 1)!}{2n[(n+\ell)!]^3} \right]^{1/2}\left(\frac{2}{na_0}\right)^{\ell+3/2}r^{\ell} e^{-r/na_0} L_{n+\ell}^{2\ell+1}\left( \frac{2r}{n a_0} \right),
 $$ {#eq-HA5}
 
-where $L_{n+\ell}^{2\ell+1}$ are polynomials called *associated Laguerre polynomials*. Working out these polynomials and the normalization constants for the first three energy levels, $n=1,2,3$, gives (the overall sign, which has no physical meaning, has been chosen to make each function positive near the nucleus):
+where $L_{n+\ell}^{2\ell+1}$ are the *associated Laguerre polynomials*. Evaluating these expressions for $n = 1, 2, 3$ (choosing the overall phase convention so each function is positive near the nucleus) yields:
 
 $$
 \begin{aligned}
@@ -139,22 +133,17 @@ R_{32}(r) &= \frac{4}{81\sqrt{30}}\left(\frac{1}{a_0}\right)^{3/2} \left(\frac{r
 $$
 :::
 
-The radial wave functions are plotted in @fig-fig1c5. Let's look at them:
-
-1. **Nodes.** $R_{10}$ ($1s$) is always positive. $R_{20}$ ($2s$) changes sign at $r=2a_0$, where the polynomial $2-r/a_0$ is zero: this is a *radial node*, a sphere around the nucleus on which the wave function is zero. As for the particle in a box, higher energy means more nodes. In general, $R_{n\ell}$ has $n-\ell-1$ radial nodes.
-2. **The nucleus.** The $s$ functions are largest at the nucleus, while all the others start at zero, because of the factor $r^\ell$: the rotational term in @eq-HA4 keeps electrons with angular momentum away from the nucleus.
-3. **Angular nodes.** The radial nodes are not the only ones. The angular part, $Y_\ell^{m_\ell}$, adds $\ell$ more (@sec-Models), so that, as for all the other systems we have studied, the total number of nodes grows with the energy: $(n-\ell-1)+\ell=n-1$. For example, $2s$ has one radial node and no angular nodes, $2p$ has no radial nodes and one angular node, and $3d$ has two angular nodes. (As we saw for the particle on a sphere, the angular nodes are those of the real orbitals that we will meet below.)
+@Fig-fig1c5 plots these six radial functions. While $R_{10}$ ($1s$) stays positive everywhere, $R_{20}$ ($2s$) changes sign at $r = 2a_0$, forming a spherical *radial node* centered on the nucleus. In general, $R_{n\ell}(r)$ has $n - \ell - 1$ radial nodes. Combining these with the $\ell$ angular nodes contributed by the spherical harmonic $Y_\ell^{m_\ell}$ (@sec-Models; seen directly in the real orbitals below) gives a total of $(n - \ell - 1) + \ell = n - 1$ nodes—once again increasing strictly with energy. For instance, $2s$ has one radial node and zero angular nodes, $2p$ has zero radial nodes and one angular node, and $3d$ has two angular nodes. Notice also their behavior at $r = 0$: only the $s$ orbitals ($\ell = 0$) are nonzero at the nucleus, whereas all orbitals with $\ell \ge 1$ vanish there due to the $r^\ell$ factor imposed by the centrifugal barrier in @eq-HA4.
 
 ![The radial wave functions of the hydrogen atom orbitals in the first three energy levels. The radial nodes are highlighted with purple dots.](img/H_r.png){#fig-fig1c5 fig-alt="Radial wave functions of the 1s, 2s, 2p, 3s, 3p, and 3d orbitals of hydrogen versus distance from the nucleus, with radial nodes marked as dots." width="90%"}
 
-
-How likely is the electron to be found at a certain distance from the nucleus? To answer this question, we need to add up the probability over all the points at distance $r$, which form a thin spherical shell. The volume of the shell, $4\pi r^2 dr$, grows with $r$, and this gives the **radial probability distribution**:
+To find the probability of locating the electron at distance $r$ regardless of direction, we integrate $|\psi|^2$ over a thin spherical shell of radius $r$ and thickness $dr$, whose volume is $4\pi r^2\,dr$. Since the spherical harmonics are already normalized over all angles (absorbing the $4\pi$), this yields the **radial probability distribution**:
 
 $$
 P(r) = r^2 |R_{n\ell}(r)|^2,
 $$ {#eq-HA8}
 
-(the factor $4\pi$ is taken care of by the normalization of the spherical harmonics). $P(r)\,dr$ is the probability of finding the electron between $r$ and $r+dr$, whatever the direction, and it is plotted in @fig-fig2c5.
+where $P(r)\,dr$ is the probability of finding the electron between $r$ and $r + dr$ (@fig-fig2c5).
 
 ![The radial probability functions of the hydrogen atom orbitals in the first three energy levels. The radial nodes are highlighted with purple dots.](img/H_rpf.png){#fig-fig2c5 fig-alt="Radial probability distributions of the 1s, 2s, 2p, 3s, 3p, and 3d orbitals of hydrogen versus distance from the nucleus. The 1s curve peaks at one Bohr radius; higher orbitals peak farther out, and s orbitals show small inner peaks separated by radial nodes." width="90%"}
 
@@ -201,24 +190,19 @@ hydrogenPlot = {
 
 ## The Angular Wave Functions
 
-The angular part of the hydrogen orbitals is given by the spherical harmonics of the particle on a sphere (@sec-Models). As we saw there and in @sec-Operators, they have a definite magnitude of the angular momentum and a definite component along $z$, and this is what the two angular quantum numbers mean:
-
-- **$\ell$** fixes the *magnitude* of the angular momentum of the electron, $|\mathbf{L}|=\hbar\sqrt{\ell(\ell+1)}$, and the number of angular nodes, $\ell$. The letters that chemists use for the orbitals are just names for the values of $\ell$: $s$ for $\ell=0$, $p$ for $\ell=1$, $d$ for $\ell=2$, $f$ for $\ell=3$.
-- **$m_\ell$** fixes the *component* of the angular momentum along the $z$ axis, $L_z=m_\ell\hbar$. Its name comes from the fact that the energy of the atom in a magnetic field along $z$ depends on it.
-
-Together with $n$, which fixes the energy and how far from the nucleus the electron is likely to be found, these are the three labels of every orbital. An $s$ electron has no angular momentum at all: there is nothing in classical physics that resembles it, and it is one more reason to abandon the picture of an electron moving on an orbit.
+The angular factors $Y_\ell^{m_\ell}(\theta, \phi)$ are the same spherical harmonics solved for the particle on a sphere (@sec-Models), carrying definite values of both total angular momentum and its $z$-projection (@sec-Operators). Specifically, $\ell$ determines the magnitude of the orbital angular momentum, $|\mathbf{L}| = \hbar\sqrt{\ell(\ell+1)}$, as well as the number of angular nodes (with the standard chemical labels $s, p, d, f$ corresponding to $\ell = 0, 1, 2, 3$), while $m_\ell$ determines the component along the $z$-axis, $L_z = m_\ell\hbar$, which governs how the atom's energy shifts in an external magnetic field. Together with $n$, which fixes the energy and overall radial extent, these quantum numbers completely specify each orbital. Note that an $s$ electron ($\ell = 0$) carries zero orbital angular momentum—a state with no classical orbital counterpart, reinforcing why electrons cannot be pictured as orbiting planets.
 
 ## Orbitals and Their Pictures
 
-The complete orbital, @eq-HA6, contains all the information about the state of the electron: the radial part tells us how the probability is distributed with the distance from the nucleus, and the angular part how it is distributed among the different directions. Drawing it, however, is not easy. An orbital is a function of three coordinates, so a complete plot would need four dimensions, and, since it is complex, we would need two of them, one for the real part and one for the imaginary part. A common compromise is to color the points of space around the nucleus by the value of the function, with a quarter of the space cut away so that we can see inside, as in @fig-fig3c5 for the real parts and @fig-fig4c5 for the imaginary parts.
+The full wave function in @eq-HA6 encodes everything knowable about the electron's spatial state, combining its radial spread with its angular distribution. Visualizing $\psi_{n\ell m_\ell}(r, \theta, \phi)$ is tricky, however: a complex function of three spatial variables requires four dimensions for its real part and another four for its imaginary part. One standard compromise colors three-dimensional space according to the value of the function with one quadrant cut away to expose interior nodes, shown in @fig-fig3c5 (real parts) and @fig-fig4c5 (imaginary parts).
 
 ![Real parts of some hydrogen orbitals, drawn as points around the nucleus colored by the value of the function, with a quarter of the space cut away (red: positive, blue: negative, white: nodes; distances in units of $a_0$).](img/H_Re.png){#fig-fig3c5 fig-alt="Three-dimensional point clouds around the nucleus, with a quarter cut away, showing the real part of several hydrogen orbitals, with red positive and blue negative regions separated by nodal surfaces." width="90%"}
 
 ![Imaginary parts of the same hydrogen orbitals as in @fig-fig3c5 (red: positive, blue: negative, white: nodes).](img/H_Im.png){#fig-fig4c5 fig-alt="Three-dimensional point clouds around the nucleus, with a quarter cut away, showing the imaginary part of several hydrogen orbitals, with red positive and blue negative regions separated by nodal surfaces. Orbitals with m equal to 0 have no imaginary part, so their boxes are empty." width="90%"}
 
-### Real orbitals
+### Real Orbitals
 
-In chemistry, we usually do not use the complex orbitals, but real combinations of them. Since orbitals with the same $n$ and $\ell$ have the same energy, any combination of them is still a solution of the TISEq with the same energy (@sec-Operators). Combining the orbitals with opposite values of $m_\ell$, we obtain, for example:
+In chemistry, we generally work with real linear combinations of degenerate complex orbitals rather than complex eigenfunctions directly. Because any linear combination of degenerate solutions remains a valid eigenfunction of the TISEq with the same energy (@sec-Operators), pairing orbitals with opposite $m_\ell$ produces the familiar Cartesian $2p$ set:
 
 $$
 \begin{aligned}
@@ -228,17 +212,13 @@ $$
 \end{aligned}
 $$ {#eq-HA9}
 
-These are the $2p_x$, $2p_y$, and $2p_z$ orbitals of general chemistry. The angular part of $2p_x$ is proportional to $x/r$, the one of $2p_y$ to $y/r$, and the one of $2p_z$ to $z/r$, which is where their names come from. The real and complex orbitals are two equally valid descriptions of the same set of states, and we can use whichever is more convenient: complex orbitals have a definite $L_z$, while real orbitals do not (they are superpositions of $m_\ell=+1$ and $m_\ell=-1$), but they are easier to draw, and they are the natural choice when we build molecules (@sec-Bonds).
+Their angular parts are proportional to $x/r$, $y/r$, and $z/r$, respectively, giving them their names. Both representations are mathematically equivalent: complex orbitals have sharp values of $L_z$, whereas real orbitals ($2p_x$, $2p_y$) are equal superpositions of $m_\ell = +1$ and $-1$ (so they do not have a definite $L_z$), but they are simpler to visualize and align naturally along chemical bond axes (@sec-Bonds).
 
-### What the pictures show, and what they do not
+### Interpreting Orbital Diagrams
 
-Pictures of orbitals such as those in @fig-fig3c5 and @fig-fig4c5 carry **no direct physical significance**. They plot a mathematical function, the wave function, which cannot be measured. They should never be interpreted as "regions of space" in which electrons live, or as objects with a shape. Unfortunately, such pictures are commonly presented as actual images of orbitals, and students are often led to believe that they represent a measurable, physical reality. **They do not!**
+Plots of $\psi$ such as @fig-fig3c5 and @fig-fig4c5 carry **no direct physical reality**: they graph an unobservable mathematical wave function, not a physical object or a container in which an electron lives. Textbooks routinely present orbital diagrams as if they were pictures of tangible shapes, encouraging the misconception that orbitals are physical shells. **They are not.**
 
-What has a physical meaning is the probability density, $|\psi_{n\ell m_\ell}|^2$, which tells us how likely we are to find the electron at each point of space if we measure its position. It can be drawn in several ways:
-
-1. **Surfaces** that enclose a given fraction (for example, $80\%$) of the probability, as in @fig-fig5c5.
-2. **Volumetric plots**, where the color is denser where the probability is higher, as in @fig-fig6c5.
-3. **Dot-density plots**, where each dot represents one possible result of a measurement of the position of the electron, as in @fig-fig7c5. These are probably the most honest pictures of all: if we could measure the position of the electron many times, each time on a freshly prepared atom, the results would accumulate exactly like these dots.
+Physical meaning belongs strictly to the probability density $|\psi_{n\ell m_\ell}|^2$, which predicts the likelihood of locating the electron at each point upon measurement. Probability density is commonly rendered in three ways: as *isosurfaces* enclosing a chosen fraction (such as $80\%$) of total probability (@fig-fig5c5), as *volumetric clouds* whose opacity scales with $|\psi|^2$ (@fig-fig6c5), or as *dot-density plots* (@fig-fig7c5), where each dot represents one possible position measurement—perhaps the most faithful depiction of all, since repeated position measurements on identically prepared atoms would build up that exact distribution.
 
 ![Surfaces that enclose 80% of the probability $|\psi|^2$ for a few hydrogen orbitals. Following the usual convention, the surfaces are colored by the sign of the wave function (red: positive, blue: negative), even though the probability itself is never negative.](img/H_dens1.png){#fig-fig5c5 fig-alt="Three-dimensional surfaces enclosing 80 percent of the electron probability for several hydrogen orbitals: a sphere for s orbitals, two lobes for p orbitals, and four lobes or a lobe pair with a ring for d orbitals, colored by the sign of the wave function." width="90%"}
 
@@ -248,24 +228,19 @@ What has a physical meaning is the probability density, $|\psi_{n\ell m_\ell}|^2
 
 All three show the same information. Notice, however, that these pictures are colored by the *sign of the wave function*, a convention that you will find in almost every chemistry textbook. Strictly speaking, it mixes two different things, since the probability density is never negative. We keep the convention because it is everywhere and the sign of the wave function will be important when we build bonds (@sec-Bonds), but you should keep in mind what the colors mean.
 
-### Can we see an orbital?
+### Observing Orbitals Experimentally
 
-Since the wave function is not an observable, orbitals cannot be measured directly. What experiments can measure are quantities related to them:
-
-- **X-ray diffraction** measures the total electron density of a molecule or a crystal, the sum of the probability densities of all its electrons.
-- **Photoelectron spectroscopy** measures the energy needed to remove an electron, which is closely related to the energy of the orbital that described it (we will see how in @sec-Poly).
-- **Scanning tunneling microscopy** of single molecules, like other modern experiments, can produce images that look remarkably like the pictures of individual orbitals, but they too measure probabilities, not wave functions, and they need theory to be interpreted.
-
-Orbitals remain what they are: an extremely useful theoretical tool to describe electrons, not objects that we can observe.
+Because wave functions are not physical observables, individual orbitals cannot be measured directly. Experiments instead probe observable quantities connected to them: *X-ray diffraction* maps the total electron density of a crystal or molecule (the sum of probability densities over all electrons); *photoelectron spectroscopy* measures electron-removal energies, which correspond closely to orbital energies (@sec-Poly); and *scanning tunneling microscopy* on single molecules can yield spatial maps closely resembling individual orbital contours, yet those images still measure tunneling probabilities rather than wave functions directly and require theoretical models to interpret. Orbitals remain powerful mathematical tools for describing electronic structure rather than directly observable objects.
 
 ## Chapter Review {#sec-rev5}
+
 ### Key Ideas
 
-- The hydrogen atom can be solved exactly. Its orbitals are products of a radial function and a spherical harmonic, $\psi_{n\ell m_\ell}=R_{n\ell}(r)Y_\ell^{m_\ell}(\theta,\phi)$.
-- The energy depends only on $n$: $E_n=-\frac{1}{2n^2}\,E_h$ in atomic units. In hydrogen, $2s$ and $2p$ have the same energy.
-- $\ell$ gives the magnitude of the angular momentum and the number of angular nodes, $m_\ell$ its $z$ component, and there are $n-\ell-1$ radial nodes.
-- The radial probability, $P(r)=r^2|R_{n\ell}|^2$, tells us how likely the electron is to be at each distance from the nucleus; for $1s$ it peaks at $a_0$.
-- Orbitals are wave functions that describe one electron. Their pictures are plots of functions, not objects with a shape: only $|\psi|^2$ has a physical meaning.
+- The hydrogen atom TISEq separates in spherical coordinates into a radial function and a spherical harmonic: $\psi_{n\ell m_\ell} = R_{n\ell}(r)Y_\ell^{m_\ell}(\theta, \phi)$.
+- In atomic units ($\hbar = m_e = e = 4\pi\varepsilon_0 = 1$), the allowed energies depend only on $n$: $E_n = -\frac{1}{2n^2}\,E_h$, making $2s$ and $2p$ strictly degenerate in hydrogen.
+- The quantum number $\ell$ fixes angular momentum magnitude ($|\mathbf{L}| = \hbar\sqrt{\ell(\ell+1)}$) and the number of angular nodes, $m_\ell$ fixes $L_z = m_\ell\hbar$, and $R_{n\ell}(r)$ has $n - \ell - 1$ radial nodes ($n - 1$ nodes in total).
+- The radial probability distribution $P(r) = r^2|R_{n\ell}(r)|^2$ gives the likelihood of finding the electron at distance $r$; for $1s$ it peaks at $r = a_0$.
+- Orbitals are one-electron wave functions rather than physical objects; only the probability density $|\psi|^2$ is physically measurable.
 
 ### Study Questions {#sec-quest5}
 

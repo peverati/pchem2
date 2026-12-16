@@ -4,17 +4,18 @@ aliases:
 ---
 
 # The Schrödinger Equation {#sec-Schrodinger}
+
 As we saw in the previous chapter, quantum mechanics was born in two different forms: Heisenberg's matrix mechanics and Schrödinger's wave mechanics. The two are mathematically equivalent, and we are free to start from either one. In this textbook, we start from Schrödinger's version, because it is written in the language of waves and differential equations, which is closer to the physics and mathematics that chemistry students already know. Schrödinger's main idea was simple: if matter behaves as a wave, as de Broglie had proposed, there should be a wave equation that describes it.
 
 ## The Time-Independent Schrödinger Equation
 
-The Schrödinger equation cannot be derived from classical physics, since it contains new physics that classical physics does not have. We can, however, make it *plausible*, by combining the mathematical description of a classical wave with de Broglie's relations. We start from the simplest wave that travels through space, the complex plane wave moving along $x$ that we introduced in @sec-ClassicalWaves:
+The Schrödinger equation cannot be derived from classical physics, because it introduces new physical principles absent from classical mechanics. We can, however, make it plausible by combining a classical plane wave with de Broglie's relations. Consider the complex plane wave traveling along $x$ from @sec-ClassicalWaves:
 
 $$
 \psi(x,t)=\exp[i(kx-\omega t)],
 $$ {#eq-sch1}
 
-where $x$ is the position, $t$ is time, $k=\frac{2\pi}{\lambda}$ is the wave vector, and $\omega=2\pi\nu$ is the angular frequency of the wave. If we are not concerned with the time evolution, we can consider uniquely the derivatives of @eq-sch1 with respect to the location, which are:
+where $x$ is position, $t$ is time, $k = \frac{2\pi}{\lambda}$ is the wave vector, and $\omega = 2\pi\nu$ is the angular frequency. Setting aside time evolution for now, we consider only the spatial derivatives of @eq-sch1:
 
 $$
 \begin{aligned}
@@ -23,140 +24,139 @@ $$
 \end{aligned}
 $$ {#eq-sch2}
 
-where we have used the fact that $i^2=-1$. 
+where we used $i^2 = -1$.
 
-Assuming that particles behave as waves—as proposed by de Broglie—we can now use the first of de Broglie's equations, @eq-wp1b, to replace $k=\frac{p}{\hbar}$ and obtain:
+Applying de Broglie's relation $k = p/\hbar$ (@eq-wp1b) gives:
 
 $$
 \frac{\partial^2 \psi}{\partial x^2} = -\frac{p^2\psi}{\hbar^2},
 $$ {#eq-sch3}
 
-which can be rearranged to:
+or, rearranging:
 
 $$
 p^2 \psi = -\hbar^2 \frac{\partial^2 \psi}{\partial x^2}.
 $$ {#eq-sch4}
 
-The total energy associated with a wave moving in space is simply the sum of its kinetic and potential energies:
+For a particle of mass $m$ in a potential $V(x)$, the total energy is:
 
 $$
 E = \frac {p^{2}}{2m} + V(x),
 $$ {#eq-sch5}
 
-from which we can obtain:
+which gives:
 
 $$
-p^2 = 2m[E - V(x)],
+p^2 = 2m[E - V(x)].
 $$ {#eq-sch6}
 
-which we can then replace into @eq-sch4 to obtain:
+Substituting @eq-sch6 into @eq-sch4 yields:
 
 $$
 2m[E-V(x)]\psi = - \hbar^2 \frac{\partial^2 \psi}{\partial x^2},
 $$ {#eq-sch7}
 
-which can then be rearranged to the famous **time-independent Schrödinger equation (TISEq)**:
+and rearranging produces the **time-independent Schrödinger equation (TISEq)**:
 
 $$
-- \frac{\hbar^2}{2m} \frac{\partial^2 \psi}{\partial x^2} + V(x) \psi = E\psi,
+- \frac{\hbar^2}{2m} \frac{\partial^2 \psi}{\partial x^2} + V(x) \psi = E\psi.
 $$ {#eq-TISEq}
 
 Remember that we did not *prove* this equation: we only showed that it is consistent with a plane wave and with de Broglie's relations. Its real justification is that its predictions agree with experiments, as we will see in the following chapters. Notice also that the equation describes a single particle of mass $m$. If we want to describe the relative motion of two particles, such as the two atoms in a diatomic molecule or the electron and the proton in a hydrogen atom, we can use the same equation, as long as we replace $m$ with the *reduced mass* of the two particles, $\mu = \frac{m_1 m_2}{m_1+m_2}$.
 
+## Physical Interpretation of the Wave Function {#sec-BornInterpretation}
 
-## What Does the Wave Function Mean? {#sec-BornInterpretation}
-We now have an equation for the wave function, but we have not yet said what the wave function *is*. Unlike the displacement of a guitar string or the electric field of a light wave, the wave function of a particle is not something that we can measure directly. It is, in general, a complex function, so it cannot itself be a measurable quantity. Its physical meaning was proposed by Max Born in 1926, and it is known as **Born's interpretation**: the square magnitude of the wave function gives the probability of finding the particle at a given position. More precisely, for a particle moving along $x$:
+Unlike the displacement of a vibrating string or the electric field of a light wave, the wave function $\psi$ is not directly measurable; in general it is complex-valued. Its physical meaning was supplied by Max Born in 1926 (**Born's interpretation**): the squared modulus of the wave function gives the probability of locating the particle at a given position. In one dimension:
 
 $$
 \text{probability of finding the particle between } x \text{ and } x+dx = |\psi(x)|^2\,dx,
 $$ {#eq-born1}
 
-where $|\psi(x)|^2=\psi^*(x)\psi(x)$ is called the **probability density**. Notice that, even if $\psi$ is complex, $\psi^*\psi$ is always real and never negative, as a probability must be. This is similar to what happens for classical waves (@sec-Classical), where the energy carried by a wave depends on the square of its amplitude, and not on the amplitude itself. For this reason, the wave function is sometimes called a *probability amplitude*.
+where $|\psi(x)|^2 = \psi^*(x)\psi(x)$ is the **probability density**. Even when $\psi$ is complex, $\psi^*\psi$ is always real and non-negative, as a probability must be—just as the energy density of a classical wave (@sec-Classical) scales with the square of its amplitude rather than the amplitude itself. For this reason, $\psi$ is often called a *probability amplitude*.
 
-Since the particle must be found somewhere, the probabilities of finding it at all possible positions must add up to one:
+Because the particle must exist somewhere in space, integrating the probability density over all possible positions must equal unity:
 
 $$
 \int_{-\infty}^{\infty} |\psi(x)|^2\,dx = 1.
 $$ {#eq-born2}
 
-This requirement is called the **normalization condition**, and a wave function that satisfies it is said to be *normalized*. For a particle moving in three dimensions, the integral runs over all three coordinates, $\int |\psi(\mathbf{r})|^2\,d\mathbf{r}=1$. If we multiply a solution of the Schrödinger equation by any constant, we still have a solution, so the normalization condition is what fixes the overall size of the wave function. We will see how this works in practice for the particle in a box in @sec-Models.
+This requirement is the **normalization condition**, and a wave function obeying it is said to be *normalized* (in three dimensions, $\int |\psi(\mathbf{r})|^2\,d\mathbf{r} = 1$). Since multiplying any solution of the linear Schrödinger equation by a constant still yields a solution, normalization fixes the overall scale of $\psi$—a step we will carry out explicitly for the particle in a box in @sec-Models.
 
-The probabilistic interpretation is one of the most radical departures of quantum mechanics from classical physics. A classical particle has a definite position at every moment; a quantum particle, instead, is described by a wave function that tells us only how *likely* it is to be found at each position. Born's interpretation tells us how to *use* the wave function, and its predictions have never failed. What the wave function *is*, however, is still debated by physicists and philosophers, and we will come back to this question in @sec-Weirdness.
+Born's probabilistic rule marks one of the sharpest breaks between classical and quantum mechanics. Whereas a classical particle occupies a definite position at every instant, a quantum wave function specifies only the likelihood of finding the particle in each region upon measurement. Born's rule tells us how to extract experimentally verified predictions from $\psi$; deeper questions about what $\psi$ represents physically remain actively debated, and we return to them in @sec-Weirdness.
 
 ::: {#tip-normalizing-a-wave-function .callout-tip collapse="true" icon="false"}
 ## Normalizing a wave function
 
-A particle confined between $x=0$ and $x=a$ is described by $\psi(x)=N\,x(a-x)$ inside this region and $\psi=0$ outside. Find the normalization constant $N$.
+A particle confined between $x = 0$ and $x = a$ has the wave function $\psi(x) = N\,x(a - x)$ inside the interval and $\psi = 0$ outside. Find the normalization constant $N$.
 
-**Step 1: write the normalization condition.** Since $\psi$ is real, $|\psi|^2=\psi^2$:
+*Solution:* Since $\psi$ is real, $|\psi|^2 = \psi^2$, and the normalization condition (@eq-born2) becomes:
 
 $$
 \int_0^a N^2x^2(a-x)^2\,dx = 1.
 $$
 
-**Step 2: expand and integrate.** $x^2(a-x)^2=a^2x^2-2ax^3+x^4$, so:
+Expanding $x^2(a - x)^2 = a^2 x^2 - 2a x^3 + x^4$ and integrating term by term gives:
 
 $$
 \int_0^a \left(a^2x^2-2ax^3+x^4\right)dx=\frac{a^5}{3}-\frac{2a^5}{4}+\frac{a^5}{5}=\frac{a^5}{30}.
 $$
 
-**Step 3: solve for $N$.** $N^2\,a^5/30=1$, so $N=\sqrt{30/a^5}$.
-
-Notice that the units work out: $N$ has units of $(\text{length})^{-5/2}$, so that $|\psi|^2$ has units of $(\text{length})^{-1}$, as a probability per unit length should.
+Setting $N^2 a^5 / 30 = 1$ yields $N = \sqrt{30/a^5}$. Checking dimensions confirms that $N$ has units of $(\text{length})^{-5/2}$, so $|\psi|^2$ has units of $(\text{length})^{-1}$—probability per unit length.
 :::
 
 ## The Time-Dependent Schrödinger Equation
 
-The argument that we used in the previous section does not work for the time dependence of the wave function. Historically, Schrödinger also published the time-independent equation first, and only later proposed the more general time-dependent one. We will follow the same order, and simply state the time-dependent equation without derivation, as a basic assumption of the theory, whose justification is that its predictions agree with experiments. For a single particle moving in one dimension, the time-dependent Schrödinger equation (TDSEq) is:
+The plausibility argument used for the time-independent equation does not extend cleanly to time evolution. Historically, Schrödinger published @eq-TISEq first and introduced the full time-dependent equation shortly afterward. We likewise state the **time-dependent Schrödinger equation (TDSEq)** as a postulate of quantum mechanics; for one particle in one dimension with a time-independent potential $V(x)$:
 
 $$
-i\hbar\frac{\partial \psi(x,t)}{\partial t}=-\frac{\hbar^2}{2m} \frac{\partial^2 \psi(x,t)}{\partial x^2}+V(x)\psi(x,t)
+i\hbar\frac{\partial \psi(x,t)}{\partial t}=-\frac{\hbar^2}{2m} \frac{\partial^2 \psi(x,t)}{\partial x^2}+V(x)\psi(x,t).
 $$ {#eq-TDSEq}
 
-where $V(x)$ is the potential energy of the system, which we assume does not depend on time. The TISEq is a special case of this equation. To see how, we try a wave function written as the product of a function of position and a function of time, $\psi(x, t) = \psi(x) f(t)$. Replacing it into @eq-TDSEq, we obtain: 
+The TISEq emerges as a special case of @eq-TDSEq via separation of variables. Trying a product wave function $\psi(x,t) = \psi(x)f(t)$ and substituting it into @eq-TDSEq gives:
 
 $$
 \psi(x) i \hbar \frac{df(t)}{dt} = f(t) \left[-\frac{\hbar^2}{2m} \frac{\partial^2}{\partial x^2} + V(x) \right] \psi(x),
 $$ {#eq-TDSEq2}
 
-which can be rearranged to:
+which rearranges upon dividing by $\psi(x)f(t)$ to:
 
 $$
 \frac{i \hbar}{f(t)} \frac{df(t)}{dt} = \frac{1}{\psi(x)} \left[-\frac{\hbar^2}{2m} \frac{\partial^2}{\partial x^2} + V(x) \right] \psi(x).
 $$ {#eq-TDSEq3}
 
-The left-hand side of @eq-TDSEq3 depends only on $t$, and the right-hand side only on $x$. The only way for the two to be equal for every value of $x$ and $t$ is for both of them to be equal to the same constant. The right-hand side has the dimensions of energy, so we call this constant $E$. We have now split one partial differential equation into two ordinary differential equations:
+Because the left-hand side depends only on $t$ and the right-hand side only on $x$, equality for all $x$ and $t$ requires both sides to equal the same separation constant. Since the right-hand side has dimensions of energy, we call this constant $E$, splitting the partial differential equation into two ordinary differential equations:
 
 $$
 \frac{1}{f(t)} \frac{df(t)}{dt} = - \frac{i E}{\hbar}
 $$ {#eq-TDSEq4}
 
 and:
+
 $$
 -\frac{\hbar^2}{2m} \frac{\partial^2\psi(x)}{\partial x^2} + V(x) \psi(x) =
 E \psi(x).
 $$ {#eq-TDSEq5}
 
-The second equation is the TISEq that we obtained in the previous section. The first one is easy to solve, giving:
+@Eq-TDSEq5 is simply the TISEq, while @eq-TDSEq4 integrates directly to:
 
 $$
-f(t) = e^{-iEt / \hbar}
+f(t) = e^{-iEt / \hbar}.
 $$ {#eq-TDSEq6}
 
-This function oscillates in time, but its magnitude is always equal to one. Therefore, if the wave function is:
+Thus, each TISEq solution generates a full time-dependent wave function:
 
 $$
 \psi(x, t) = \psi(x) \exp\left(\frac{-iEt}{\hbar}\right),
 $$ {#eq-TDSEq6b}
 
-then $\psi(x, t)$ differs from $\psi(x)$ only by a phase factor that rotates in the complex plane without changing its size. As a consequence, the quantity $\vert \psi(x, t) \vert^2$ does not depend on time:
+which differs from $\psi(x)$ only by a rotating complex phase factor of unit modulus. Consequently, its probability density is strictly independent of time:
 
 $$
 \vert \psi(x, t) \vert^2 = \psi^{*}(x, t) \psi(x, t)=
 \psi^{*}(x)\exp\left(\frac{iEt}{\hbar}\right)\psi(x)\exp\left(\frac{-iEt}{\hbar}\right)= \psi^{*}(x) \psi(x).
 $$ {#eq-TDSEq7}
 
-Wave functions of the form of @eq-TDSEq6b are called **stationary states**. As we saw in @sec-BornInterpretation, $\vert \psi(x, t) \vert^2$ is a probability density, the quantity that we can measure, so in a stationary state nothing that we can observe changes in time. This does not mean that the particle is standing still, but only that its probability distribution does not change. This is why the solutions of the TISEq are so important: they are the states with a well-defined energy, and they do not change in time. Not every solution of the TDSEq is a stationary state, but every solution can be written as a linear combination (a *superposition*) of stationary states:^[A similar presentation can be found in Prof. C. David Sherrill's [A Brief Review of Elementary Quantum Chemistry](http://vergil.chemistry.gatech.edu/notes/quantrev/node1.html) notes.]
+Solutions of the form @eq-TDSEq6b are called **stationary states**. Because $|\psi(x,t)|^2$ does not change with time, every observable property of a stationary state remains constant—not because the particle is frozen in place, but because its probability distribution is static. Not every solution of the TDSEq is stationary, however: because @eq-TDSEq is linear, any general state can be built as a linear combination (*superposition*) of stationary states:^[A similar development appears in Prof. C. David Sherrill's [A Brief Review of Elementary Quantum Chemistry](http://vergil.chemistry.gatech.edu/notes/quantrev/node1.html).]
 
 $$
 \psi(\mathbf{r}, t) = \sum_i c_i e^{-iE_it / \hbar} \psi_i(\mathbf{r}).
@@ -164,25 +164,25 @@ $$ {#eq-TDSEqsum}
 
 ## Solution for the Free Particle
 
-We will now show how to solve the time independent portion for the simple system of a particle in motion and not subject to any force. By definition, this free particle does not feel any external force, therefore $V(x)=0$, and the TISEq is written simply:
+As our first concrete example, consider a **free particle** moving in one dimension subject to no external force. Setting $V(x) = 0$, the TISEq reduces to:
 
 $$
-- \frac{\hbar^2}{2m} \frac{d^2\psi}{dx^2} = E \psi(x).
+- \frac{\hbar^2}{2m} \frac{d^2\psi}{dx^2} = E \psi(x),
 $$ {#eq-FP1}
 
-This equation can be rearranged to:
+or:
 
 $$
-\frac{d^2\psi}{dx^2} =- \frac{2mE}{\hbar^2} \psi(x),
+\frac{d^2\psi}{dx^2} =- \frac{2mE}{\hbar^2} \psi(x).
 $$ {#eq-FP2}
 
-which corresponds to a mathematical problem where the second derivative of a function should be equal to a constant, $- \frac{2mE}{\hbar^2}$, multiplied by the function itself. The most general solution to this problem is the function:
+We need a function whose second derivative equals a negative constant ($-\frac{2mE}{\hbar^2}$) times the function itself. The general solution is:
 
 $$
 \psi(x) = A \exp(ikx)+B \exp(-ikx),
 $$ {#eq-FP3}
 
-with $A$ and $B$ arbitrary (complex) constants. The first and second derivatives of this function are:
+where $A$ and $B$ are arbitrary complex constants. Differentiating twice confirms this:
 
 $$
 \begin{aligned}
@@ -191,44 +191,42 @@ $$
 \end{aligned}
 $$ {#eq-FP4}
 
-Comparing the second derivative in @eq-FP4 with @eq-FP2, we immediately see that if we set:
+Matching @eq-FP4 to @eq-FP2 requires:
 
 $$
-k^2 = \frac{2mE}{\hbar^2},
+k^2 = \frac{2mE}{\hbar^2}.
 $$ {#eq-FP5}
 
-we solve the original differential equation. Considering de Broglie's equation, @eq-wp1b, we can replace $k=\frac{p}{\hbar}$, to obtain:
+Substituting de Broglie's relation $k = p/\hbar$ (@eq-wp1b) gives the allowed energy:
 
 $$
 E = \frac{k^2 \hbar^2}{2m} = \frac{p^2}{2m},
 $$ {#eq-FP6}
 
-which is exactly the classical value of the kinetic energy of a free particle moving in one direction of space. Since the function in @eq-FP3 solves the Schrödinger equation for the free particle, it is called an *eigenfunction* (or *eigenstate*) of the TISEq. The energy result of @eq-FP6 is called an *eigenvalue* of the TISEq. Notice that, since $k$ is continuous in the eigenfunction, the energy eigenvalue is also continuous (i.e., all values of $E$ are acceptable).
+which is just the classical kinetic energy of a free particle. In quantum-mechanical terminology, @eq-FP3 is an *eigenfunction* (or *eigenstate*) of the TISEq and @eq-FP6 is its *eigenvalue*. Because no boundary conditions restrict $k$, $k$ may take any real value, and the energy of a free particle is continuous rather than quantized.
 
-### What does the free-particle solution look like?
+### Plane Waves and Normalization
 
-Let's take a closer look at one of the solutions in @eq-FP3, for example the one with $B=0$, which describes a particle moving to the right with momentum $p=\hbar k$:
+Taking the right-moving component of @eq-FP3 ($B = 0$) describes a particle with sharp momentum $p = \hbar k$:
 
 $$
 \psi(x) = A\, e^{ikx} = A\left[\cos(kx) + i\sin(kx)\right].
 $$ {#eq-FP7}
 
-Its real and imaginary parts are a cosine and a sine wave with wavelength $\lambda=2\pi/k=h/p$, exactly as de Broglie proposed. As we saw in @sec-BornInterpretation, however, the quantity that has a direct physical meaning is not the wave function itself, but its square magnitude, $|\psi(x)|^2$, which gives the probability of finding the particle at position $x$. For a plane wave, $|\psi(x)|^2 = |A|^2\left[\cos^2(kx)+\sin^2(kx)\right]=|A|^2$, a constant. The plane wave and its probability density are shown in @fig-fig1c3.
-
+Its real and imaginary parts are cosine and sine waves of wavelength $\lambda = 2\pi/k = h/p$, yet its probability density is completely uniform: $|\psi(x)|^2 = |A|^2[\cos^2(kx) + \sin^2(kx)] = |A|^2$ (@fig-fig1c3).
 
 ![Top: a free-particle plane wave, $\psi(x)=e^{ikx}$, with its real part, $\cos(kx)$, in the vertical plane (blue) and its imaginary part, $\sin(kx)$, in a horizontal plane drawn in perspective (red). Bottom: its probability density, which is the same everywhere.](img/FP_planewave.png){#fig-fig1c3 fig-alt="Top: a plane wave along a horizontal x axis, seen from the front. A blue cosine wave oscillates up and down in a vertical plane, and a red sine wave, shifted by a quarter wavelength, lies on a horizontal plane drawn in perspective; the areas between each curve and the axis are shaded. Bottom: the probability density is a flat horizontal band, the same at every position." width="85%"}
 
+A particle described by a pure plane wave therefore has a perfectly exact momentum $p = \hbar k$, but zero positional localization: it is equally likely to be found anywhere from $-\infty$ to $+\infty$. Moreover, $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx$ diverges, so a single plane wave cannot be normalized. Because any real free particle—such as an electron leaving an electron gun—starts out in a finite region of space, individual plane waves serve as mathematical building blocks rather than physical states on their own.
 
-This result is surprising. A particle described by a plane wave has a perfectly well-defined momentum, $p=\hbar k$, but its probability density is the same everywhere: the particle is equally likely to be found at any point in the universe. The plane wave also extends forever in both directions, so the total probability, $\int|\psi|^2dx$, is infinite, and the wave function cannot be normalized. A real particle, such as an electron shot from an electron gun, is certainly found somewhere in a limited region of space. Plane waves, therefore, are useful mathematical solutions, but they do not describe real particles by themselves.
+### Wave Packets {#sec-WavePackets}
 
-### Wave packets {#sec-WavePackets}
-The way out of this problem comes from the principle of superposition that we discussed for classical waves in @sec-Classical. Since the Schrödinger equation is linear, any sum of plane waves with different wave vectors is also a solution. When we add waves with slightly different wavelengths, they interfere constructively in some regions and destructively in others. This is illustrated in @fig-fig2c3.
-
+Because the Schrödinger equation is linear, the classical superposition principle (@sec-Classical) applies: any sum of plane waves with different wave vectors is still a valid solution. Combining plane waves with slightly different wavelengths produces constructive interference in some regions and destructive interference elsewhere (@fig-fig2c3).
 
 ![Superposition of plane waves with wave vectors close to $k_0$. Two waves produce a periodic pattern of beats; five waves produce sharper but still repeating bunches; many waves with a smooth distribution of wave vectors produce a single, localized wave packet. The thin line is the real part of the sum, and the thick line is its envelope.](img/FP_buildpacket.png){#fig-fig2c3 fig-alt="Three panels. Top: the sum of two plane waves shows regularly repeating beats. Middle: the sum of five waves shows sharper bunches that still repeat. Bottom: the sum of 41 waves shows a single localized bunch of oscillations, with the wave canceling to zero everywhere else." width="85%"}
 
 ::: {.content-visible when-format="html"}
-**Try it yourself.** Add plane waves one at a time and watch the wave packet form. Each wave has a wave vector close to $k_0$ and an amplitude given by a smooth (Gaussian) distribution, shown on the right. With a few waves, the sum repeats periodically; as more and more waves are added, the repetitions move farther apart, and a single localized packet is left.
+**Try it yourself.** Add plane waves one at a time and watch the wave packet form. Each wave has a wave vector near $k_0$ with a Gaussian amplitude weight (right). A few waves produce repeating beats; adding more waves pushes the repetitions apart until a single localized packet remains.
 
 ```{ojs}
 //| echo: false
@@ -259,33 +257,26 @@ viewof nWaves = Inputs.range([1, 61], {step: 1, value: 2, label: "number of plan
 ```
 :::
 
-
-
-Two waves produce a regular pattern of *beats*, the same effect that musicians use to tune two instruments to the same note. As we add more waves, with wave vectors spread over a range around a central value $k_0$, the regions of constructive interference get narrower and farther apart. With a continuous distribution of wave vectors, only one region of constructive interference survives, and the waves cancel each other everywhere else. The result is a **wave packet**: a wave that oscillates with wavelength close to $2\pi/k_0$ inside a limited region of space, and is essentially zero outside of it. Mathematically, a wave packet is written as a continuous sum (an integral) of plane waves, each with its own amplitude, $\phi(k)$:
+Two plane waves create periodic *beats* (the acoustic effect used to tune instruments). Superposing a continuous distribution of wave vectors $\phi(k)$ centered around $k_0$ cancels the wave everywhere outside one finite region, leaving a localized **wave packet**:
 
 $$
 \Psi(x,t) = \int \phi(k)\, e^{i\left(kx - \omega(k) t\right)} dk, \qquad \omega(k) = \frac{E}{\hbar} = \frac{\hbar k^2}{2m},
 $$ {#eq-FP8}
 
-where each plane wave evolves in time with its own frequency, as we saw in @eq-TDSEq6b. Unlike a single plane wave, a wave packet can be normalized, and it describes a particle that is localized in a region of space. A wave packet is the quantum mechanical picture of a free particle such as an electron in a beam.
+where each plane-wave component oscillates at its own frequency $\omega(k)$ as in @eq-TDSEq6b. Unlike a single plane wave, a wave packet is normalizable and represents a physically localized free particle such as an electron in a beam.
 
-Wave packets teach us three important lessons:
-
-1. **The price of localization**: to build a packet that is localized in space, we need plane waves with a *range* of wave vectors, and therefore a range of momenta, $p=\hbar k$. The more localized we want the particle to be, the wider the range of momenta that we need, as shown in @fig-fig3c3. A plane wave is the extreme case of a perfectly defined momentum and a completely undefined position. A very narrow packet has a well-defined position, but a very uncertain momentum. For the packets in @fig-fig3c3, the widths in position, $\Delta x$, and in wave vector, $\Delta k$, are related by $\Delta x\,\Delta k = \frac{1}{2}$, or, using $p=\hbar k$, $\Delta x\,\Delta p = \frac{\hbar}{2}$. This is a first glimpse of the Heisenberg uncertainty principle, which we will discuss in @sec-Weirdness.
-
+Localizing a particle this way carries an unavoidable trade-off: narrowing the packet in space requires superposing a *wider* spread of wave vectors—and therefore a wider range of momenta $p = \hbar k$ (@fig-fig3c3). A single plane wave sits at one extreme (exact momentum, infinite positional spread), whereas a tight wave packet pins down position at the cost of momentum certainty. For the Gaussian packets in @fig-fig3c3, the widths in position ($\Delta x$) and wave vector ($\Delta k$) satisfy $\Delta x\,\Delta k = \frac{1}{2}$, or $\Delta x\,\Delta p = \frac{\hbar}{2}$—a preview of the Heisenberg uncertainty principle (@sec-Weirdness).
 
 ![A narrow (top) and a wide (bottom) wave packet in position space (left), together with the corresponding distributions of wave vectors, and therefore of momenta (right). The more localized the particle is in space, the broader its distribution of momenta.](img/FP_uncertainty.png){#fig-fig3c3 fig-alt="Two rows. Top: a narrow wave packet with few oscillations, paired with a broad distribution of wave vectors around k zero. Bottom: a wide wave packet with many oscillations, paired with a narrow distribution of wave vectors around k zero." width="90%"}
 
-2. **Motion**: the wave packet moves, as shown in @fig-fig4c3. Its center travels with velocity $v=\frac{d\omega}{dk}=\frac{\hbar k_0}{m}=\frac{p_0}{m}$, which is exactly the velocity of a classical particle with momentum $p_0$. (This velocity is called the *group velocity*. The individual crests inside the packet move at a different speed, but the packet as a whole, and with it the probability of finding the particle, moves at the classical speed.) This is how classical motion emerges from quantum mechanics: a well-localized wave packet follows the trajectory of a classical particle.
-
+In time, the center of the wave packet travels at the *group velocity* $v = \frac{d\omega}{dk} = \frac{\hbar k_0}{m} = \frac{p_0}{m}$, matching the classical speed of a particle with momentum $p_0$ (@fig-fig4c3). Although individual crests inside the packet move at a different phase speed, the envelope—and thus the probability distribution—follows the classical trajectory.
 
 ![Probability density of a free-particle wave packet at four different times (in units where $\hbar=m=1$). The center of the packet (purple triangles) moves at the classical velocity $p/m$, while the packet spreads out.](img/FP_packet_motion.png){#fig-fig4c3 fig-alt="Four bell-shaped probability curves at increasing times, each centered farther to the right at equal steps, showing the packet moving at constant speed. Each later curve is lower and wider than the previous one, showing the packet spreading." width="95%"}
 
-
-3. **Spreading**: as the packet moves, it also gets wider. Each plane wave in the packet travels at a slightly different speed (faster for larger $k$, slower for smaller $k$), so the packet gradually falls apart. For a packet with initial width $\Delta x_0$, the width doubles in a time of about $2m\Delta x_0^2/\hbar$. For an electron localized within $1\;\text{Å}$, this time is about $10^{-16}\;\text{s}$: free electrons do not stay localized for long. For a baseball localized within one micrometer, it is about $10^{15}$ years, far longer than the age of the universe. This is why macroscopic objects always appear to be in a definite position, while quantum particles do not.
+At the same time, the packet broadens as it travels because components with larger $k$ move faster than components with smaller $k$. For an initial width $\Delta x_0$, significant spreading occurs on a timescale of order $2m\Delta x_0^2/\hbar$. For an electron localized to $1\;\text{Å}$, this takes roughly $10^{-16}\;\text{s}$, so free electrons delocalize almost instantaneously; for a baseball localized to one micrometer, the same timescale is roughly $10^{15}\;\text{years}$—vastly longer than the age of the universe—which is why macroscopic objects keep sharp positions.
 
 ::: {.content-visible when-format="html"}
-**Try it yourself.** Press *Play* (and *Pause* to stop it) to watch a free wave packet move and spread (in units where $\hbar=1$). Try a narrower packet, or a lighter particle: both spread faster.
+**Try it yourself.** Press *Play* (and *Pause* to stop) to watch a free wave packet move and spread (in units where $\hbar = 1$). Notice that narrower packets and lighter particles both spread faster.
 
 ```{ojs}
 //| echo: false
@@ -332,13 +323,14 @@ t3 = {
 The wave packet gives us an important lesson that we will meet again many times: in quantum mechanics, a particle with a definite position is a superposition of states with different momenta, and vice versa. The states with a definite energy, the solutions of the TISEq, are stationary and do not move. Motion requires a superposition of different stationary states, as we will see again in @sec-Operators.
 
 ## Chapter Review {#sec-rev3}
+
 ### Key Ideas
 
-- The Schrödinger equation, $\hat{H}\psi=E\psi$, cannot be derived from classical physics; it is justified by its agreement with experiments.
-- The wave function itself is not observable: $|\psi|^2$ is a probability density (Born's interpretation), and the total probability must be one (normalization).
-- Stationary states have a definite energy, and their probability density does not change in time.
-- A free particle with a definite momentum is a plane wave, equally likely to be anywhere. Its energy is not quantized.
-- A localized particle is a wave packet, a superposition of plane waves with a range of momenta: localization in space requires uncertainty in momentum.
+- The time-independent Schrödinger equation, $-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V(x)\psi = E\psi$, cannot be derived from classical physics; it is postulated and justified by its agreement with experiment.
+- The wave function itself is not directly observable: $|\psi|^2$ gives the probability density (Born's interpretation), and normalization requires $\int |\psi|^2\,dx = 1$.
+- Stationary states have definite energy $E$, evolve via the phase factor $e^{-iEt/\hbar}$, and maintain a time-independent probability density.
+- A free particle with exact momentum $p = \hbar k$ is described by a non-normalizable plane wave $e^{ikx}$ with continuous energy $E = p^2/2m$ and uniform probability density across all space.
+- A localized free particle is represented by a wave packet—a superposition of plane waves spanning a range of momenta—which moves at the classical velocity $p_0/m$ and spreads over time.
 
 ### Study Questions {#sec-quest3}
 

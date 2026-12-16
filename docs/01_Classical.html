@@ -527,14 +527,14 @@ window.Quarto = {
   </ul></li>
   <li><a href="#coulombs-law" id="toc-coulombs-law" class="nav-link" data-scroll-target="#coulombs-law"><span class="header-section-number">1.2</span> Coulomb’s Law</a>
   <ul class="collapse">
-  <li><a href="#electrostatic-potential-energy" id="toc-electrostatic-potential-energy" class="nav-link" data-scroll-target="#electrostatic-potential-energy"><span class="header-section-number">1.2.1</span> Electrostatic potential energy</a></li>
+  <li><a href="#electrostatic-potential-energy" id="toc-electrostatic-potential-energy" class="nav-link" data-scroll-target="#electrostatic-potential-energy"><span class="header-section-number">1.2.1</span> Electrostatic Potential Energy</a></li>
   </ul></li>
   <li><a href="#sec-ClassicalWaves" id="toc-sec-ClassicalWaves" class="nav-link" data-scroll-target="#sec-ClassicalWaves"><span class="header-section-number">1.3</span> Classical Waves</a>
   <ul class="collapse">
-  <li><a href="#describing-a-wave" id="toc-describing-a-wave" class="nav-link" data-scroll-target="#describing-a-wave"><span class="header-section-number">1.3.1</span> Describing a wave</a></li>
-  <li><a href="#the-wave-equation" id="toc-the-wave-equation" class="nav-link" data-scroll-target="#the-wave-equation"><span class="header-section-number">1.3.2</span> The wave equation</a></li>
-  <li><a href="#standing-waves-on-a-string" id="toc-standing-waves-on-a-string" class="nav-link" data-scroll-target="#standing-waves-on-a-string"><span class="header-section-number">1.3.3</span> Standing waves on a string</a></li>
-  <li><a href="#light-as-an-electromagnetic-wave" id="toc-light-as-an-electromagnetic-wave" class="nav-link" data-scroll-target="#light-as-an-electromagnetic-wave"><span class="header-section-number">1.3.4</span> Light as an electromagnetic wave</a></li>
+  <li><a href="#describing-a-wave" id="toc-describing-a-wave" class="nav-link" data-scroll-target="#describing-a-wave"><span class="header-section-number">1.3.1</span> Describing a Wave</a></li>
+  <li><a href="#the-wave-equation" id="toc-the-wave-equation" class="nav-link" data-scroll-target="#the-wave-equation"><span class="header-section-number">1.3.2</span> The Wave Equation</a></li>
+  <li><a href="#standing-waves-on-a-string" id="toc-standing-waves-on-a-string" class="nav-link" data-scroll-target="#standing-waves-on-a-string"><span class="header-section-number">1.3.3</span> Standing Waves on a String</a></li>
+  <li><a href="#light-as-an-electromagnetic-wave" id="toc-light-as-an-electromagnetic-wave" class="nav-link" data-scroll-target="#light-as-an-electromagnetic-wave"><span class="header-section-number">1.3.4</span> Light as an Electromagnetic Wave</a></li>
   </ul></li>
   <li><a href="#sec-rev1" id="toc-sec-rev1" class="nav-link" data-scroll-target="#sec-rev1"><span class="header-section-number">1.4</span> Chapter Review</a>
   <ul class="collapse">
@@ -567,16 +567,16 @@ window.Quarto = {
 </header>
 
 
-<p>Quantum mechanics cannot be derived from classical physics, but it was built by physicists who knew classical physics very well, and many of its ideas and equations are borrowed from it. Before discussing, in the next chapter, the experiments that classical physics could not explain, we will review the classical concepts that we will need the most: the description of motion through forces and through energy, the electrostatic interaction between charged particles, and the physics of waves.</p>
+<p>Quantum mechanics cannot be derived from classical physics, but it was built by physicists who knew classical physics very well, and it borrows many of its ideas and equations. Before we look, in the next chapter, at the experiments that classical physics could not explain, we will review the classical tools that we will need the most: describing motion through forces and through energy, the electrostatic interaction between charges, and the physics of waves.</p>
 <section id="classical-mechanics" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="classical-mechanics"><span class="header-section-number">1.1</span> Classical Mechanics</h2>
 <section id="newtonian-formulation" class="level3" data-number="1.1.1">
 <h3 data-number="1.1.1" class="anchored" data-anchor-id="newtonian-formulation"><span class="header-section-number">1.1.1</span> Newtonian Formulation</h3>
-<p>Classical mechanics as formulated by Isaac Newton (1643–1727) is all about forces. Newtonian mechanics works well for problems where we know the forces and have a reasonable coordinate system. In these cases, the net force acting on a system at position <span class="math inline">\(\mathbf{r}\)</span> in Cartesian 3-dimensional space <span class="math inline">\(\left\{ x,y,z \right\}\)</span> is simply:</p>
+<p>Classical mechanics as formulated by Isaac Newton (1643–1727) is built around forces. When we know the forces acting on a system and have a convenient coordinate system, Newton’s second law relates the net force at position <span class="math inline">\(\mathbf{r}\)</span> in three-dimensional Cartesian space <span class="math inline">\(\{x, y, z\}\)</span> to the acceleration:</p>
 <p><span id="eq-newt1"><span class="math display">\[
 F_{\mathrm{net}}(\mathbf{r}) = m\ddot{\mathbf{r}} = m \frac{d^2 \mathbf{r}}{dt^2}.
 \tag{1.1}\]</span></span></p>
-<p>Or, in other words, if we know the net force acting on a system of mass <span class="math inline">\(m\)</span> at position <span class="math inline">\(\mathbf{r}\)</span> at some time <span class="math inline">\(t_0\)</span>, we can use <a href="#eq-newt1" class="quarto-xref">Eq.&nbsp;<span>1.1</span></a> to calculate the position of the system at any future (or past) time. We have completely determined the dynamical evolution of the system.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+<p>If we know the net force acting on a particle of mass <span class="math inline">\(m\)</span> together with its position and velocity at some initial time <span class="math inline">\(t_0\)</span>, integrating <a href="#eq-newt1" class="quarto-xref">Eq.&nbsp;<span>1.1</span></a> yields the particle’s position at any future (or past) instant—completely determining its dynamical evolution.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
 <div id="tip-newtonianEx" class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -589,12 +589,12 @@ Example&nbsp;1.1: A ball tossed straight up (Newton)
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A ball of mass <span class="math inline">\(m\)</span> is at ground level and tossed straight up from an initial position <span class="math inline">\(x_0\)</span> with an initial velocity <span class="math inline">\(\dot{x}_0\)</span> and subject to gravity alone. Calculate the equation of motion for the ball (i.e.&nbsp;where is the ball going to be after some time <span class="math inline">\(t\)</span>?).<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-<p><em>Solution:</em> Since the only force acting on the ball is gravity, we can use the equation for the gravitational force to start our derivation:</p>
+<p>A ball of mass <span class="math inline">\(m\)</span> is tossed straight up from an initial height <span class="math inline">\(x_0\)</span> with an initial velocity <span class="math inline">\(\dot{x}_0\)</span> and moves under gravity alone. Find its equation of motion <span class="math inline">\(x(t)\)</span>.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p><em>Solution:</em> Since gravity is the only force acting on the ball, we start with:</p>
 <p><span id="eq-newt2"><span class="math display">\[
 F_{\mathrm{gravity}}=-mg,
 \tag{1.2}\]</span></span></p>
-<p>with <span class="math inline">\(g\)</span> the gravitational acceleration (<span class="math inline">\(g=9.8\; \mathrm{m}/\mathrm{s}^{2}\)</span>). We can then replace this expression into <a href="#eq-newt1" class="quarto-xref">Eq.&nbsp;<span>1.1</span></a>, to obtain:</p>
+<p>where <span class="math inline">\(g = 9.8\;\mathrm{m}/\mathrm{s}^{2}\)</span> is the gravitational acceleration. Substituting this force into <a href="#eq-newt1" class="quarto-xref">Eq.&nbsp;<span>1.1</span></a> gives:</p>
 <p><span id="eq-newt3"><span class="math display">\[
 \begin{aligned}
 -mg &amp;=m \ddot{\mathbf{r}} \\
@@ -602,7 +602,7 @@ F_{\mathrm{gravity}}=-mg,
 -g &amp;=\frac{d\dot{\mathbf{r}}}{dt}. \\
 \end{aligned}
 \tag{1.3}\]</span></span></p>
-<p>Working in a 1-dimensional case, we can replace <span class="math inline">\(\mathbf{r}\)</span> with position <span class="math inline">\(x\)</span> to obtain:</p>
+<p>Restricting the motion to the vertical coordinate <span class="math inline">\(x\)</span>:</p>
 <p><span id="eq-newt4"><span class="math display">\[
 \begin{aligned}
 -mg &amp;=m \ddot{x} \\
@@ -610,7 +610,7 @@ F_{\mathrm{gravity}}=-mg,
 -g &amp;=\frac{d\dot{x}}{dt}. \\
 \end{aligned}
 \tag{1.4}\]</span></span></p>
-<p>which can then be integrated with respect to time, to obtain:</p>
+<p>Integrating once with respect to time gives the velocity:</p>
 <p><span id="eq-newt5"><span class="math display">\[
 \begin{aligned}
 -g\int_{t=0}^{t} dt &amp;=\int_{\dot{x}_0}^{\dot{x}} d\dot{x}\\
@@ -618,46 +618,45 @@ F_{\mathrm{gravity}}=-mg,
 \frac{dx}{dt} &amp;= \dot{x}_0-gt,\\
 \end{aligned}
 \tag{1.5}\]</span></span></p>
-<p>which can be further integrated with respect to time, to give:</p>
+<p>and integrating a second time gives the position as a function of time:</p>
 <p><span id="eq-newt6"><span class="math display">\[
 \begin{aligned}
 \int_{x_0}^{x} dx &amp;= \int_{t=0}^{t} \dot{x}_0 dt -g \int_{t=0}^{t}tdt\\
 x &amp;= x_0 + \dot{x}_0 t -\frac{1}{2}gt^2.
 \end{aligned}
 \tag{1.6}\]</span></span></p>
-<p>This final equation is the equation of motion for the ball, from which we can calculate the position of the ball at any time <span class="math inline">\(t\)</span>. Notice how the equation of motion does not depend on the mass of the ball!</p>
-<p><em>Numerical problem:</em> How much time will a ball ejected from a height of <span class="math inline">\(1 \;\mathrm{m}\)</span> at an initial velocity of <span class="math inline">\(10 \;\mathrm{m/s}\)</span> take to hit the floor?</p>
-<p>We can use the equation of motion obtained above to solve this problem, and obtain for this specific case <span class="math inline">\(t\simeq2.14\;\mathrm{s}\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Notice that the mass of the ball cancels out completely: the trajectory is independent of <span class="math inline">\(m\)</span>.</p>
+<p><em>Numerical problem:</em> How long does a ball launched from a height of <span class="math inline">\(1\;\mathrm{m}\)</span> with an initial upward velocity of <span class="math inline">\(10\;\mathrm{m/s}\)</span> take to hit the floor?</p>
+<p>Setting <span class="math inline">\(x = 0\)</span> in <a href="#eq-newt6" class="quarto-xref">Eq.&nbsp;<span>1.6</span></a> and solving the quadratic equation for <span class="math inline">\(t &gt; 0\)</span> gives <span class="math inline">\(t \simeq 2.14\;\mathrm{s}\)</span>.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
 </div>
 </div>
 </div>
-<p>Newton’s equation is not the only way of writing the laws of classical mechanics. Physicists have developed other, equivalent formulations, which give exactly the same results but are more convenient for some problems. The most famous are the <em>Lagrangian</em> formulation, based on the difference between the kinetic and the potential energy of a system, and the <em>Hamiltonian</em> formulation, based on their sum.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> Only the second one will be important for us, because it is the one that quantum mechanics is built upon.</p>
+<p>Newton’s equation is not the only way to formulate classical mechanics. Physicists later developed equivalent energy-based formulations—most notably <em>Lagrangian</em> mechanics, built from the difference between kinetic and potential energy, and <em>Hamiltonian</em> mechanics, built from their sum.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a> We focus on the Hamiltonian formulation because quantum mechanics is built directly upon it.</p>
 </section>
 <section id="hamiltonian-formulation" class="level3" data-number="1.1.2">
 <h3 data-number="1.1.2" class="anchored" data-anchor-id="hamiltonian-formulation"><span class="header-section-number">1.1.2</span> Hamiltonian Formulation</h3>
-<p>Newton’s mechanics is built around <em>forces</em>. Hamiltonian mechanics, instead, is built around <em>energy</em>. Its goal is to describe the motion of a system starting from a single function, the total energy, written in terms of where the particle is and how much momentum it has. This is exactly the starting point that we will use in quantum mechanics, which is why we need to get familiar with it now.</p>
-<p>The first ingredient is the <strong>momentum</strong> of a particle of mass <span class="math inline">\(m\)</span> moving with velocity <span class="math inline">\(\dot{x}\)</span> (we will work in one dimension to keep things simple):</p>
+<p>Whereas Newtonian mechanics centers on <em>forces</em>, Hamiltonian mechanics centers on <em>energy</em>, expressing the dynamics of a system through a single total-energy function written in terms of position and momentum. Working in one dimension for simplicity, the <strong>momentum</strong> of a particle of mass <span class="math inline">\(m\)</span> moving with velocity <span class="math inline">\(\dot{x}\)</span> is:</p>
 <p><span id="eq-ham1"><span class="math display">\[
 p = m\dot{x}.
 \tag{1.7}\]</span></span></p>
-<p>Momentum carries the same information as velocity, but, as we will see in the next chapter, it is the quantity that appears naturally when we describe particles in quantum mechanics.</p>
-<p>The second ingredient is the total energy of the system, which is the sum of the kinetic energy, <span class="math inline">\(K\)</span>, and the potential energy, <span class="math inline">\(V\)</span>:</p>
+<p>Momentum carries the same dynamical information as velocity, but—as we will see in the next chapter—it is the quantity that connects naturally to waves in quantum mechanics.</p>
+<p>The total energy of the particle is the sum of its kinetic energy <span class="math inline">\(K\)</span> and potential energy <span class="math inline">\(V\)</span>:</p>
 <p><span id="eq-hamdef"><span class="math display">\[
 H = K + V.
 \tag{1.8}\]</span></span></p>
-<p>When we write this total energy as a function of the position, <span class="math inline">\(x\)</span>, and the momentum, <span class="math inline">\(p\)</span>, we call it the <strong>Hamiltonian</strong> of the system, and we use the symbol <span class="math inline">\(H\)</span>. Since the kinetic energy is <span class="math inline">\(K=\frac{1}{2}m\dot{x}^2\)</span>, and <span class="math inline">\(\dot{x}=p/m\)</span>, we can write <span class="math inline">\(K=\frac{p^2}{2m}\)</span>, and the Hamiltonian of a particle becomes:</p>
+<p>When written as a function of position <span class="math inline">\(x\)</span> and momentum <span class="math inline">\(p\)</span>, this total energy is called the <strong>Hamiltonian</strong>, <span class="math inline">\(H\)</span>. Using <span class="math inline">\(K = \frac{1}{2}m\dot{x}^2\)</span> and <span class="math inline">\(\dot{x} = p/m\)</span>, we can write <span class="math inline">\(K = \frac{p^2}{2m}\)</span>, so the Hamiltonian of a particle in one dimension becomes:</p>
 <p><span id="eq-ham2"><span class="math display">\[
 H(x,p) = \frac{p^2}{2m} + V(x).
 \tag{1.9}\]</span></span></p>
-<p>This equation is the most important result of this section. The first term depends only on the momentum, and it is the same for every system. The second term depends only on the position, and it is what makes each system different: a ball in the gravitational field of the Earth, an electron attracted by a nucleus, or two atoms connected by a chemical bond differ only in their potential energy, <span class="math inline">\(V(x)\)</span>.</p>
-<p>Once we know the Hamiltonian, the motion of the system can be obtained from two simple equations, called <strong>Hamilton’s equations</strong>:</p>
+<p><a href="#eq-ham2" class="quarto-xref">Eq.&nbsp;<span>1.9</span></a> is the central formula of this section. The kinetic-energy term <span class="math inline">\(\frac{p^2}{2m}\)</span> has the exact same form for every particle, while the potential-energy term <span class="math inline">\(V(x)\)</span> encodes the specific physical system—whether a ball in Earth’s gravitational field, an electron bound to a nucleus, or two atoms joined by a chemical bond.</p>
+<p>Given <span class="math inline">\(H(x,p)\)</span>, the time evolution of position and momentum follows from <strong>Hamilton’s equations</strong>:</p>
 <p><span id="eq-ham3"><span class="math display">\[
 \begin{aligned}
 \dot{x}=\frac{dx}{dt} &amp;= +\frac{\partial H}{\partial p}, \\
 \dot{p}=\frac{dp}{dt} &amp;= -\frac{\partial H}{\partial x}.
 \end{aligned}
 \tag{1.10}\]</span></span></p>
-<p>These two equations are less mysterious than they look. If we apply them to <a href="#eq-ham2" class="quarto-xref">Eq.&nbsp;<span>1.9</span></a>, the first one gives <span class="math inline">\(\dot{x}=\frac{p}{m}\)</span>, which is just the definition of momentum, <a href="#eq-ham1" class="quarto-xref">Eq.&nbsp;<span>1.7</span></a>, read backwards. The second one gives <span class="math inline">\(\dot{p}=-\frac{dV}{dx}\)</span>. Since <span class="math inline">\(\dot{p}=m\ddot{x}\)</span>, and since minus the derivative of the potential energy is the force, <span class="math inline">\(F=-\frac{dV}{dx}\)</span>, this is just Newton’s equation, <span class="math inline">\(F=m\ddot{x}\)</span>, written in a different form. Hamilton’s equations, in other words, contain no new physics: they are a different way of organizing the same information, starting from the energy instead of the forces.</p>
+<p>Applying <a href="#eq-ham3" class="quarto-xref">Eq.&nbsp;<span>1.10</span></a> to <a href="#eq-ham2" class="quarto-xref">Eq.&nbsp;<span>1.9</span></a> recovers familiar results: the first equation gives <span class="math inline">\(\dot{x} = p/m\)</span>, which is simply the definition of momentum (<a href="#eq-ham1" class="quarto-xref">Eq.&nbsp;<span>1.7</span></a>), and the second gives <span class="math inline">\(\dot{p} = -dV/dx\)</span>, which—since <span class="math inline">\(\dot{p} = m\ddot{x}\)</span> and <span class="math inline">\(F = -dV/dx\)</span>—is just Newton’s second law <span class="math inline">\(F = m\ddot{x}\)</span> rewritten. Hamilton’s equations contain no new physics; they reorganize the same mechanics around energy rather than force.</p>
 <div id="tip-hamex1" class="callout callout-style-default callout-tip no-icon callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -670,19 +669,18 @@ Example&nbsp;1.2: The same ball, using the Hamiltonian
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Let’s apply the Hamiltonian formulation to the same problem as in the previous example: a ball of mass <span class="math inline">\(m\)</span> tossed straight up and subject only to gravity.</p>
-<p>The potential energy of the ball at height <span class="math inline">\(x\)</span> is <span class="math inline">\(V(x)=mgx\)</span>, so the Hamiltonian, <a href="#eq-ham2" class="quarto-xref">Eq.&nbsp;<span>1.9</span></a>, is:</p>
+<p>We can solve the same vertical ball-toss problem using the Hamiltonian formulation. At height <span class="math inline">\(x\)</span>, the gravitational potential energy is <span class="math inline">\(V(x) = mgx\)</span>, so <a href="#eq-ham2" class="quarto-xref">Eq.&nbsp;<span>1.9</span></a> becomes:</p>
 <p><span id="eq-ham4"><span class="math display">\[
 H=\frac{p^2}{2m}+mgx.
 \tag{1.11}\]</span></span></p>
-<p>Hamilton’s equations, <a href="#eq-ham3" class="quarto-xref">Eq.&nbsp;<span>1.10</span></a>, give:</p>
+<p>Hamilton’s equations (<a href="#eq-ham3" class="quarto-xref">Eq.&nbsp;<span>1.10</span></a>) then give:</p>
 <p><span id="eq-ham5"><span class="math display">\[
 \begin{aligned}
 \dot{x} &amp;= \frac{\partial H}{\partial p} = \frac{p}{m}, \\
 \dot{p} &amp;=-\frac{\partial H}{\partial x} = -mg.
 \end{aligned}
 \tag{1.12}\]</span></span></p>
-<p>The second equation tells us that the momentum of the ball decreases at a constant rate, <span class="math inline">\(p(t)=p_0-mgt\)</span>, where <span class="math inline">\(p_0=m\dot{x}_0\)</span> is the initial momentum. Replacing it in the first equation, we obtain <span class="math inline">\(\dot{x}=\dot{x}_0-gt\)</span>, and integrating once more we obtain the same equation of motion that we found with Newton’s method:</p>
+<p>The second equation shows that the momentum decreases linearly in time, <span class="math inline">\(p(t) = p_0 - mgt\)</span>, where <span class="math inline">\(p_0 = m\dot{x}_0\)</span>. Substituting <span class="math inline">\(p(t)\)</span> into the first equation yields <span class="math inline">\(\dot{x} = \dot{x}_0 - gt\)</span>, and integrating once more recovers the exact equation of motion found via Newton’s law:</p>
 <p><span id="eq-ham6"><span class="math display">\[
 x = x_0 + \dot{x}_0 t -\frac{1}{2}gt^2.
 \tag{1.13}\]</span></span></p>
@@ -698,42 +696,37 @@ x = x_0 + \dot{x}_0 t -\frac{1}{2}gt^2.
 </section>
 <section id="coulombs-law" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="coulombs-law"><span class="header-section-number">1.2</span> Coulomb’s Law</h2>
-<p>Chemistry is, in the end, all about charged particles: positive nuclei and negative electrons. The force between them is described by <strong>Coulomb’s law</strong>, discovered by Charles-Augustin de Coulomb in 1785. For two point charges <span class="math inline">\(q_1\)</span> and <span class="math inline">\(q_2\)</span> at a distance <span class="math inline">\(r\)</span> from each other, the force is:</p>
+<p>At the atomic scale, chemistry is governed by electrostatic interactions between positively charged nuclei and negatively charged electrons. Charles-Augustin de Coulomb established in 1785 that the electrostatic force between two point charges <span class="math inline">\(q_1\)</span> and <span class="math inline">\(q_2\)</span> separated by a distance <span class="math inline">\(r\)</span> is:</p>
 <p><span id="eq-coulomb1"><span class="math display">\[
 F = \frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^{2}},
 \tag{1.14}\]</span></span></p>
-<p>where <span class="math inline">\(\varepsilon_0=8.854\times10^{-12}\;\mathrm{C^2\,J^{-1}\,m^{-1}}\)</span> is the <em>vacuum permittivity</em>, a constant that sets the strength of electric forces. The force acts along the line that joins the two charges, and <a href="#eq-coulomb1" class="quarto-xref">Eq.&nbsp;<span>1.14</span></a> tells us two things:</p>
-<ul>
-<li><strong>The sign.</strong> If the two charges have the same sign, <span class="math inline">\(q_1q_2&gt;0\)</span> and the force is positive: the charges repel each other. If they have opposite signs, as for an electron and a nucleus, <span class="math inline">\(q_1q_2&lt;0\)</span> and the force is negative: the charges attract each other.</li>
-<li><strong>The distance dependence.</strong> The force decreases with the <em>square</em> of the distance: doubling the distance between the charges makes the force four times weaker.</li>
-</ul>
-<p>You may also find the same law written in terms of the <strong>electric field</strong>, <span class="math inline">\(\mathbf{E}\)</span>. We can think of each charge as creating a field around itself, and of the other charge as feeling a force <span class="math inline">\(\mathbf{F}=q\,\mathbf{E}\)</span> from that field. The two descriptions are equivalent, and we will mention the electric field again only when we discuss how light interacts with molecules (<a href="13_Spectroscopy.html" class="quarto-xref"><span>Chapter 13</span></a>).</p>
+<p>where <span class="math inline">\(\varepsilon_0 = 8.854 \times 10^{-12}\;\mathrm{C^2\,J^{-1}\,m^{-1}}\)</span> is the <em>vacuum permittivity</em>. The force acts along the line connecting the two charges and obeys an inverse-square law (doubling <span class="math inline">\(r\)</span> reduces the force by a factor of four). When <span class="math inline">\(q_1\)</span> and <span class="math inline">\(q_2\)</span> carry the same sign, <span class="math inline">\(q_1 q_2 &gt; 0\)</span> and the force is repulsive; when they carry opposite signs, such as an electron and a nucleus, <span class="math inline">\(q_1 q_2 &lt; 0\)</span> and the force is attractive.</p>
+<p>The same interaction can also be phrased in terms of the <strong>electric field</strong>, <span class="math inline">\(\mathbf{E}\)</span>: one charge establishes an electric field throughout space, and a second charge <span class="math inline">\(q\)</span> experiences a force <span class="math inline">\(\mathbf{F} = q\,\mathbf{E}\)</span>. Both descriptions are completely equivalent; we will return to the electric-field picture when we study how light interacts with molecules in <a href="13_Spectroscopy.html" class="quarto-xref"><span>Chapter 13</span></a>.</p>
 <section id="electrostatic-potential-energy" class="level3" data-number="1.2.1">
-<h3 data-number="1.2.1" class="anchored" data-anchor-id="electrostatic-potential-energy"><span class="header-section-number">1.2.1</span> Electrostatic potential energy</h3>
-<p>In quantum mechanics, as we will see in <a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a>, we do not work with forces, but with energies. So what we really need is the <strong>potential energy</strong> of two charges, <span class="math inline">\(V(r)\)</span>. This is the energy stored in the pair of charges, and it is equal to the work that we have to do to bring them from very far apart (where they do not interact, and <span class="math inline">\(V=0\)</span>) to the distance <span class="math inline">\(r\)</span>. Since the force changes with the distance, this work is an integral:</p>
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="electrostatic-potential-energy"><span class="header-section-number">1.2.1</span> Electrostatic Potential Energy</h3>
+<p>Because quantum mechanics works with energies rather than forces (<a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a>), the quantity we actually need in the Hamiltonian is the <strong>electrostatic potential energy</strong>, <span class="math inline">\(V(r)\)</span>. Taking the zero of potential energy at infinite separation (<span class="math inline">\(V(\infty) = 0\)</span>), <span class="math inline">\(V(r)\)</span> equals the work required to bring the two charges from infinity to a separation <span class="math inline">\(r\)</span> against the electrostatic force:</p>
 <p><span id="eq-coulomb5"><span class="math display">\[
 V(r) = -\int_{\infty}^{r} F(r')\,dr' = -\frac{q_1q_2}{4\pi\varepsilon_0}\int_{\infty}^{r}\frac{dr'}{r'^2} = \frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r}.
 \tag{1.15}\]</span></span></p>
-<p>(The minus sign is there because we push <em>against</em> the force: for two charges that repel, we need to do work to bring them closer, and the potential energy is positive.)</p>
-<p><a href="#eq-coulomb5" class="quarto-xref">Eq.&nbsp;<span>1.15</span></a> is the most important result of this section, and it will appear in almost every chapter of this book. Notice how similar it is to <a href="#eq-coulomb1" class="quarto-xref">Eq.&nbsp;<span>1.14</span></a>, but with <span class="math inline">\(r\)</span> instead of <span class="math inline">\(r^2\)</span> in the denominator. As a consequence, the potential energy decreases with distance more slowly than the force does.</p>
-<p>For an electron (<span class="math inline">\(q_1=-e\)</span>) and a proton (<span class="math inline">\(q_2=+e\)</span>), with <span class="math inline">\(e=1.602\times10^{-19}\;\mathrm{C}\)</span>, the potential energy is always negative, and it becomes more and more negative as the two particles get closer:</p>
+<p>The minus sign in front of the integral reflects pushing <em>against</em> the internal force: bringing two like charges closer requires positive work and stores positive potential energy.</p>
+<p><a href="#eq-coulomb5" class="quarto-xref">Eq.&nbsp;<span>1.15</span></a> will reappear in nearly every chapter of this book. Notice that <span class="math inline">\(V(r)\)</span> falls off as <span class="math inline">\(1/r\)</span> rather than <span class="math inline">\(1/r^2\)</span>, decaying with distance more slowly than the force. For an electron (<span class="math inline">\(q_1 = -e\)</span>) and a proton (<span class="math inline">\(q_2 = +e\)</span>), with elementary charge <span class="math inline">\(e = 1.602 \times 10^{-19}\;\mathrm{C}\)</span>, the potential energy is everywhere negative and grows deeper as the particles approach each other:</p>
 <p><span id="eq-coulomb6"><span class="math display">\[
 V(r) = -\frac{e^2}{4\pi\varepsilon_0\,r}.
 \tag{1.16}\]</span></span></p>
-<p>To get a feeling for the numbers, at a distance of <span class="math inline">\(0.529\;\text{Å}\)</span> (the typical size of a hydrogen atom, as we will see in <a href="02_Motivation.html" class="quarto-xref"><span>Chapter 2</span></a>), <a href="#eq-coulomb6" class="quarto-xref">Eq.&nbsp;<span>1.16</span></a> gives <span class="math inline">\(V=-4.36\times10^{-18}\;\mathrm{J}\)</span> per electron–proton pair, or <span class="math inline">\(-2625\;\text{kJ/mol}\)</span>. This is several times larger than the energy of a typical chemical bond (a few hundred kJ/mol), which tells us that the Coulomb interaction is more than strong enough to hold atoms and molecules together.</p>
+<p>At <span class="math inline">\(r = 0.529\;\text{Å}\)</span> (the characteristic radius of a hydrogen atom, which we will meet in <a href="02_Motivation.html" class="quarto-xref"><span>Chapter 2</span></a>), <a href="#eq-coulomb6" class="quarto-xref">Eq.&nbsp;<span>1.16</span></a> gives <span class="math inline">\(V = -4.36 \times 10^{-18}\;\mathrm{J}\)</span> per electron–proton pair, or <span class="math inline">\(-2625\;\text{kJ/mol}\)</span>—several times larger than a typical covalent bond energy (a few hundred kJ/mol), confirming that Coulomb attraction easily holds atoms and molecules together.</p>
 </section>
 </section>
 <section id="sec-ClassicalWaves" class="level2" data-number="1.3">
 <h2 data-number="1.3" class="anchored" data-anchor-id="sec-ClassicalWaves"><span class="header-section-number">1.3</span> Classical Waves</h2>
-<p>The last ingredient of classical physics that we need is the description of waves. Waves are everywhere: on the surface of water, in a vibrating guitar string, in sound, and in light. As we will see in the next two chapters, the central idea of quantum mechanics is that particles such as electrons also behave like waves, and the mathematics of quantum mechanics is, to a large extent, the mathematics of waves.</p>
+<p>The final classical topic we need is wave physics. From ripples on water and vibrating guitar strings to sound and light, wave motion follows universal mathematical rules—and as we will see in the next two chapters, microscopic particles such as electrons also exhibit wave behavior.</p>
 <section id="describing-a-wave" class="level3" data-number="1.3.1">
-<h3 data-number="1.3.1" class="anchored" data-anchor-id="describing-a-wave"><span class="header-section-number">1.3.1</span> Describing a wave</h3>
-<p>A wave is a disturbance that repeats itself in space and time. Think of a long rope that you shake up and down at one end: a pattern of crests and troughs travels along the rope, even though each piece of rope only moves up and down. A snapshot of such a wave is shown in <a href="#fig-Fig1c1" class="quarto-xref">Fig.&nbsp;<span>1.1</span></a>. We can describe it with a few quantities:</p>
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="describing-a-wave"><span class="header-section-number">1.3.1</span> Describing a Wave</h3>
+<p>A wave is a disturbance that propagates through space and time while oscillating periodically. If you shake one end of a taut rope up and down, a pattern of crests and troughs travels down the rope even though each segment of rope moves only transversely. For a snapshot of such a wave (<a href="#fig-Fig1c1" class="quarto-xref">Fig.&nbsp;<span>1.1</span></a>), we define four basic parameters:</p>
 <ul>
-<li>The <strong>amplitude</strong>, <span class="math inline">\(A\)</span>, is the maximum displacement from the rest position.</li>
-<li>The <strong>wavelength</strong>, <span class="math inline">\(\lambda\)</span>, is the distance between two neighboring crests (or troughs).</li>
-<li>The <strong>frequency</strong>, <span class="math inline">\(\nu\)</span>, is the number of crests that pass by a fixed point every second. Its inverse, <span class="math inline">\(1/\nu\)</span>, is the <strong>period</strong>, the time between two crests.</li>
-<li>The <strong>speed</strong>, <span class="math inline">\(v\)</span>, is how fast the crests move. Since one wavelength passes by every period, the three quantities are related by:</li>
+<li><strong>Amplitude (<span class="math inline">\(A\)</span>):</strong> the maximum displacement from the equilibrium (rest) position.</li>
+<li><strong>Wavelength (<span class="math inline">\(\lambda\)</span>):</strong> the spatial distance between two consecutive crests (or troughs).</li>
+<li><strong>Frequency (<span class="math inline">\(\nu\)</span>):</strong> the number of complete cycles passing a fixed point per second; its reciprocal, <span class="math inline">\(1/\nu\)</span>, is the <strong>period</strong>.</li>
+<li><strong>Speed (<span class="math inline">\(v\)</span>):</strong> the rate at which a crest advances; because the wave travels one wavelength in one period,</li>
 </ul>
 <p><span id="eq-wave1"><span class="math display">\[
 v = \lambda\nu.
@@ -748,32 +741,29 @@ Figure&nbsp;1.1: A traveling wave at <span class="math inline">\(t=0\)</span> (s
 </figcaption>
 </figure>
 </div>
-<p>Mathematically, the displacement <span class="math inline">\(y\)</span> of the rope at position <span class="math inline">\(x\)</span> and time <span class="math inline">\(t\)</span> for a wave moving to the right can be written as:</p>
+<p>For a sinusoidal wave traveling in the <span class="math inline">\(+x\)</span> direction, the displacement <span class="math inline">\(y\)</span> at position <span class="math inline">\(x\)</span> and time <span class="math inline">\(t\)</span> is:</p>
 <p><span id="eq-wave2"><span class="math display">\[
 y(x,t) = A\sin(kx-\omega t),
 \tag{1.18}\]</span></span></p>
-<p>where we have introduced two quantities that make the formulas simpler: the <strong>wave vector</strong>, <span class="math inline">\(k=\frac{2\pi}{\lambda}\)</span>, which tells us how many radians the wave advances per unit length, and the <strong>angular frequency</strong>, <span class="math inline">\(\omega=2\pi\nu\)</span>, which tells us how many radians it advances per unit time. You can check that <a href="#eq-wave2" class="quarto-xref">Eq.&nbsp;<span>1.18</span></a> repeats itself every time <span class="math inline">\(x\)</span> increases by <span class="math inline">\(\lambda\)</span> (at fixed <span class="math inline">\(t\)</span>) or <span class="math inline">\(t\)</span> increases by <span class="math inline">\(1/\nu\)</span> (at fixed <span class="math inline">\(x\)</span>), and that the crests move with speed <span class="math inline">\(v=\omega/k=\lambda\nu\)</span>.</p>
-<section id="a-useful-mathematical-tool-complex-waves" class="level4 unnumbered">
-<h4 class="unnumbered anchored" data-anchor-id="a-useful-mathematical-tool-complex-waves">A useful mathematical tool: complex waves</h4>
-<p>In quantum mechanics, waves are usually written using complex numbers instead of sines and cosines. The reason is <strong>Euler’s formula</strong>, which connects the exponential function with the trigonometric functions:</p>
+<p>where the <strong>wave number</strong> (or wave vector magnitude) <span class="math inline">\(k = \frac{2\pi}{\lambda}\)</span> measures radians of phase per unit length, and the <strong>angular frequency</strong> <span class="math inline">\(\omega = 2\pi\nu\)</span> measures radians of phase per unit time. Increasing <span class="math inline">\(x\)</span> by <span class="math inline">\(\lambda\)</span> (at fixed <span class="math inline">\(t\)</span>) or <span class="math inline">\(t\)</span> by <span class="math inline">\(1/\nu\)</span> (at fixed <span class="math inline">\(x\)</span>) shifts the phase by <span class="math inline">\(2\pi\)</span> and leaves <span class="math inline">\(y(x,t)\)</span> unchanged, while crests of constant phase (<span class="math inline">\(kx - \omega t = \text{const.}\)</span>) move at speed <span class="math inline">\(v = \omega/k = \lambda\nu\)</span>.</p>
+<p>In quantum mechanics, waves are almost always written as complex exponentials rather than sines and cosines by using <strong>Euler’s formula</strong>:</p>
 <p><span id="eq-euler"><span class="math display">\[
 e^{i\theta}=\cos\theta + i\sin\theta,
 \tag{1.19}\]</span></span></p>
-<p>where <span class="math inline">\(i=\sqrt{-1}\)</span> is the imaginary unit (complex numbers are reviewed in <a href="A1_Math.html#sec-MathComplex" class="quarto-xref"><span>Sec. A.1</span></a>). Using this formula, we can write a wave as:</p>
+<p>where <span class="math inline">\(i = \sqrt{-1}\)</span> is the imaginary unit (complex numbers are reviewed in <a href="A1_Math.html#sec-MathComplex" class="quarto-xref"><span>Sec. A.1</span></a>). Applying <a href="#eq-euler" class="quarto-xref">Eq.&nbsp;<span>1.19</span></a> lets us express a traveling wave as:</p>
 <p><span id="eq-wave3"><span class="math display">\[
 y(x,t) = A\,e^{i(kx-\omega t)} = A\cos(kx-\omega t) + iA\sin(kx-\omega t),
 \tag{1.20}\]</span></span></p>
-<p>which contains both a cosine wave (the real part) and a sine wave (the imaginary part). The advantage is that exponentials are much easier to differentiate than sines and cosines: taking a derivative with respect to <span class="math inline">\(x\)</span> simply multiplies the function by <span class="math inline">\(ik\)</span>, since <span class="math inline">\(\frac{d}{dx}e^{ikx}=ike^{ikx}\)</span>. We will start from exactly this form of a wave when we introduce the Schrödinger equation in <a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a>.</p>
-</section>
+<p>whose real and imaginary parts are cosine and sine waves. Complex exponentials are far easier to differentiate than trigonometric functions—differentiating <span class="math inline">\(e^{ikx}\)</span> with respect to <span class="math inline">\(x\)</span> simply multiplies the function by <span class="math inline">\(ik\)</span>—which is why we start directly from <a href="#eq-wave3" class="quarto-xref">Eq.&nbsp;<span>1.20</span></a> when introducing the Schrödinger equation in <a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a>.</p>
 </section>
 <section id="the-wave-equation" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="the-wave-equation"><span class="header-section-number">1.3.2</span> The wave equation</h3>
-<p>Just as Newton’s equation describes the motion of a particle, there is an equation that describes the motion of a wave. For a wave moving along a string, it is called the <strong>classical wave equation</strong>:</p>
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="the-wave-equation"><span class="header-section-number">1.3.2</span> The Wave Equation</h3>
+<p>Just as Newton’s second law governs particle trajectories, the <strong>classical wave equation</strong> governs the propagation of a wave along a string:</p>
 <p><span id="eq-waveeq"><span class="math display">\[
 \frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2}\frac{\partial^2 y}{\partial t^2}.
 \tag{1.21}\]</span></span></p>
-<p>The left-hand side measures how curved the string is at a given point, and the right-hand side measures how fast that point accelerates up or down. In words, the equation says that the more a piece of string is curved, the faster it accelerates back towards a straight line. We can check that <a href="#eq-wave2" class="quarto-xref">Eq.&nbsp;<span>1.18</span></a> is a solution: taking two derivatives with respect to <span class="math inline">\(x\)</span> gives <span class="math inline">\(-k^2y\)</span>, and taking two derivatives with respect to <span class="math inline">\(t\)</span> gives <span class="math inline">\(-\omega^2y\)</span>. Replacing them in <a href="#eq-waveeq" class="quarto-xref">Eq.&nbsp;<span>1.21</span></a>, we obtain <span class="math inline">\(-k^2y=-\frac{\omega^2}{v^2}y\)</span>, which is true as long as <span class="math inline">\(v=\omega/k\)</span>, the relation between speed, frequency, and wavelength that we already found.</p>
-<p>An important property of the wave equation is that it is <strong>linear</strong>: if <span class="math inline">\(y_1(x,t)\)</span> and <span class="math inline">\(y_2(x,t)\)</span> are two solutions, their sum, <span class="math inline">\(y_1+y_2\)</span>, is also a solution. This is called the <strong>principle of superposition</strong>, and it means that when two waves meet, their displacements simply add up. If the crests of the two waves coincide (they are <em>in phase</em>), they reinforce each other and produce a larger wave, which is called <strong>constructive interference</strong>. If the crests of one wave coincide with the troughs of the other (they are <em>out of phase</em>), they cancel each other, which is called <strong>destructive interference</strong>. The two cases are shown in <a href="#fig-Fig2c1" class="quarto-xref">Fig.&nbsp;<span>1.2</span></a>. Interference is the signature of wave behavior, and we will see in <a href="08_Weirdness.html" class="quarto-xref"><span>Chapter 8</span></a> that it is also observed for electrons.</p>
+<p>Physically, <span class="math inline">\(\partial^2 y / \partial x^2\)</span> measures the local curvature of the string and <span class="math inline">\(\partial^2 y / \partial t^2\)</span> measures its vertical acceleration: more sharply curved segments snap back faster toward equilibrium. Differentiating <a href="#eq-wave2" class="quarto-xref">Eq.&nbsp;<span>1.18</span></a> twice with respect to <span class="math inline">\(x\)</span> gives <span class="math inline">\(-k^2 y\)</span>, and differentiating twice with respect to <span class="math inline">\(t\)</span> gives <span class="math inline">\(-\omega^2 y\)</span>; substituting both into <a href="#eq-waveeq" class="quarto-xref">Eq.&nbsp;<span>1.21</span></a> gives <span class="math inline">\(-k^2 y = -(\omega^2 / v^2)y\)</span>, which is satisfied whenever <span class="math inline">\(v = \omega/k\)</span>.</p>
+<p>Crucially, <a href="#eq-waveeq" class="quarto-xref">Eq.&nbsp;<span>1.21</span></a> is <strong>linear</strong>: if <span class="math inline">\(y_1(x,t)\)</span> and <span class="math inline">\(y_2(x,t)\)</span> are both solutions, their sum <span class="math inline">\(y_1 + y_2\)</span> is also a solution. This <strong>principle of superposition</strong> means that overlapping waves simply add their displacements. When two waves arrive <em>in phase</em> (crest aligned with crest), their amplitudes reinforce in <strong>constructive interference</strong>; when they arrive <em>out of phase</em> (crest aligned with trough), they cancel in <strong>destructive interference</strong> (<a href="#fig-Fig2c1" class="quarto-xref">Fig.&nbsp;<span>1.2</span></a>). Interference is the hallmark of wave motion, and in <a href="08_Weirdness.html" class="quarto-xref"><span>Chapter 8</span></a> we will see that electrons display it too.</p>
 <div id="fig-Fig2c1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two panels. Left: two identical sine waves in phase add to a wave of twice the amplitude. Right: two sine waves out of phase cancel, giving a flat line.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-Fig2c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -786,54 +776,49 @@ Figure&nbsp;1.2: Superposition of two waves with the same wavelength. Left: when
 </div>
 </section>
 <section id="standing-waves-on-a-string" class="level3" data-number="1.3.3">
-<h3 data-number="1.3.3" class="anchored" data-anchor-id="standing-waves-on-a-string"><span class="header-section-number">1.3.3</span> Standing waves on a string</h3>
-<p>Something very interesting happens when a wave is confined, as on a guitar string of length <span class="math inline">\(L\)</span> fixed at both ends. The waves travel along the string, bounce back at the ends, and interfere with themselves. Most of them cancel out, and only a few special patterns survive. These patterns do not travel along the string; they just oscillate up and down in place, and they are called <strong>standing waves</strong>.</p>
-<p>To find them, we look for solutions of the wave equation in which the shape of the string does not change, but only its size, which oscillates in time:</p>
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="standing-waves-on-a-string"><span class="header-section-number">1.3.3</span> Standing Waves on a String</h3>
+<p>When a wave is confined to a finite interval—such as a guitar string of length <span class="math inline">\(L\)</span> clamped at both ends—waves reflect off the boundaries and interfere with themselves. Most wavelengths cancel out, leaving only discrete stationary oscillation patterns called <strong>standing waves</strong>, whose profiles oscillate up and down in place without traveling.</p>
+<p>To find these patterns, we separate space and time by trying a solution of the form:</p>
 <p><span id="eq-standing1"><span class="math display">\[
-y(x,t) = \psi(x)\cos(\omega t).
+y(x,t) = \psi(x)\cos(\omega t),
 \tag{1.22}\]</span></span></p>
-<p>Here <span class="math inline">\(\psi(x)\)</span> describes the shape of the string, and <span class="math inline">\(\cos(\omega t)\)</span> describes how it oscillates. Replacing <a href="#eq-standing1" class="quarto-xref">Eq.&nbsp;<span>1.22</span></a> in the wave equation, <a href="#eq-waveeq" class="quarto-xref">Eq.&nbsp;<span>1.21</span></a>, the time-dependent factor cancels out, and we are left with an equation for the shape only:</p>
+<p>where <span class="math inline">\(\psi(x)\)</span> describes the spatial shape of the string and <span class="math inline">\(\cos(\omega t)\)</span> describes its oscillation in time. Substituting <a href="#eq-standing1" class="quarto-xref">Eq.&nbsp;<span>1.22</span></a> into <a href="#eq-waveeq" class="quarto-xref">Eq.&nbsp;<span>1.21</span></a> cancels the <span class="math inline">\(\cos(\omega t)\)</span> factor and leaves an ordinary differential equation for <span class="math inline">\(\psi(x)\)</span>:</p>
 <p><span id="eq-standing2"><span class="math display">\[
 \frac{d^2 \psi}{d x^2} = -k^2\psi(x), \qquad k=\frac{\omega}{v}.
 \tag{1.23}\]</span></span></p>
-<p>The solutions of this equation are sines and cosines, <span class="math inline">\(\psi(x)=a\sin(kx)+b\cos(kx)\)</span>. Now we use the fact that the string is fixed at both ends, which gives two <strong>boundary conditions</strong>:</p>
+<p>The general solution is <span class="math inline">\(\psi(x) = a\sin(kx) + b\cos(kx)\)</span>. Clamping the string at both ends imposes two <strong>boundary conditions</strong>:</p>
 <ul>
-<li>At <span class="math inline">\(x=0\)</span>, the string cannot move, so <span class="math inline">\(\psi(0)=0\)</span>. Since <span class="math inline">\(\sin(0)=0\)</span> and <span class="math inline">\(\cos(0)=1\)</span>, this requires <span class="math inline">\(b=0\)</span>, and <span class="math inline">\(\psi(x)=a\sin(kx)\)</span>.</li>
-<li>At <span class="math inline">\(x=L\)</span>, the string cannot move either, so <span class="math inline">\(\psi(L)=a\sin(kL)=0\)</span>. If <span class="math inline">\(a=0\)</span> the string does not vibrate at all, so we need <span class="math inline">\(\sin(kL)=0\)</span>, which is only true when <span class="math inline">\(kL\)</span> is a whole multiple of <span class="math inline">\(\pi\)</span>.</li>
+<li>At <span class="math inline">\(x = 0\)</span>, the string cannot move, so <span class="math inline">\(\psi(0) = 0\)</span>. Since <span class="math inline">\(\sin(0) = 0\)</span> and <span class="math inline">\(\cos(0) = 1\)</span>, this forces <span class="math inline">\(b = 0\)</span>, leaving <span class="math inline">\(\psi(x) = a\sin(kx)\)</span>.</li>
+<li>At <span class="math inline">\(x = L\)</span>, the string is also fixed, so <span class="math inline">\(\psi(L) = a\sin(kL) = 0\)</span>. Aside from the trivial motionless case <span class="math inline">\(a = 0\)</span>, this requires <span class="math inline">\(\sin(kL) = 0\)</span>, meaning <span class="math inline">\(kL\)</span> must be an integer multiple of <span class="math inline">\(\pi\)</span>.</li>
 </ul>
-<p>The second condition can only be satisfied by special values of <span class="math inline">\(k\)</span>, and therefore of the wavelength, <span class="math inline">\(\lambda=2\pi/k\)</span>, and of the frequency, <span class="math inline">\(\nu=v/\lambda\)</span>:</p>
+<p>Consequently, only discrete values of <span class="math inline">\(k\)</span>, wavelength <span class="math inline">\(\lambda = 2\pi/k\)</span>, and frequency <span class="math inline">\(\nu = v/\lambda\)</span> are allowed:</p>
 <p><span id="eq-standing3"><span class="math display">\[
 k_n = \frac{n\pi}{L}, \qquad \lambda_n = \frac{2L}{n}, \qquad \nu_n = \frac{nv}{2L}, \qquad n = 1, 2, 3, \ldots
 \tag{1.24}\]</span></span></p>
-<p>and the corresponding shapes are:</p>
+<p>with spatial profiles:</p>
 <p><span id="eq-standing4"><span class="math display">\[
 \psi_n(x) = a\sin\left(\frac{n\pi x}{L}\right).
 \tag{1.25}\]</span></span></p>
-<p>The first four standing waves are shown in <a href="#fig-Fig3c1" class="quarto-xref">Fig.&nbsp;<span>1.3</span></a>.</p>
+<p>The first four standing waves are plotted in <a href="#fig-Fig3c1" class="quarto-xref">Fig.&nbsp;<span>1.3</span></a>.</p>
 <div id="fig-Fig3c1" class="quarto-float quarto-figure quarto-figure-center anchored" alt="The first four standing waves on a string fixed at both ends, stacked vertically. They have one, two, three, and four half-wavelengths between the ends, and zero, one, two, and three nodes, marked as dots.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-Fig3c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="img/Wave_standing.png" class="img-fluid figure-img" style="width:70.0%" alt="The first four standing waves on a string fixed at both ends, stacked vertically. They have one, two, three, and four half-wavelengths between the ends, and zero, one, two, and three nodes, marked as dots.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-Fig3c1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;1.3: The first four standing waves on a string of length <span class="math inline">\(L\)</span> fixed at both ends (black squares). The solid and dashed lines show the string at its two extreme positions, and the light lines show intermediate positions. The nodes are reported as purple dots.
+Figure&nbsp;1.3: The first four standing waves on a string of length <span class="math inline">\(L\)</span> fixed at both ends (black squares). The solid and dashed lines show the string at its two extreme positions, and the light lines show intermediate positions. The nodes are shown as purple dots.
 </figcaption>
 </figure>
 </div>
-<p>Three things in these results are worth noticing:</p>
-<ol type="1">
-<li><p><strong>Quantization</strong>: a confined wave can only have certain wavelengths and frequencies, labeled by a whole number, <span class="math inline">\(n\)</span>. This is why a guitar string plays a definite note (the frequency with <span class="math inline">\(n=1\)</span>, called the <em>fundamental</em>) together with its <em>overtones</em> (<span class="math inline">\(n=2,3,\ldots\)</span>), and not any frequency at all. Notice that nothing in the wave equation itself is quantized: the quantization comes entirely from the boundary conditions, i.e., from confining the wave.</p></li>
-<li><p><strong>Nodes</strong>: the standing wave with quantum number <span class="math inline">\(n\)</span> has <span class="math inline">\(n-1\)</span> points between the two ends where the string never moves, called <strong>nodes</strong>. The higher the frequency, the more nodes the wave has.</p></li>
-<li><p><strong>The link with quantum mechanics</strong>: in <a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>, we will solve the Schrödinger equation for an electron confined in a one-dimensional box, and we will obtain <em>exactly</em> the same functions as in <a href="#eq-standing4" class="quarto-xref">Eq.&nbsp;<span>1.25</span></a>, with the same conditions on the wavelength. The quantization of the energy of atoms and molecules has the same origin as the quantization of the notes of a guitar: a wave that is confined in a region of space.</p></li>
-</ol>
+<p>Notice how <strong>quantization</strong> arises here: nothing in the wave equation (<a href="#eq-waveeq" class="quarto-xref">Eq.&nbsp;<span>1.21</span></a>) restricts <span class="math inline">\(k\)</span> or <span class="math inline">\(\lambda\)</span>, yet confining the wave between two boundaries permits only integer-indexed wavelengths and frequencies—the <em>fundamental</em> (<span class="math inline">\(n = 1\)</span>) and its <em>overtones</em> (<span class="math inline">\(n = 2, 3, \ldots\)</span>) that give a guitar string its musical pitches. Each standing wave of index <span class="math inline">\(n\)</span> also has <span class="math inline">\(n - 1\)</span> interior stationary points called <strong>nodes</strong> where <span class="math inline">\(\psi_n(x) = 0\)</span>, so higher frequencies exhibit more nodes. In <a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>, solving the Schrödinger equation for an electron trapped in a one-dimensional box will yield the exact same sine functions (<a href="#eq-standing4" class="quarto-xref">Eq.&nbsp;<span>1.25</span></a>) and wavelength condition: quantized atomic and molecular energy levels arise for the very same mathematical reason as the discrete harmonics of a vibrating string.</p>
 </section>
 <section id="light-as-an-electromagnetic-wave" class="level3" data-number="1.3.4">
-<h3 data-number="1.3.4" class="anchored" data-anchor-id="light-as-an-electromagnetic-wave"><span class="header-section-number">1.3.4</span> Light as an electromagnetic wave</h3>
-<p>One more type of wave will be important for us: light. In the 19th century, James Clerk Maxwell showed that light is a wave of oscillating electric and magnetic fields, called an <em>electromagnetic wave</em>. In a vacuum, all electromagnetic waves travel at the same speed, the speed of light, <span class="math inline">\(c=2.998\times10^8\;\text{m/s}\)</span>, so <a href="#eq-wave1" class="quarto-xref">Eq.&nbsp;<span>1.17</span></a> becomes:</p>
+<h3 data-number="1.3.4" class="anchored" data-anchor-id="light-as-an-electromagnetic-wave"><span class="header-section-number">1.3.4</span> Light as an Electromagnetic Wave</h3>
+<p>In the nineteenth century, James Clerk Maxwell demonstrated that light is an <em>electromagnetic wave</em>—coupled electric and magnetic fields oscillating perpendicularly to each other and to the direction of propagation. In a vacuum, all electromagnetic waves travel at the speed of light, <span class="math inline">\(c = 2.998 \times 10^8\;\text{m/s}\)</span>, so <a href="#eq-wave1" class="quarto-xref">Eq.&nbsp;<span>1.17</span></a> becomes:</p>
 <p><span id="eq-light1"><span class="math display">\[
 c = \lambda\nu.
 \tag{1.26}\]</span></span></p>
-<p>Different wavelengths correspond to different types of radiation, which together form the <em>electromagnetic spectrum</em>: from radio waves (wavelengths of meters or more), to microwaves (millimeters to centimeters), infrared (micrometers), visible light (<span class="math inline">\(400\)</span>–<span class="math inline">\(700\;\text{nm}\)</span>), ultraviolet, X-rays, and gamma rays (shorter than a billionth of a meter). In classical physics, the energy carried by an electromagnetic wave depends on its amplitude (the brighter the light, the more energy it carries), and not on its frequency. As we will see in the next chapter, this classical picture of light is one of the first things that quantum mechanics had to change.</p>
+<p>Across the <em>electromagnetic spectrum</em>, wavelength spans from meters or more in radio waves down through microwaves (millimeters to centimeters), infrared (micrometers), visible light (<span class="math inline">\(400\)</span>–<span class="math inline">\(700\;\text{nm}\)</span>), ultraviolet, and X-rays to gamma rays (shorter than <span class="math inline">\(10^{-9}\;\text{m}\)</span>). According to classical electromagnetism, the energy delivered by a light wave depends solely on its intensity (the square of its amplitude), not on its frequency. As we will see in the next chapter, experiments on light and matter quickly overturned that classical assumption.</p>
 </section>
 </section>
 <section id="sec-rev1" class="level2" data-number="1.4">
@@ -841,11 +826,11 @@ c = \lambda\nu.
 <section id="key-ideas" class="level3" data-number="1.4.1">
 <h3 data-number="1.4.1" class="anchored" data-anchor-id="key-ideas"><span class="header-section-number">1.4.1</span> Key Ideas</h3>
 <ul>
-<li>Newton’s equation, <span class="math inline">\(F=m\ddot{x}\)</span>, determines the trajectory of a particle once we know the forces and the initial conditions.</li>
-<li>The Hamiltonian, <span class="math inline">\(H=\frac{p^2}{2m}+V(x)\)</span>, describes the same physics through the total energy, which is conserved. It is the bridge to quantum mechanics.</li>
-<li>Charged particles interact through the Coulomb potential energy, <span class="math inline">\(V(r)=\frac{q_1q_2}{4\pi\varepsilon_0 r}\)</span>, which is negative (attractive) for an electron and a nucleus.</li>
-<li>Waves are described by their wavelength, frequency, and speed, <span class="math inline">\(v=\lambda\nu\)</span>, and they are conveniently written as complex exponentials using Euler’s formula.</li>
-<li>A wave confined between two fixed points can only have certain wavelengths: confinement leads to quantization, and higher frequencies mean more nodes.</li>
+<li>Newton’s equation, <span class="math inline">\(F = m\ddot{x}\)</span>, determines the trajectory of a particle once the forces and initial position and velocity are known.</li>
+<li>The Hamiltonian, <span class="math inline">\(H = \frac{p^2}{2m} + V(x)\)</span>, expresses the same mechanics in terms of conserved total energy and serves as the starting point for quantum mechanics.</li>
+<li>Charged particles interact via the Coulomb potential energy, <span class="math inline">\(V(r) = \frac{q_1 q_2}{4\pi\varepsilon_0 r}\)</span>, which is negative (attractive) between an electron and a nucleus.</li>
+<li>Waves satisfy <span class="math inline">\(v = \lambda\nu\)</span> and are conveniently written as complex exponentials via Euler’s formula, <span class="math inline">\(e^{i\theta} = \cos\theta + i\sin\theta\)</span>.</li>
+<li>Confining a wave between fixed boundaries quantizes its allowed wavelengths and frequencies, producing standing waves with <span class="math inline">\(n - 1\)</span> interior nodes.</li>
 </ul>
 </section>
 <section id="sec-quest1" class="level3" data-number="1.4.2">
@@ -973,10 +958,10 @@ c = \lambda\nu.
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr>
 <ol>
-<li id="fn1"><p>Notice that <span class="math inline">\(\mathbf{r}\)</span> <span class="math inline">\(\in\)</span> <span class="math inline">\(\mathbb{R}^{3}\)</span> is the position vector and <span class="math inline">\(\dot{\mathbf{r}}\)</span> <span class="math inline">\(\in\)</span> <span class="math inline">\(\mathbb{R}^{3}\)</span> is the velocity vector. As such, all the equations of classical mechanics are vector equations in 3-dimensional space, and not just simple numerical equations. To simplify the picture, we can restrict ourselves to a 1-dimensional space, replace <span class="math inline">\(\mathbf{r}\)</span> with <span class="math inline">\(x\)</span>, and forget the complications of vector algebra, as we do in the examples.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>This example is based on <a href="https://rhettallain.com/2018/10/31/classical-mechanics-newtonian-lagrangian-and-hamiltonian/">Rhett Allain’s blog post on classical mechanics</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Can you write a python program to do this calculation?<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>The Lagrangian formulation is very powerful for complicated mechanical systems, such as a pendulum hanging from a moving support, but we will not need it in this textbook. Interested readers can find an introduction in the <a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics">Wikipedia article on Lagrangian mechanics</a>.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>Here <span class="math inline">\(\mathbf{r} \in \mathbb{R}^{3}\)</span> is the position vector and <span class="math inline">\(\dot{\mathbf{r}} \in \mathbb{R}^{3}\)</span> is the velocity vector, so the equations of motion are three-dimensional vector equations. In the examples below, we restrict motion to one dimension and replace <span class="math inline">\(\mathbf{r}\)</span> with the scalar coordinate <span class="math inline">\(x\)</span>.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>This example is adapted from <a href="https://rhettallain.com/2018/10/31/classical-mechanics-newtonian-lagrangian-and-hamiltonian/">Rhett Allain’s blog post on classical mechanics</a>.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn3"><p>Can you write a short Python script to solve this equation?<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn4"><p>The Lagrangian formulation is especially effective for constrained systems such as a pendulum attached to a moving support, though we will not need it here; see the <a href="https://en.wikipedia.org/wiki/Lagrangian_mechanics">Wikipedia article on Lagrangian mechanics</a> for an overview.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
 </section>
 

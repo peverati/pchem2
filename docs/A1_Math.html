@@ -523,13 +523,13 @@ window.Quarto = {
   <li><a href="#sec-MathComplex" id="toc-sec-MathComplex" class="nav-link active" data-scroll-target="#sec-MathComplex"><span class="header-section-number">A.1</span> Complex Numbers</a></li>
   <li><a href="#sec-MathDerivatives" id="toc-sec-MathDerivatives" class="nav-link" data-scroll-target="#sec-MathDerivatives"><span class="header-section-number">A.2</span> Derivatives</a>
   <ul class="collapse">
-  <li><a href="#partial-derivatives" id="toc-partial-derivatives" class="nav-link" data-scroll-target="#partial-derivatives"><span class="header-section-number">A.2.1</span> Partial derivatives</a></li>
+  <li><a href="#partial-derivatives" id="toc-partial-derivatives" class="nav-link" data-scroll-target="#partial-derivatives"><span class="header-section-number">A.2.1</span> Partial Derivatives</a></li>
   </ul></li>
   <li><a href="#sec-MathIntegrals" id="toc-sec-MathIntegrals" class="nav-link" data-scroll-target="#sec-MathIntegrals"><span class="header-section-number">A.3</span> Integrals</a></li>
   <li><a href="#sec-MathCoordinates" id="toc-sec-MathCoordinates" class="nav-link" data-scroll-target="#sec-MathCoordinates"><span class="header-section-number">A.4</span> Spherical Polar Coordinates</a></li>
   <li><a href="#sec-MathDeterminants" id="toc-sec-MathDeterminants" class="nav-link" data-scroll-target="#sec-MathDeterminants"><span class="header-section-number">A.5</span> Determinants and Secular Equations</a>
   <ul class="collapse">
-  <li><a href="#secular-equations" id="toc-secular-equations" class="nav-link" data-scroll-target="#secular-equations"><span class="header-section-number">A.5.1</span> Secular equations</a></li>
+  <li><a href="#secular-equations" id="toc-secular-equations" class="nav-link" data-scroll-target="#secular-equations"><span class="header-section-number">A.5.1</span> Secular Equations</a></li>
   </ul></li>
   <li><a href="#sec-MathEigen" id="toc-sec-MathEigen" class="nav-link" data-scroll-target="#sec-MathEigen"><span class="header-section-number">A.6</span> Eigenvalue Problems</a></li>
   </ul>
@@ -558,50 +558,50 @@ window.Quarto = {
 </header>
 
 
-<p>This appendix collects the mathematical tools used throughout the book, with the minimum of theory needed to use them. Each section points to the chapters where the tool is first needed. For a more complete treatment, see the mathematics references in <a href="A3_References.html" class="quarto-xref"><span>Appendix C</span></a>.</p>
+<p>This appendix collects the mathematical tools used throughout the book, with just enough theory to apply them, noting the chapters where each first appears. For fuller treatments, see the mathematics references in <a href="A3_References.html" class="quarto-xref"><span>Appendix C</span></a>.</p>
 <section id="sec-MathComplex" class="level2" data-number="A.1">
 <h2 data-number="A.1" class="anchored" data-anchor-id="sec-MathComplex"><span class="header-section-number">A.1</span> Complex Numbers</h2>
-<p>A complex number has a real part and an imaginary part:</p>
+<p>A complex number combines a real part <span class="math inline">\(a\)</span> and an imaginary part <span class="math inline">\(b\)</span>:</p>
 <p><span id="eq-mcomplex1"><span class="math display">\[
 z = a + ib, \qquad i^2=-1,
 \tag{A.1}\]</span></span></p>
-<p>where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are real numbers. Its <strong>complex conjugate</strong>, <span class="math inline">\(z^*\)</span>, is obtained by replacing <span class="math inline">\(i\)</span> with <span class="math inline">\(-i\)</span> everywhere:</p>
+<p>where <span class="math inline">\(a\)</span> and <span class="math inline">\(b\)</span> are real. Its <strong>complex conjugate</strong>, <span class="math inline">\(z^*\)</span>, replaces <span class="math inline">\(i\)</span> with <span class="math inline">\(-i\)</span> everywhere:</p>
 <p><span id="eq-mcomplex2"><span class="math display">\[
 z^* = a - ib.
 \tag{A.2}\]</span></span></p>
-<p>The product of a complex number with its conjugate is always real and non-negative, and it is called the <strong>squared modulus</strong>:</p>
+<p>Multiplying a complex number by its conjugate always produces a real, nonnegative number—the <strong>squared modulus</strong>:</p>
 <p><span id="eq-mcomplex3"><span class="math display">\[
 |z|^2 = z^*z = (a-ib)(a+ib) = a^2+b^2.
 \tag{A.3}\]</span></span></p>
-<p>This is the reason why wave functions, which can be complex, are always combined as <span class="math inline">\(\psi^*\psi=|\psi|^2\)</span> when we compute probabilities (<a href="03_Schrodinger.html#sec-BornInterpretation" class="quarto-xref"><span>Sec. 3.2</span></a>): the result is guaranteed to be a real, non-negative number.</p>
-<p><strong>Euler’s formula</strong> connects complex exponentials with sines and cosines:</p>
+<p>Combining complex wave functions as <span class="math inline">\(\psi^*\psi = |\psi|^2\)</span> (<a href="03_Schrodinger.html#sec-BornInterpretation" class="quarto-xref"><span>Sec. 3.2</span></a>) therefore guarantees that probability densities are real and nonnegative.</p>
+<p><strong>Euler’s formula</strong> links complex exponentials to trigonometric functions:</p>
 <p><span id="eq-meuler"><span class="math display">\[
-e^{i\theta} = \cos\theta + i\sin\theta,
+e^{i\theta} = \cos\theta + i\sin\theta.
 \tag{A.4}\]</span></span></p>
-<p>and, combining it with its conjugate, <span class="math inline">\(e^{-i\theta} = \cos\theta - i\sin\theta\)</span>:</p>
+<p>Adding and subtracting its conjugate, <span class="math inline">\(e^{-i\theta} = \cos\theta - i\sin\theta\)</span>, inverts the relation:</p>
 <p><span id="eq-meuler2"><span class="math display">\[
 \cos\theta = \frac{e^{i\theta}+e^{-i\theta}}{2}, \qquad \sin\theta = \frac{e^{i\theta}-e^{-i\theta}}{2i}.
 \tag{A.5}\]</span></span></p>
-<p>Two consequences are used often. First, <span class="math inline">\(|e^{i\theta}|^2 = e^{-i\theta}e^{i\theta}=1\)</span> for any real <span class="math inline">\(\theta\)</span>, so a complex exponential is a “pure phase” that does not change probabilities. Second, any complex number can be written in <em>polar form</em>, <span class="math inline">\(z = |z|\,e^{i\theta}\)</span>, with a modulus <span class="math inline">\(|z|\)</span> and a phase <span class="math inline">\(\theta\)</span>. Complex numbers first appear with the classical waves of chapter 1 (<a href="01_Classical.html#eq-euler" class="quarto-xref">Eq.&nbsp;<span>1.19</span></a>), and they are used for plane waves (<a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a>), the particle on a ring (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>), and the spherical harmonics (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>).</p>
+<p>For any real angle <span class="math inline">\(\theta\)</span>, <span class="math inline">\(|e^{i\theta}|^2 = e^{-i\theta}e^{i\theta} = 1\)</span>, so <span class="math inline">\(e^{i\theta}\)</span> acts as a pure phase factor that leaves probabilities unchanged. Every complex number can thus be written in <em>polar form</em>, <span class="math inline">\(z = |z|\,e^{i\theta}\)</span>, separating its modulus <span class="math inline">\(|z|\)</span> from its phase <span class="math inline">\(\theta\)</span>. Complex numbers enter with classical waves in Chapter 1 (<a href="01_Classical.html#eq-euler" class="quarto-xref">Eq.&nbsp;<span>1.19</span></a>) and recur in plane waves (<a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a>), the particle on a ring (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>), and spherical harmonics (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>).</p>
 </section>
 <section id="sec-MathDerivatives" class="level2" data-number="A.2">
 <h2 data-number="A.2" class="anchored" data-anchor-id="sec-MathDerivatives"><span class="header-section-number">A.2</span> Derivatives</h2>
-<p>The derivatives that appear most often in quantum mechanics are:</p>
+<p>The standard derivatives used most frequently in quantum mechanics are:</p>
 <p><span id="eq-mderiv1"><span class="math display">\[
 \frac{d}{dx}e^{ax} = a\,e^{ax}, \qquad \frac{d}{dx}\sin(kx) = k\cos(kx), \qquad \frac{d}{dx}\cos(kx) = -k\sin(kx),
 \tag{A.6}\]</span></span></p>
-<p>together with the <strong>product rule</strong>, <span class="math inline">\(\frac{d}{dx}\left[f(x)g(x)\right] = f'(x)g(x)+f(x)g'(x)\)</span>, and the <strong>chain rule</strong>, <span class="math inline">\(\frac{d}{dx}f\left(g(x)\right) = f'\left(g(x)\right)g'(x)\)</span>. Taking the derivative of <a href="#eq-mderiv1" class="quarto-xref">Eq.&nbsp;<span>A.6</span></a> twice gives:</p>
+<p>together with the <strong>product rule</strong>, <span class="math inline">\(\frac{d}{dx}\left[f(x)g(x)\right] = f'(x)g(x)+f(x)g'(x)\)</span>, and the <strong>chain rule</strong>, <span class="math inline">\(\frac{d}{dx}f\left(g(x)\right) = f'\left(g(x)\right)g'(x)\)</span>. Differentiating <a href="#eq-mderiv1" class="quarto-xref">Eq.&nbsp;<span>A.6</span></a> a second time yields:</p>
 <p><span id="eq-mderiv2"><span class="math display">\[
 \frac{d^2}{dx^2}\sin(kx) = -k^2\sin(kx), \qquad \frac{d^2}{dx^2}e^{ikx} = -k^2e^{ikx}.
 \tag{A.7}\]</span></span></p>
-<p>In both cases, the second derivative returns the same function multiplied by a constant. This is exactly why sines, cosines, and complex exponentials are the solutions of the Schrödinger equation for a free particle and for the particle in a box (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>): they are eigenfunctions of the kinetic energy operator (<a href="#sec-MathEigen" class="quarto-xref"><span>Sec. A.6</span></a>).</p>
+<p>Because taking the second derivative returns the original function multiplied by a constant, sines, cosines, and complex exponentials are eigenfunctions of the kinetic energy operator (<a href="#sec-MathEigen" class="quarto-xref"><span>Sec. A.6</span></a>)—and therefore solutions of the Schrödinger equation for the free particle and the particle in a box (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>).</p>
 <section id="partial-derivatives" class="level3" data-number="A.2.1">
-<h3 data-number="A.2.1" class="anchored" data-anchor-id="partial-derivatives"><span class="header-section-number">A.2.1</span> Partial derivatives</h3>
-<p>When a function depends on more than one variable, such as a wave function <span class="math inline">\(\psi(x,y,z)\)</span>, a <strong>partial derivative</strong> is the derivative with respect to one variable, while all the others are kept constant. For example, for <span class="math inline">\(f(x,y)=x^2y\)</span>:</p>
+<h3 data-number="A.2.1" class="anchored" data-anchor-id="partial-derivatives"><span class="header-section-number">A.2.1</span> Partial Derivatives</h3>
+<p>For a function of several variables, such as a three-dimensional wave function <span class="math inline">\(\psi(x,y,z)\)</span>, a <strong>partial derivative</strong> differentiates with respect to one variable while holding all others fixed. For <span class="math inline">\(f(x,y) = x^2y\)</span>:</p>
 <p><span id="eq-mpartial1"><span class="math display">\[
 \frac{\partial f}{\partial x} = 2xy, \qquad \frac{\partial f}{\partial y} = x^2.
 \tag{A.8}\]</span></span></p>
-<p>The most important combination of partial derivatives in this book is the <strong>Laplacian</strong>, which appears in the kinetic energy operator:</p>
+<p>The combination appearing throughout the kinetic energy operator is the <strong>Laplacian</strong>:</p>
 <p><span id="eq-mlaplacian"><span class="math display">\[
 \nabla^2 = \frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}+\frac{\partial^2}{\partial z^2}.
 \tag{A.9}\]</span></span></p>
@@ -609,86 +609,85 @@ e^{i\theta} = \cos\theta + i\sin\theta,
 </section>
 <section id="sec-MathIntegrals" class="level2" data-number="A.3">
 <h2 data-number="A.3" class="anchored" data-anchor-id="sec-MathIntegrals"><span class="header-section-number">A.3</span> Integrals</h2>
-<p>Normalization, expectation values, and overlap integrals all require integrals. The following ones cover almost every case in the book.</p>
-<p><strong>Sines and cosines</strong> (particle in a box, <a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>), with <span class="math inline">\(n\)</span> and <span class="math inline">\(m\)</span> positive integers:</p>
+<p>Normalization, expectation values, and overlap calculations rely on a handful of standard definite integrals.</p>
+<p>For the particle in a box (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>), sine integrals over <span class="math inline">\([0, a]\)</span> with positive integers <span class="math inline">\(n\)</span> and <span class="math inline">\(m\)</span> give both the normalization constant (<span class="math inline">\(\sqrt{2/a}\)</span>) and orthogonality of distinct states:</p>
 <p><span id="eq-mint1"><span class="math display">\[
-\int_0^a \sin^2\left(\frac{n\pi x}{a}\right)dx = \frac{a}{2}, \qquad \int_0^a \sin\left(\frac{n\pi x}{a}\right)\sin\left(\frac{m\pi x}{a}\right)dx = 0 \quad (n\neq m).
+\int_0^a \sin^2\left(\frac{n\pi x}{a}\right)\,dx = \frac{a}{2}, \qquad \int_0^a \sin\left(\frac{n\pi x}{a}\right)\sin\left(\frac{m\pi x}{a}\right)\,dx = 0 \quad (n\neq m).
 \tag{A.10}\]</span></span></p>
-<p>The first integral gives the normalization constant <span class="math inline">\(\sqrt{2/a}\)</span>; the second one shows that different eigenfunctions are orthogonal.</p>
-<p><strong>Exponentials times powers</strong> (hydrogen atom, <a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>), with <span class="math inline">\(a&gt;0\)</span> and <span class="math inline">\(n=0,1,2,\ldots\)</span>:</p>
+<p>For radial wave functions of the hydrogen atom (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>), powers multiplied by decaying exponentials (<span class="math inline">\(a &gt; 0\)</span>, <span class="math inline">\(n = 0, 1, 2, \ldots\)</span>) integrate to:</p>
 <p><span id="eq-mint2"><span class="math display">\[
-\int_0^\infty x^n e^{-ax}dx = \frac{n!}{a^{n+1}}.
+\int_0^\infty x^n e^{-ax}\,dx = \frac{n!}{a^{n+1}}.
 \tag{A.11}\]</span></span></p>
-<p><strong>Gaussians</strong> (harmonic oscillator, <a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>; also the Gaussian basis functions used in the calculations of <a href="11_Bonds.html" class="quarto-xref"><span>Chapter 11</span></a> and <a href="12_Polyatomic.html" class="quarto-xref"><span>Chapter 12</span></a>), with <span class="math inline">\(a&gt;0\)</span>:</p>
+<p>For the harmonic oscillator (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>) and the Gaussian basis functions of <a href="11_Bonds.html" class="quarto-xref"><span>Chapter 11</span></a> and <a href="12_Polyatomic.html" class="quarto-xref"><span>Chapter 12</span></a>, Gaussian integrals (<span class="math inline">\(a &gt; 0\)</span>) obey:</p>
 <p><span id="eq-mint3"><span class="math display">\[
-\int_{-\infty}^{\infty} e^{-ax^2}dx = \sqrt{\frac{\pi}{a}}, \qquad \int_{-\infty}^{\infty} x^2e^{-ax^2}dx = \frac{1}{2a}\sqrt{\frac{\pi}{a}}.
+\int_{-\infty}^{\infty} e^{-ax^2}\,dx = \sqrt{\frac{\pi}{a}}, \qquad \int_{-\infty}^{\infty} x^2e^{-ax^2}\,dx = \frac{1}{2a}\sqrt{\frac{\pi}{a}}.
 \tag{A.12}\]</span></span></p>
-<p><strong>Symmetry shortcut.</strong> If a function is <em>odd</em>, <span class="math inline">\(f(-x)=-f(x)\)</span>, its integral over a symmetric interval, such as <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span>, is zero. For example, <span class="math inline">\(\int_{-\infty}^{\infty} x\,e^{-ax^2}dx=0\)</span> without any calculation. This shortcut is the origin of many selection rules (<a href="13_Spectroscopy.html" class="quarto-xref"><span>Chapter 13</span></a>).</p>
-<p>As an example, consider the normalization of the hydrogen <span class="math inline">\(1s\)</span> orbital, <span class="math inline">\(\psi=N e^{-r/a_0}\)</span>. Using the volume element of spherical coordinates (<a href="#sec-MathCoordinates" class="quarto-xref"><span>Sec. A.4</span></a>) and <a href="#eq-mint2" class="quarto-xref">Eq.&nbsp;<span>A.11</span></a> with <span class="math inline">\(n=2\)</span> and <span class="math inline">\(a=2/a_0\)</span>:</p>
+<p>Whenever an integrand is <em>odd</em>, <span class="math inline">\(f(-x) = -f(x)\)</span>, its integral over any symmetric interval (such as <span class="math inline">\(-\infty\)</span> to <span class="math inline">\(\infty\)</span>) vanishes identically—for instance, <span class="math inline">\(\int_{-\infty}^{\infty} x\,e^{-ax^2}\,dx = 0\)</span> without calculation. This parity rule underlies many spectroscopic selection rules (<a href="13_Spectroscopy.html" class="quarto-xref"><span>Chapter 13</span></a>).</p>
+<p>As a concrete example, normalizing the hydrogen <span class="math inline">\(1s\)</span> orbital <span class="math inline">\(\psi = N e^{-r/a_0}\)</span> uses the spherical volume element (<a href="#sec-MathCoordinates" class="quarto-xref"><span>Sec. A.4</span></a>) and <a href="#eq-mint2" class="quarto-xref">Eq.&nbsp;<span>A.11</span></a> with <span class="math inline">\(n = 2\)</span> and <span class="math inline">\(a = 2/a_0\)</span>:</p>
 <p><span id="eq-mint4"><span class="math display">\[
-1 = N^2\int_0^{2\pi}\int_0^{\pi}\int_0^\infty e^{-2r/a_0}\,r^2\sin\theta\,dr\,d\theta\,d\varphi = N^2\,(4\pi)\,\frac{2!}{(2/a_0)^3} = N^2\pi a_0^3,
+1 = N^2\int_0^{2\pi}\int_0^{\pi}\int_0^\infty e^{-2r/a_0}\,r^2\sin\theta\,dr\,d\theta\,d\phi = N^2\,(4\pi)\,\frac{2!}{(2/a_0)^3} = N^2\pi a_0^3,
 \tag{A.13}\]</span></span></p>
-<p>which gives <span class="math inline">\(N = 1/\sqrt{\pi a_0^3}\)</span>.</p>
+<p>giving <span class="math inline">\(N = 1/\sqrt{\pi a_0^3}\)</span>.</p>
 </section>
 <section id="sec-MathCoordinates" class="level2" data-number="A.4">
 <h2 data-number="A.4" class="anchored" data-anchor-id="sec-MathCoordinates"><span class="header-section-number">A.4</span> Spherical Polar Coordinates</h2>
-<p>Atoms are spherical, and their wave functions are much simpler to write in <strong>spherical polar coordinates</strong> <span class="math inline">\((r,\theta,\varphi)\)</span> than in Cartesian coordinates <span class="math inline">\((x,y,z)\)</span>. The two sets are related by:</p>
+<p>Because atomic potentials depend only on distance from the nucleus, atomic wave functions simplify dramatically in <strong>spherical polar coordinates</strong> <span class="math inline">\((r, \theta, \phi)\)</span>, related to Cartesian coordinates <span class="math inline">\((x, y, z)\)</span> by:</p>
 <p><span id="eq-mspherical1"><span class="math display">\[
-x = r\sin\theta\cos\varphi, \qquad y = r\sin\theta\sin\varphi, \qquad z = r\cos\theta,
+x = r\sin\theta\cos\phi, \qquad y = r\sin\theta\sin\phi, \qquad z = r\cos\theta,
 \tag{A.14}\]</span></span></p>
-<p>where <span class="math inline">\(r\)</span> is the distance from the origin (<span class="math inline">\(0\le r&lt;\infty\)</span>), <span class="math inline">\(\theta\)</span> is the angle from the <span class="math inline">\(z\)</span> axis (<span class="math inline">\(0\le\theta\le\pi\)</span>), and <span class="math inline">\(\varphi\)</span> is the angle around the <span class="math inline">\(z\)</span> axis (<span class="math inline">\(0\le\varphi&lt;2\pi\)</span>). The volume of a small box in these coordinates is <em>not</em> simply <span class="math inline">\(dr\,d\theta\,d\varphi\)</span>, but:</p>
+<p>where <span class="math inline">\(r \in [0, \infty)\)</span> is the radial distance from the origin, <span class="math inline">\(\theta \in [0, \pi]\)</span> is the polar angle from the <span class="math inline">\(z\)</span> axis, and <span class="math inline">\(\phi \in [0, 2\pi)\)</span> is the azimuthal angle around the <span class="math inline">\(z\)</span> axis. The infinitesimal volume element is not <span class="math inline">\(dr\,d\theta\,d\phi\)</span>, but:</p>
 <p><span id="eq-mspherical2"><span class="math display">\[
-d\tau = r^2\sin\theta\,dr\,d\theta\,d\varphi.
+d\tau = r^2\sin\theta\,dr\,d\theta\,d\phi.
 \tag{A.15}\]</span></span></p>
-<p>The factor <span class="math inline">\(r^2\)</span> is the reason why the radial probability of hydrogen is <span class="math inline">\(r^2R(r)^2\)</span> and not just <span class="math inline">\(R(r)^2\)</span> (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>): there is more volume in a thin shell far from the nucleus than in a thin shell close to it. Integrating the angular part alone gives <span class="math inline">\(\int_0^{2\pi}\int_0^\pi\sin\theta\,d\theta\,d\varphi = 4\pi\)</span>, the solid angle of a full sphere. Finally, the Laplacian of <a href="#eq-mlaplacian" class="quarto-xref">Eq.&nbsp;<span>A.9</span></a> becomes:</p>
+<p>The <span class="math inline">\(r^2\)</span> factor accounts for the larger volume of spherical shells farther from the nucleus and explains why hydrogen’s radial probability density is <span class="math inline">\(r^2 R(r)^2\)</span> rather than <span class="math inline">\(R(r)^2\)</span> alone (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>). Integrating the angular factor over all directions gives the solid angle of a sphere, <span class="math inline">\(\int_0^{2\pi}\int_0^\pi\sin\theta\,d\theta\,d\phi = 4\pi\)</span>. In these coordinates, the Laplacian (<a href="#eq-mlaplacian" class="quarto-xref">Eq.&nbsp;<span>A.9</span></a>) takes the form:</p>
 <p><span id="eq-mspherical3"><span class="math display">\[
-\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\varphi^2}.
+\nabla^2 = \frac{1}{r^2}\frac{\partial}{\partial r}\left(r^2\frac{\partial}{\partial r}\right) + \frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\left(\sin\theta\frac{\partial}{\partial\theta}\right) + \frac{1}{r^2\sin^2\theta}\frac{\partial^2}{\partial\phi^2}.
 \tag{A.16}\]</span></span></p>
-<p>It looks complicated, but each term depends on one variable only, and this is what allows the separation of variables for the particle on a sphere (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>), the rigid rotor (<a href="06_Operators.html" class="quarto-xref"><span>Chapter 6</span></a>), and the hydrogen atom (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>).</p>
+<p>Each derivative acts on a single coordinate, enabling separation of variables for the particle on a sphere (<a href="04_Models.html" class="quarto-xref"><span>Chapter 4</span></a>), the rigid rotor (<a href="06_Operators.html" class="quarto-xref"><span>Chapter 6</span></a>), and the hydrogen atom (<a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>).</p>
 </section>
 <section id="sec-MathDeterminants" class="level2" data-number="A.5">
 <h2 data-number="A.5" class="anchored" data-anchor-id="sec-MathDeterminants"><span class="header-section-number">A.5</span> Determinants and Secular Equations</h2>
-<p>A <strong>determinant</strong> is a single number computed from a square array of numbers. For a <span class="math inline">\(2\times2\)</span> array:</p>
+<p>A <strong>determinant</strong> assigns a single scalar to a square array of numbers. For a <span class="math inline">\(2 \times 2\)</span> matrix:</p>
 <p><span id="eq-mdet1"><span class="math display">\[
 \left|\begin{matrix} a &amp; b \\ c &amp; d \end{matrix}\right| = ad - bc,
 \tag{A.17}\]</span></span></p>
-<p>and for a <span class="math inline">\(3\times3\)</span> array we expand along the first row, multiplying each element by the <span class="math inline">\(2\times2\)</span> determinant left after removing its row and column, with alternating signs:</p>
+<p>and a <span class="math inline">\(3 \times 3\)</span> determinant expands along its first row with alternating signs, multiplying each entry by the <span class="math inline">\(2 \times 2\)</span> determinant obtained after deleting its row and column:</p>
 <p><span id="eq-mdet2"><span class="math display">\[
 \left|\begin{matrix} a &amp; b &amp; c \\ d &amp; e &amp; f \\ g &amp; h &amp; k \end{matrix}\right| = a\left|\begin{matrix} e &amp; f \\ h &amp; k \end{matrix}\right| - b\left|\begin{matrix} d &amp; f \\ g &amp; k \end{matrix}\right| + c\left|\begin{matrix} d &amp; e \\ g &amp; h \end{matrix}\right|.
 \tag{A.18}\]</span></span></p>
-<p>Two properties are important for this book. Exchanging two rows (or two columns) changes the sign of the determinant, and a determinant with two identical rows (or columns) is zero. These are exactly the properties that make Slater determinants antisymmetric and enforce the Pauli exclusion principle (<a href="09_Atoms.html" class="quarto-xref"><span>Chapter 9</span></a>).</p>
+<p>Swapping any two rows (or columns) reverses the sign of a determinant, and any determinant with two identical rows (or columns) vanishes—the exact algebraic properties that make Slater determinants antisymmetric and enforce the Pauli exclusion principle (<a href="09_Atoms.html" class="quarto-xref"><span>Chapter 9</span></a>).</p>
 <section id="secular-equations" class="level3" data-number="A.5.1">
-<h3 data-number="A.5.1" class="anchored" data-anchor-id="secular-equations"><span class="header-section-number">A.5.1</span> Secular equations</h3>
-<p>When a molecular orbital is written as a combination of two basis functions, <span class="math inline">\(\psi = c_a\phi_a + c_b\phi_b\)</span>, the variational method leads to two equations for the two unknown coefficients (<a href="11_Bonds.html" class="quarto-xref"><span>Chapter 11</span></a>):</p>
+<h3 data-number="A.5.1" class="anchored" data-anchor-id="secular-equations"><span class="header-section-number">A.5.1</span> Secular Equations</h3>
+<p>Expanding a molecular orbital in two real, normalized basis functions, <span class="math inline">\(\psi = c_a\phi_a + c_b\phi_b\)</span>, via the variational method yields two coupled linear equations for the coefficients (<a href="11_Bonds.html" class="quarto-xref"><span>Chapter 11</span></a>):</p>
 <p><span id="eq-msecular1"><span class="math display">\[
 \begin{aligned}
 (H_{aa}-E)\,c_a + (H_{ab}-ES)\,c_b &amp;= 0\\
 (H_{ab}-ES)\,c_a + (H_{bb}-E)\,c_b &amp;= 0.
 \end{aligned}
 \tag{A.19}\]</span></span></p>
-<p>This system always has the useless solution <span class="math inline">\(c_a=c_b=0\)</span>. It has other solutions only if the determinant of the coefficients is zero:</p>
+<p>Aside from the trivial solution <span class="math inline">\(c_a = c_b = 0\)</span>, nontrivial solutions exist only when the <strong>secular determinant</strong> vanishes:</p>
 <p><span id="eq-msecular2"><span class="math display">\[
 \left|\begin{matrix} H_{aa}-E &amp; H_{ab}-ES \\ H_{ab}-ES &amp; H_{bb}-E \end{matrix}\right| = 0.
 \tag{A.20}\]</span></span></p>
-<p>This is the <strong>secular determinant</strong>. Expanding it with <a href="#eq-mdet1" class="quarto-xref">Eq.&nbsp;<span>A.17</span></a> gives an equation for <span class="math inline">\(E\)</span> whose solutions are the orbital energies. For a homonuclear diatomic, <span class="math inline">\(H_{aa}=H_{bb}\)</span>, and the two solutions are:</p>
+<p>Expanding via <a href="#eq-mdet1" class="quarto-xref">Eq.&nbsp;<span>A.17</span></a> yields a polynomial whose roots are the orbital energies. For a homonuclear diatomic (<span class="math inline">\(H_{aa} = H_{bb}\)</span>):</p>
 <p><span id="eq-msecular3"><span class="math display">\[
 E_\pm = \frac{H_{aa}\pm H_{ab}}{1\pm S}.
 \tag{A.21}\]</span></span></p>
-<p>Once <span class="math inline">\(E\)</span> is known, each value is substituted back into <a href="#eq-msecular1" class="quarto-xref">Eq.&nbsp;<span>A.19</span></a> to find the ratio <span class="math inline">\(c_b/c_a\)</span>, and normalization fixes the remaining constant. With <span class="math inline">\(n\)</span> basis functions, the determinant is <span class="math inline">\(n\times n\)</span> and gives <span class="math inline">\(n\)</span> orbital energies; this is what the computer solves at each step of the SCF procedure (<a href="10_Molecules.html" class="quarto-xref"><span>Chapter 10</span></a>) and what we solve by hand in Hückel theory (<a href="12_Polyatomic.html" class="quarto-xref"><span>Chapter 12</span></a>).</p>
+<p>Substituting each energy back into <a href="#eq-msecular1" class="quarto-xref">Eq.&nbsp;<span>A.19</span></a> determines the ratio <span class="math inline">\(c_b / c_a\)</span>, and normalization fixes the remaining scale factor. With <span class="math inline">\(n\)</span> basis functions, the <span class="math inline">\(n \times n\)</span> secular determinant yields <span class="math inline">\(n\)</span> orbital energies—solved iteratively by computer in Hartree–Fock SCF calculations (<a href="10_Molecules.html" class="quarto-xref"><span>Chapter 10</span></a>) and analytically in simple Hückel systems (<a href="12_Polyatomic.html" class="quarto-xref"><span>Chapter 12</span></a>).</p>
 </section>
 </section>
 <section id="sec-MathEigen" class="level2" data-number="A.6">
 <h2 data-number="A.6" class="anchored" data-anchor-id="sec-MathEigen"><span class="header-section-number">A.6</span> Eigenvalue Problems</h2>
-<p>An <strong>eigenvalue problem</strong> asks: which functions are left unchanged by an operator, apart from a multiplicative constant? In symbols:</p>
+<p>An <strong>eigenvalue problem</strong> seeks functions <span class="math inline">\(f\)</span> that an operator <span class="math inline">\(\hat{A}\)</span> reproduces up to a scalar constant <span class="math inline">\(a\)</span>:</p>
 <p><span id="eq-meigen1"><span class="math display">\[
 \hat{A}\,f = a\,f,
 \tag{A.22}\]</span></span></p>
-<p>where <span class="math inline">\(f\)</span> is an <strong>eigenfunction</strong> of the operator <span class="math inline">\(\hat{A}\)</span> and the number <span class="math inline">\(a\)</span> is the corresponding <strong>eigenvalue</strong>. We have already seen an example in <a href="#eq-mderiv2" class="quarto-xref">Eq.&nbsp;<span>A.7</span></a>: <span class="math inline">\(\sin(kx)\)</span> is an eigenfunction of <span class="math inline">\(\frac{d^2}{dx^2}\)</span> with eigenvalue <span class="math inline">\(-k^2\)</span>. A counterexample is <span class="math inline">\(x^2\)</span>: its second derivative is <span class="math inline">\(2\)</span>, which is not a constant times <span class="math inline">\(x^2\)</span>, so <span class="math inline">\(x^2\)</span> is not an eigenfunction of <span class="math inline">\(\frac{d^2}{dx^2}\)</span>. The time-independent Schrödinger equation, <span class="math inline">\(\hat{H}\psi = E\psi\)</span>, is an eigenvalue problem in which the operator is the Hamiltonian, the eigenfunctions are the wave functions of the stationary states, and the eigenvalues are their energies (<a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a> and <a href="06_Operators.html" class="quarto-xref"><span>Chapter 6</span></a>).</p>
-<p>When the wave function is expanded in a basis set, the operator becomes a matrix, the eigenfunction becomes a column of coefficients, and the eigenvalue problem becomes a matrix equation, <span class="math inline">\(\mathbf{A}\mathbf{c} = a\,\mathbf{c}\)</span>. For example, the <span class="math inline">\(2\times2\)</span> matrix below has two eigenvectors:</p>
+<p>calling <span class="math inline">\(f\)</span> an <strong>eigenfunction</strong> and <span class="math inline">\(a\)</span> its <strong>eigenvalue</strong>. By <a href="#eq-mderiv2" class="quarto-xref">Eq.&nbsp;<span>A.7</span></a>, <span class="math inline">\(\sin(kx)\)</span> is an eigenfunction of <span class="math inline">\(\frac{d^2}{dx^2}\)</span> with eigenvalue <span class="math inline">\(-k^2\)</span>, whereas <span class="math inline">\(x^2\)</span> is not (its second derivative is <span class="math inline">\(2\)</span>, which is not a constant multiple of <span class="math inline">\(x^2\)</span>). The time-independent Schrödinger equation, <span class="math inline">\(\hat{H}\psi = E\psi\)</span>, is an eigenvalue problem whose eigenfunctions are stationary-state wave functions and whose eigenvalues are their allowed energies (<a href="03_Schrodinger.html" class="quarto-xref"><span>Chapter 3</span></a> and <a href="06_Operators.html" class="quarto-xref"><span>Chapter 6</span></a>).</p>
+<p>Expanding <span class="math inline">\(\psi\)</span> in an orthonormal basis converts the operator into a matrix <span class="math inline">\(\mathbf{A}\)</span>, the eigenfunction into a column vector <span class="math inline">\(\mathbf{c}\)</span> of expansion coefficients, and <a href="#eq-meigen1" class="quarto-xref">Eq.&nbsp;<span>A.22</span></a> into the matrix eigenvalue equation <span class="math inline">\(\mathbf{A}\mathbf{c} = a\,\mathbf{c}\)</span>. For example, the <span class="math inline">\(2 \times 2\)</span> Hückel matrix of ethylene (<a href="12_Polyatomic.html" class="quarto-xref"><span>Chapter 12</span></a>) has eigenvectors:</p>
 <p><span id="eq-meigen2"><span class="math display">\[
-\left(\begin{matrix} \alpha &amp; \beta \\ \beta &amp; \alpha \end{matrix}\right)\left(\begin{matrix} 1 \\ 1 \end{matrix}\right) = (\alpha+\beta)\left(\begin{matrix} 1 \\ 1 \end{matrix}\right), \qquad \left(\begin{matrix} \alpha &amp; \beta \\ \beta &amp; \alpha \end{matrix}\right)\left(\begin{matrix} 1 \\ -1 \end{matrix}\right) = (\alpha-\beta)\left(\begin{matrix} 1 \\ -1 \end{matrix}\right).
+\left(\begin{matrix} \alpha &amp; \beta \\ \beta &amp; \alpha \end{matrix}\right)\left(\begin{matrix} 1 \\ 1 \end{matrix}\right) = (\alpha+\beta)\left(\begin{matrix} 1 \\ 1 \end{matrix}\right), \qquad \left(\begin{matrix} \alpha &amp; \beta \\ \beta &amp; \alpha \end{matrix}\right)\left(\begin{matrix} 1 \\ -1 \end{matrix}\right) = (\alpha-\beta)\left(\begin{matrix} 1 \\ -1 \end{matrix}\right),
 \tag{A.23}\]</span></span></p>
-<p>The eigenvalues <span class="math inline">\(\alpha\pm\beta\)</span> are the roots of the secular determinant <span class="math inline">\(\left|\begin{matrix} \alpha-E &amp; \beta \\ \beta &amp; \alpha-E \end{matrix}\right|=0\)</span>. This is the Hückel treatment of ethylene (<a href="12_Polyatomic.html" class="quarto-xref"><span>Chapter 12</span></a>): the in-phase combination is the bonding <span class="math inline">\(\pi\)</span> orbital, and the out-of-phase combination is the antibonding <span class="math inline">\(\pi^*\)</span> orbital. Solving a secular determinant and finding the eigenvalues of a matrix are the same problem.</p>
+<p>corresponding to the in-phase bonding (<span class="math inline">\(\pi\)</span>) and out-of-phase antibonding (<span class="math inline">\(\pi^*\)</span>) orbitals. Their eigenvalues <span class="math inline">\(\alpha \pm \beta\)</span> are the roots of <span class="math inline">\(\left|\begin{matrix} \alpha-E &amp; \beta \\ \beta &amp; \alpha-E \end{matrix}\right| = 0\)</span>: in an orthonormal basis, solving the secular determinant and finding the eigenvalues of a matrix are the same problem (and with a non-orthogonal basis, they become the generalized eigenvalue problem <span class="math inline">\(\mathbf{H}\mathbf{c} = E\mathbf{S}\mathbf{c}\)</span>).</p>
 
 
 </section>

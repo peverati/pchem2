@@ -4,29 +4,28 @@ aliases:
 ---
 
 # The Chemical Bond in Diatomic Molecules {#sec-Bonds}
+
 In this chapter we will see a couple of examples of how the concept and mathematics of quantum mechanics can be applied to understand the chemical bond in molecules. We will start from the simplest molecule, the $\mathrm{H}_2^+$ molecular ion, we will then move on to the simplest two-electron bond in the hydrogen molecule, and finally we will use the same ideas to understand the bonds in the diatomic molecules of the second row, such as $\mathrm{N}_2$ and $\mathrm{O}_2$. To simplify the notation, in this chapter we will use the atomic units that we introduced in @sec-AtomicUnits, in which $\hbar=m_e=e=4\pi\varepsilon_0=1$, energies are measured in hartrees ($1\,E_h = 2{,}625.5\text{ kJ/mol}$), and distances in bohrs ($1\,a_0 = 0.529\,\text{Å}$).
 
 ## The Chemical Bond in the Hydrogen Molecular Cation
 
-This system has only one electron, but since its geometry is not spherical (@fig-Fig1c11), the TISEq cannot be solved analytically as for the hydrogen atom. 
-
+The hydrogen molecular cation, $\mathrm{H}_2^+$, contains just one electron, but because the two protons break spherical symmetry (@fig-Fig1c11), its TISEq cannot be solved in spherical coordinates as for the hydrogen atom. (It is separable in confocal elliptical coordinates, yet the LCAO variational approach is far more informative because it generalizes directly to larger molecules.)
 
 ![Geometry of the hydrogen molecular cation, $\mathrm{H}_2^+$.](img/H2p_geometry.png){#fig-Fig1c11 fig-alt="Geometry of the hydrogen molecular ion: two protons A and B separated by distance R, and an electron at point P at distances r A and r B from them." width="70%"}
 
-
-The electron is at point $P$, while the two protons are at positions $A$ and $B$ at a fixed distance $R$. Using the Born-Oppenheimer approximation we can write the one-electron molecular Hamiltonian in a.u. as: 
+With the electron at point $P$ and protons $A$ and $B$ held at fixed separation $R$, the Born–Oppenheimer molecular Hamiltonian in atomic units is:
 
 $$
-\hat{H} = \hat{H}_e+\frac{1}{R} = \left( -\frac{1}{2}\nabla^2-\frac{1}{r_A}-\frac{1}{r_B} \right)+\frac{1}{R}
+\hat{H} = \hat{H}_e+\frac{1}{R} = \left( -\frac{1}{2}\nabla^2-\frac{1}{r_A}-\frac{1}{r_B} \right)+\frac{1}{R}.
 $$ {#eq-bond1}
 
-As a first approximation to the variational wave function, we can build the one-electron molecular orbital (MO) by linearly combining two $1s$ hydrogenic orbitals centered at $A$ and $B$, respectively:
+As a minimal variational trial function, we construct a molecular orbital (MO) by linearly combining normalized $1s$ hydrogenic orbitals centered on $A$ and $B$:
 
 $$
-\varphi = c_1 a + c_2 b,
+\phi = c_1 a + c_2 b,
 $$ {#eq-bond2}
 
-with:
+where:
 
 $$
 \begin{aligned}
@@ -35,116 +34,99 @@ b &= 1s_B = \left( \psi_{100} \right)_B.
 \end{aligned}
 $$ {#eq-bond3}
 
-Using @eq-molham11 and considering that the nuclei are identical, we can define the integrals $H_{aa}=H_{bb}, H_{ab}=H_{ba}$ and $S_{ab}=S$ (while $S_{aa}=1$ because the hydrogen atom orbitals are normalized). The integral $H_{aa}$ is called the *Coulomb integral*, and it is the energy of an electron described by orbital $a$, including its attraction to the second nucleus, $B$. The integral $H_{ab}$ is called the *resonance integral* (or exchange integral), and it has no classical counterpart: it describes the energy associated with the electron being shared between the two centers. It is negative, and it is responsible for the bond. The secular equation, @eq-molham12, can then be written (determinants and secular equations are reviewed in @sec-MathDeterminants):
+By symmetry of the two identical nuclei, the integrals defined in @eq-molham11 satisfy $H_{aa} = H_{bb}$, $H_{ab} = H_{ba}$, $S_{aa} = S_{bb} = 1$ (normalization), and $S_{ab} = S_{ba} = S$. Here $H_{aa}$ is the *Coulomb integral*—the energy of an electron described by orbital $a$, including its attraction to nucleus $B$—while $H_{ab}$ is the *resonance integral* (or exchange integral), a strictly quantum-mechanical negative term representing the energy stabilization of sharing the electron between both nuclei. Substituting these into @eq-molham12 gives the $2 \times 2$ secular determinant (reviewed in @sec-MathDeterminants):
 
 $$
-\left|\begin{matrix}
-H_{aa}-E   & H_{ab}-ES \\
-H_{ab}-ES  & H_{aa}-E
-\end{matrix}\right|=0
+\left|\begin{matrix} H_{aa}-E   & H_{ab}-ES \\
+H_{ab}-ES  & H_{aa}-E \end{matrix}\right|=0.
 $$ {#eq-bond4}
 
-The expansion of the determinant results in:
+Expanding the determinant yields:
 
 $$
 \begin{aligned}
 (H_{aa}-E)^2 &=(H_{ab}-ES)^2 \\
-H_{aa}-E &= \pm (H_{ab}-ES), \\
+H_{aa}-E &= \pm (H_{ab}-ES),
 \end{aligned}
 $$ {#eq-bond5}
 
-with roots:
+with the two energy roots:
 
 $$
 \begin{aligned}
-E_{+} &= \frac{H_{aa}+H_{ab}}{1+S} = H_{aa}+\frac{H_{ba}-SH_{aa}}{1+S}, \\
-E_{-} &= \frac{H_{aa}-H_{ab}}{1-S} = H_{aa}-\frac{H_{ba}-SH_{aa}}{1-S}, 
+E_{+} &= \frac{H_{aa}+H_{ab}}{1+S} = H_{aa}+\frac{H_{ab}-SH_{aa}}{1+S}, \\
+E_{-} &= \frac{H_{aa}-H_{ab}}{1-S} = H_{aa}-\frac{H_{ab}-SH_{aa}}{1-S},
 \end{aligned}
 $$ {#eq-bond6}
 
-the first corresponding to the ground state, the second to the first excited state. Solving for the best value for the coefficients of the linear combination for the ground state $E_{+}$, we obtain:
+corresponding to the ground state ($E_+$) and first excited state ($E_-$). Solving the secular equations and normalizing for $E_+$ gives:
 
 $$
 c_1=c_2=\frac{1}{\sqrt{2+2S}},
 $$ {#eq-bond7}
 
-which gives the bonding MO:
+yielding the bonding MO:
 
 $$
-\varphi_{+}=\frac{a+b}{\sqrt{2+2S}}.
+\phi_{+}=\frac{a+b}{\sqrt{2+2S}}.
 $$ {#eq-bond8}
 
-Proceeding similarly for the excited state, we obtain:
+Similarly, the excited state $E_-$ gives:
 
 $$
-c_1=\frac{1}{\sqrt{2-2S}}\;\quad c_2=-\frac{1}{\sqrt{2-2S}},
+c_1=\frac{1}{\sqrt{2-2S}},\quad c_2=-\frac{1}{\sqrt{2-2S}},
 $$ {#eq-bond9}
 
-which gives the antibonding MO:
+yielding the antibonding MO:
 
 $$
-\varphi_{-}=\frac{a-b}{\sqrt{2-2S}}.
+\phi_{-}=\frac{a-b}{\sqrt{2-2S}}.
 $$ {#eq-bond10}
 
 ::: {.callout-note collapse="true" icon="false"}
 ## Derivation: the coefficients of the molecular orbitals
 
-The secular determinant comes from two linear equations for the coefficients (@sec-MathDeterminants):
+The secular determinant arises from two coupled linear equations (@sec-MathDeterminants):
 
 $$
 (H_{aa}-E)\,c_1 + (H_{ab}-ES)\,c_2 = 0, \qquad (H_{ab}-ES)\,c_1 + (H_{aa}-E)\,c_2 = 0.
 $$
 
-For $E=E_+$, @eq-bond5 with the plus sign gives $H_{aa}-E_+=H_{ab}-E_+S$, so the first equation becomes $(H_{aa}-E_+)(c_1+c_2)=0$, and therefore $c_2=c_1$. For $E=E_-$, the minus sign gives $H_{aa}-E_-=-(H_{ab}-E_-S)$, and therefore $c_2=-c_1$. The remaining constant is fixed by normalization. For $\varphi_+=c_1(a+b)$:
+For $E = E_+$, choosing the minus sign in @eq-bond5 gives $H_{aa} - E_+ = -(H_{ab} - E_+ S)$, reducing the first equation to $(H_{aa} - E_+)(c_1 - c_2) = 0$ and therefore $c_2 = c_1$. Conversely, for $E = E_-$, choosing the plus sign gives $H_{aa} - E_- = +(H_{ab} - E_- S)$, reducing the first equation to $(H_{aa} - E_-)(c_1 + c_2) = 0$ and therefore $c_2 = -c_1$. Normalization fixes the remaining factor; for $\phi_+ = c_1(a + b)$:
 
 $$
-\int \varphi_+^2\, d\mathbf{r} = c_1^2\left(\int a^2 d\mathbf{r}+\int b^2 d\mathbf{r}+2\int ab\, d\mathbf{r}\right) = c_1^2\,(1+1+2S) = 1,
+\int \phi_+^2\, d\mathbf{r} = c_1^2\left(\int a^2 d\mathbf{r}+\int b^2 d\mathbf{r}+2\int ab\, d\mathbf{r}\right) = c_1^2\,(1+1+2S) = 1,
 $$
 
-which gives $c_1=1/\sqrt{2+2S}$. The same steps for $\varphi_-=c_1(a-b)$ give $c_1=1/\sqrt{2-2S}$.
+so $c_1 = 1/\sqrt{2 + 2S}$. Repeating the step for $\phi_- = c_1(a - b)$ gives $c_1 = 1/\sqrt{2 - 2S}$.
 :::
 
-These results can be summarized in the molecular orbital diagram of @fig-Fig2c11. We notice that the splitting of the doubly degenerate atomic level under the interaction is non-symmetric for $S\neq0$, the antibonding level being pushed up more than the bonding level is pushed down, compared with the symmetric case that would occur for $S = 0$.
 
+@Fig-Fig2c11 summarizes these two levels in a molecular orbital diagram. Because of the denominators $1 + S$ and $1 - S$ in @eq-bond6, any nonzero overlap ($S > 0$) makes the splitting asymmetric: the antibonding orbital is destabilized *more* than the bonding orbital is stabilized.
 
 ![Molecular orbital diagram of the hydrogen molecular cation. The antibonding orbital is pushed up more than the bonding orbital is pushed down.](img/H2p_MO.png){#fig-Fig2c11 fig-alt="Molecular orbital diagram of the hydrogen molecular ion: the 1s levels of the two atoms combine into a lower bonding orbital and a higher antibonding orbital." width="70%"}
 
+### Wave Function Analysis
 
-### Wave function analysis
-
-The bonding and antibonding molecular orbitals are plotted in @fig-Fig7c11 as color maps in a plane that contains the two nuclei, and in @fig-Fig8c11 along the internuclear axis, together with their probability densities.
-
+@Fig-Fig7c11 and @fig-Fig8c11 display the bonding and antibonding MOs both as two-dimensional contour maps in a plane containing the nuclei and as profiles along the internuclear axis alongside their probability densities.
 
 ![Color maps of the bonding (left) and antibonding (right) molecular orbitals of the hydrogen molecular cation at $R=2\,a_0$, in a plane that contains the two nuclei (black dots). Color scheme: red (positive), blue (negative), white/light (close to zero). The nodal plane of the antibonding orbital is reported in purple.](img/H2p_MO_maps.png){#fig-Fig7c11 fig-alt="Two color maps of the hydrogen molecular ion orbitals in a plane containing both nuclei. The bonding orbital is positive everywhere with density concentrated between the nuclei; the antibonding orbital is positive around one nucleus and negative around the other, with a nodal plane midway." width="90%"}
 
-
-
 ![Left: the bonding (blue) and antibonding (red) molecular orbitals of the hydrogen molecular cation along the internuclear axis at $R=2\,a_0$, compared with the two atomic orbitals $a$ and $b$ (gray, dashed). The node of the antibonding orbital is reported as a purple dot. Right: the corresponding probability densities, compared with the average density of the two atomic orbitals (gray, dashed). The positions of the nuclei are marked by dotted vertical lines.](img/H2p_MO_lines.png){#fig-Fig8c11 fig-alt="Left: bonding and antibonding orbitals of the hydrogen molecular ion along the bond axis, with the bonding orbital positive everywhere and the antibonding orbital crossing zero at the midpoint. Right: the bonding density is larger than the average atomic density between the nuclei, while the antibonding density drops to zero there." width="100%"}
 
+In $\phi_+$, the two atomic orbitals add constructively between the nuclei, leaving no nodes and building up electron probability density *above* the average density of the isolated atomic orbitals ([@fig-Fig8c11], right). An electron in this internuclear region feels the simultaneous attraction of both protons, pulling the nuclei together and forming the chemical bond. By contrast, $\phi_-$ subtracts the two atomic orbitals, producing destructive interference and a nodal plane bisecting the bond axis where probability density vanishes—just as higher-energy states carried additional nodes in every earlier model. Removing electron density from between the nuclei exposes the two protons to unshielded mutual repulsion, destabilizing the molecule.
 
-What do these plots tell us about the bond?
+Because both orbitals are cylindrically symmetric under rotation around the internuclear axis, they are designated $\sigma$ orbitals. Inverting coordinates through the molecular midpoint leaves $\phi_+$ unchanged—labeled $g$ (German *gerade*, even)—while flipping the sign of $\phi_-$—labeled $u$ (*ungerade*, odd). The bonding orbital is thus $\sigma_g$ and the antibonding orbital $\sigma_u$.
 
-1. **Constructive and destructive interference**: the bonding orbital is the sum of the two atomic orbitals, which add up in the region between the nuclei, just like two waves that interfere constructively. The antibonding orbital is their difference, and the two atomic orbitals cancel each other exactly halfway between the nuclei, like two waves that interfere destructively.
-
-2. **Nodes**: as for all the systems that we have studied so far, the higher energy state has more nodes. The bonding orbital has no nodes, while the antibonding orbital has a nodal plane perpendicular to the bond axis, where the probability of finding the electron is exactly zero.
-
-3. **Charge accumulation**: the probability density of the bonding orbital is *larger* than the average density of the atomic orbitals in the region between the nuclei, at the expense of the regions close to the nuclei and behind them. An electron in this region is attracted by both nuclei at the same time, and this is the origin of the chemical bond. The antibonding orbital does the opposite: it removes probability from the region between the nuclei, leaving the two protons less shielded from each other.
-
-4. **Symmetry labels**: both orbitals are symmetric with respect to rotations around the bond axis, which is why they are called $\sigma$ orbitals. If we invert any point through the center of the molecule, the bonding orbital stays the same, while the antibonding orbital changes sign. These two behaviors are labeled $g$ (from the German *gerade*, even) and $u$ (*ungerade*, odd). Therefore, the bonding orbital is called $\sigma_g$, and the antibonding orbital $\sigma_u$.
-
-To obtain the energy as a function of the internuclear distance, we need to calculate the values of the integrals, and to repeat the calculation for different distances, $R$. For $1s$ orbitals, all the integrals can be calculated analytically. For example, the overlap integral is $S=e^{-R}\left(1+R+\frac{R^2}{3}\right)$, which goes from $1$ when the two nuclei coincide to $0$ when they are far apart. The resulting energies of the two states, measured from the separated fragments (one hydrogen atom and one proton), are plotted in @fig-Fig3c11. The energy of the ground state is negative for a wide range of distances, which means that, in this range, the molecule is more stable than the separated fragments. The minimum of the curve is at $R=2.49\,a_0$ and $E_+=-0.065\,E_h=-170\text{ kJ/mol}$, which is a reasonable first approximation to the exact values ($R=2.00\,a_0$ and $-269\text{ kJ/mol}$). The excited state, instead, is repulsive at all distances: if the electron is promoted to the antibonding orbital, the molecule falls apart.
-
+Evaluating the $1s$ integrals analytically as a function of $R$—for instance, the overlap integral is $S = e^{-R}\left(1 + R + \frac{R^2}{3}\right)$, dropping smoothly from $1$ at $R = 0$ to $0$ as $R \to \infty$—yields the potential energy curves in @fig-Fig3c11 (referenced to a separated hydrogen atom and proton). The ground-state curve drops below zero across a broad range of separations, reaching a minimum at $R = 2.49\,a_0$ with binding energy $-0.065\,E_h = -170\;\text{kJ/mol}$, a sensible first approximation to the exact values ($R = 2.00\,a_0$, $-269\;\text{kJ/mol}$). The antibonding curve remains repulsive at all distances: promoting the electron to $\sigma_u$ causes the ion to dissociate immediately.
 
 ![Born–Oppenheimer potential energy curves for the ground (bonding) and first excited (antibonding) states of the hydrogen molecular cation, computed with the LCAO wave functions. The purple dot marks the LCAO minimum, and the black star the exact minimum.](img/H2p_PEC.png){#fig-Fig3c11 fig-alt="Energy of the hydrogen molecular ion versus internuclear distance: the bonding curve has a minimum at 2.49 bohr about 170 kilojoules per mole below the separated atoms, the antibonding curve is repulsive at all distances, and a star marks the exact minimum at 2.00 bohr." width="80%"}
 
-
 ## The Chemical Bond in the Hydrogen Molecule
-
 
 ![Geometry of the hydrogen molecule, $\mathrm{H}_2$.](img/H2_geometry.png){#fig-Fig4c11 fig-alt="Geometry of the hydrogen molecule: two protons A and B separated by distance R, and two electrons 1 and 2 with their distances to each proton and to each other." width="70%"}
 
-
-We can now examine the formation of the two-electron chemical bond in the $\text{H}_2$ molecule. With reference to @fig-Fig4c11, the molecular Hamiltonian for $\text{H}_2$ in a.u. in the Born-Oppenheimer approximation will be: 
+With the coordinates defined in @fig-Fig4c11, the Born–Oppenheimer Hamiltonian of $\mathrm{H}_2$ in atomic units is:
 
 $$
 \begin{aligned}
@@ -154,33 +136,29 @@ $$
 \end{aligned}
 $$ {#eq-bond11}
 
-where $\hat{h}$ is the one-electron Hamiltonian. As for the previous case, we can build the first approximation to the molecular wave function from two $1s$ atomic orbitals, $a$ and $b$, centered at $A$ and $B$, respectively, with overlap $S$. If we neglect the electron-electron repulsion term, $\frac{1}{r_{12}}$, the Hamiltonian is a sum of two identical one-electron Hamiltonians, and the molecular orbitals are exactly the same as those we obtained for $\mathrm{H}_2^+$. The most important difference is that now we need to consider the spin of the two electrons. Proceeding as we did for the helium atom in @sec-Atoms, we can build an antisymmetric wave function for $\text{H}_2$ using a Slater determinant in which the lowest molecular orbital, the bonding $\sigma_g$ orbital of @eq-bond8, is used to describe two electrons with opposite spin:^[Compare this equation to @eq-atom6 for the helium atom.]
+where $\hat{h}_1$ and $\hat{h}_2$ are identical one-electron $\mathrm{H}_2^+$ Hamiltonians. If $\frac{1}{r_{12}}$ were ignored, the molecular orbitals would be identical to those of $\mathrm{H}_2^+$. Accounting for electron spin and antisymmetry via a Slater determinant—just as for helium in @sec-Atoms—describes both electrons, with opposite spins, by the lowest spatial orbital $\sigma_g$:^[Compare this equation to @eq-atom6 for the helium atom.]
 
 $$
 \Psi (\mathbf{x}_{1},\mathbf{x}_{2})= |\sigma_{g}\alpha\;\sigma_{g}\beta|=\sigma_{g}(\mathbf{r}_1)\sigma_{g}(\mathbf{r}_2) \frac{1}{\sqrt{2}} \left[ \alpha(1)\beta(2) - \beta(1)\alpha(2) \right],
 $$ {#eq-bond12}
 
-where:
+with:
 
 $$
-\sigma_{g}=\varphi_{+}=\frac{\left(\psi_{100}\right)_A+\left(\psi_{100}\right)_B}{\sqrt{2+2S}}.
+\sigma_{g}=\phi_{+}=\frac{\left(\psi_{100}\right)_A+\left(\psi_{100}\right)_B}{\sqrt{2+2S}}.
 $$ {#eq-bond13}
 
-A Slater determinant in which each spatial orbital is used to describe two electrons with opposite spin is called a **restricted Hartree–Fock (RHF)** wave function, since both electrons are restricted to be described by the same spatial orbital. The energies and the resulting MO diagram are similar to those for $\mathrm{H}_2^+$, with the only difference that two electrons are described by the same $\sigma_g$ MO (@fig-Fig5c11). 
-
+A Slater determinant in which each spatial orbital describes two electrons of opposite spin is called a **restricted Hartree–Fock (RHF)** wave function. Its MO diagram (@fig-Fig5c11) mirrors that of $\mathrm{H}_2^+$, now with $\sigma_g$ describing two spin-paired electrons.
 
 ![Molecular orbital diagram of the hydrogen molecule, with both electrons described by the bonding orbital, with opposite spins.](img/H2_MO.png){#fig-Fig5c11 fig-alt="Molecular orbital diagram of the hydrogen molecule: the 1s levels of the two atoms combine into a bonding sigma g orbital describing two electrons with opposite spins, and an unoccupied antibonding orbital above." width="70%"}
 
+Treating the $1s$ orbital exponent $c_0$ in $\psi_{100} = \sqrt{\frac{c_0^3}{\pi}}e^{-c_0 r}$ as a variational parameter (analogous to our helium calculation in @sec-Atoms) gives an optimal exponent $c_0 = 1.1695$ at the equilibrium bond length $R_e = 1.4\;a_0$—greater than $1$ because the orbitals contract under the combined pull of two protons. The resulting binding energy is $-0.12778\;E_h$ ($-335\;\text{kJ/mol}$), capturing roughly $73\%$ of the accurate theoretical well depth of $-0.17447\;E_h$ ($-458\;\text{kJ/mol}$).
 
-As for the many-electron atoms, the Hartree–Fock method is just an approximation to the exact solution. The accurate theoretical value for the bond energy at the equilibrium distance, $R_e=1.4\;a_0$, is $-0.17447\;E_h$ ($-458\text{ kJ/mol}$). The variational result obtained with the wave function in @eq-bond12 is $-0.12778\;E_h$ ($-335\text{ kJ/mol}$), which is about $73 \%$ of the exact value. In this calculation, the exponent of the $1s$ orbitals, $c_0$ in $\psi_{100}=\sqrt{\frac{c_0^3}{\pi}}\exp[-c_0r]$, is used as a variational parameter, exactly as we did for helium in @sec-Atoms. Its optimal value at $R_e$ is $c_0=1.1695$, larger than $1$: in the molecule, each electron feels the attraction of two nuclei, and the orbitals contract.
-
-If we scan the Born–Oppenheimer potential energy curve with the wave function in @eq-bond12, as we did for $\mathrm{H}_2^+$, we obtain the red curve in @fig-Fig6c11.
-
+Scanning $R$ across the full dissociation range exposes a dramatic breakdown of RHF, plotted in red in @fig-Fig6c11.
 
 ![Born–Oppenheimer potential energy curves for the hydrogen molecule computed with the restricted Hartree–Fock wave function (red) and with configuration interaction (blue). Both calculations use a minimal basis of $1s$ functions with the exponent optimized at each distance (approximated with three gaussian functions, so the numbers differ slightly from those in the text). Energies are measured from two separated hydrogen atoms.](img/H2_HF_CI.png){#fig-Fig6c11 fig-alt="Potential energy curves of the hydrogen molecule from Hartree-Fock and from configuration interaction. Both have a minimum near 1.4 bohr, but the Hartree-Fock curve rises far above the energy of two separated atoms at large distance, while the configuration interaction curve correctly approaches it." width="80%"}
 
-
-The Hartree–Fock results for $\mathrm{H}_2$ describe the formation of the bond qualitatively around the equilibrium distance (the minimum of the curve), but they fail completely at dissociation: instead of going to the energy of two hydrogen atoms, the curve keeps rising, and at large distances the molecule is predicted to be *less* stable than the separated atoms by hundreds of kJ/mol. To understand why, we can write the spatial part of @eq-bond12 in terms of the atomic orbitals:
+While RHF describes the bond qualitatively near equilibrium, it fails severely at large $R$: instead of leveling off at the energy of two separated hydrogen atoms, the curve climbs hundreds of kJ/mol too high. Expanding the spatial factor of @eq-bond12 in atomic orbitals reveals the cause:
 
 $$
 \begin{aligned}
@@ -189,73 +167,55 @@ $$
 \end{aligned}
 $$ {#eq-bond14}
 
-where $a(1)$ is short for $a(\mathbf{r}_1)$, and so on. The first two terms describe one electron on each atom, the covalent picture of the bond. The last two terms describe both electrons on the same atom, i.e., an $\mathrm{H}^-$ ion next to a bare proton. The RHF wave function always contains the two types of terms *with the same weight*, whatever the distance between the nuclei. Close to equilibrium this is not too bad, since the ionic terms give a reasonable description of the electrons being shared between the two nuclei. At dissociation, however, the correct answer is two neutral hydrogen atoms, and the ionic terms (which describe the much less stable $\mathrm{H}^-+\mathrm{H}^+$ pair) should disappear completely. The RHF wave function cannot do that, and its energy at large distance is too high.
+where $a(1)$ abbreviates $a(\mathbf{r}_1)$. The first bracket places one electron on each nucleus (covalent $\mathrm{H}\!-\!\mathrm{H}$), whereas the second places both electrons on the same nucleus (ionic $\mathrm{H}^-\,\mathrm{H}^+$ and $\mathrm{H}^+\,\mathrm{H}^-$). Because RHF forces both electrons to be described by the same spatial orbital, it assigns equal weight to covalent and ionic terms at *every* distance. Near $R_e$, significant ionic character reasonably reflects electron sharing; at dissociation, however, $\mathrm{H}_2$ must break into two neutral hydrogen atoms, not a 50/50 mixture of neutral atoms and high-energy $\mathrm{H}^+ + \mathrm{H}^-$ ions.
 
 ### Beyond Hartree–Fock
 
-This failure is not a failure of quantum mechanics, but of the approximation that we used: it is an extreme example of the electron correlation that we discussed in @sec-Atoms. In the RHF wave function the two electrons are described by the same orbital and move independently of each other, so there is nothing that prevents them from being found on the same atom. In reality, when the two atoms are far apart, if one electron is on atom $A$ the other is almost certainly on atom $B$: their motions are strongly correlated.
+This dissociation error is an acute manifestation of electron correlation (@sec-Atoms). Because an RHF wave function lets opposite-spin electrons move independently, nothing keeps them on separate atoms as the bond stretches; in reality, when the protons are far apart, finding one electron on atom $A$ practically guarantees the other is on atom $B$.
 
-We can fix the problem by mixing into the wave function a second Slater determinant, in which both electrons are described by the antibonding orbital, $\sigma_u=\varphi_-$:
+Mixing in a second Slater determinant—the doubly excited configuration with both electrons described by the antibonding orbital $\sigma_u = \phi_-$—resolves the error:
 
 $$
 \Psi_\text{CI} = c_1\, |\sigma_{g}\alpha\;\sigma_{g}\beta| + c_2\, |\sigma_{u}\alpha\;\sigma_{u}\beta|,
 $$ {#eq-bond15}
 
-where the coefficients $c_1$ and $c_2$ are determined with the variational method. Expanding the spatial part of the second determinant as we did in @eq-bond14, we obtain $\sigma_u(1)\sigma_u(2)\propto\left[a(1)a(2)+b(1)b(2)\right]-\left[a(1)b(2)+b(1)a(2)\right]$: the same ionic and covalent terms, but with opposite relative sign. By choosing $c_2$ negative, we can therefore reduce the weight of the ionic terms. At equilibrium the variational method gives a small $c_2$, while at dissociation it gives $c_2=-c_1$, which removes the ionic terms completely and leaves the correct covalent wave function. The resulting potential energy curve is the blue curve in @fig-Fig6c11. It goes smoothly to the energy of two hydrogen atoms at dissociation, and it is also lower than the RHF curve near the minimum, since it recovers part of the correlation energy.
-
-A wave function written as a linear combination of several Slater determinants, such as @eq-bond15, is called a **configuration interaction (CI)** wave function, and it is the simplest example of a *correlated method*. Modern quantum chemistry programs routinely use correlated methods to compute bond energies to within a few kJ/mol of the experimental values.
+where $c_1$ and $c_2$ are optimized variationally. Expanding the spatial part of the second determinant gives $\sigma_u(1)\sigma_u(2) \propto [a(1)a(2) + b(1)b(2)] - [a(1)b(2) + b(1)a(2)]$: the identical ionic and covalent terms with *opposite* relative sign. Choosing $c_2 < 0$ dials down the ionic contribution—small near equilibrium, and approaching $c_2 = -c_1$ as $R \to \infty$, where the ionic terms cancel completely to leave pure covalent dissociation (blue curve in @fig-Fig6c11), while also lowering the energy near $R_e$ by recovering correlation energy. A linear combination of multiple Slater determinants such as @eq-bond15 is called a **configuration interaction (CI)** wave function, the prototype of modern *correlated methods* capable of predicting chemical bond energies to within a few kJ/mol.
 
 ## Homonuclear Diatomic Molecules of the Second Row
 
 We can now use what we learned for $\mathrm{H}_2^+$ and $\mathrm{H}_2$ to understand the bonds formed by the atoms of the second row of the periodic table, from lithium to neon. Here we will not perform the calculations explicitly, but we will use the same ideas to build qualitative MO diagrams, which are one of the most powerful tools that chemists have to reason about bonding.
 
-### Building the molecular orbitals
+### Building the Molecular Orbitals
 
-Each second-row atom has a $1s$ core and valence electrons, described by the $2s$ and $2p$ orbitals. As we saw in @sec-Atoms, the core orbitals are very compact and very low in energy, so the $1s$ orbitals of the two atoms barely overlap, and they combine into a bonding and an antibonding orbital, which together describe the four core electrons and have almost the same energy as the atomic orbitals. Their effects cancel out, and we can ignore them. The interesting chemistry happens in the valence shell, where each atom contributes four atomic orbitals, $2s$, $2p_x$, $2p_y$, and $2p_z$, for a total of eight. The LCAO method of @sec-Molecules would then give an $8\times8$ secular determinant. Fortunately, we do not need to solve it to understand the results, because of two simple rules:
+In each second-row atom, the $1s$ core orbitals are compact and deep in energy; they barely overlap across the bond, forming core bonding and antibonding MOs whose energies remain virtually unchanged and cancel out. Bonding is governed by the valence shell, where each atom contributes four orbitals ($2s, 2p_x, 2p_y, 2p_z$), producing an $8 \times 8$ secular determinant. Two general principles let us factor this problem qualitatively without solving the full determinant. First, atomic orbitals mix strongly only when they are **close in energy**, because energy separation suppresses mixing in the secular equation. Second, orbitals can mix only if they share the **same symmetry** around the internuclear ($z$) axis: $2s$ and $2p_z$ are rotationally symmetric and form $\sigma$ MOs, whereas $2p_x$ and $2p_y$ change sign under $180^\circ$ rotation around $z$, giving identically zero overlap with any $\sigma$ orbital and instead forming $\pi$ MOs.
 
-1. **Only orbitals with similar energies interact strongly.** The difference between the energies of the atomic orbitals enters the solution of the secular determinant in the same way as $H_{aa}$ did for $\mathrm{H}_2^+$: the closer two atomic orbitals are in energy, the more they mix and the larger the splitting between the resulting bonding and antibonding orbitals.
-2. **Only orbitals with the same symmetry with respect to the bond axis can interact.** If we take the bond axis as $z$, the $2s$ and $2p_z$ orbitals are symmetric with respect to rotations around the axis, and they form $\sigma$ orbitals, as we saw for hydrogen. The $2p_x$ and $2p_y$ orbitals are perpendicular to the axis, and they change sign when we rotate the molecule by $180^\circ$ around it. Their overlap with an orbital of $\sigma$ symmetry is exactly zero (the positive and negative lobes cancel), so they form separate molecular orbitals, called $\pi$ orbitals.
-
-Using these two rules, the $8\times8$ problem splits into smaller pieces. To a first approximation, the two $2s$ orbitals combine into a bonding $\sigma_g 2s$ and an antibonding $\sigma_u^* 2s$ orbital, exactly as the $1s$ orbitals did in $\mathrm{H}_2$. The two $2p_z$ orbitals, which point towards each other, combine into a bonding $\sigma_g 2p$ and an antibonding $\sigma_u^* 2p$ orbital. Finally, the $2p_x$ orbitals on the two atoms combine side by side into a bonding $\pi_u 2p$ and an antibonding $\pi_g^* 2p$ orbital, and the same happens for the $2p_y$ orbitals. The two $\pi_u$ orbitals (one from $p_x$ and one from $p_y$) have the same energy, and so do the two $\pi_g^*$ orbitals. (The asterisk is a common way of marking antibonding orbitals.) The orbitals formed by the $2p$ functions are plotted in @fig-Fig9c11.
-
+To a first approximation, each pair of identical atomic orbitals combines independently: the two $2s$ orbitals yield bonding $\sigma_g 2s$ and antibonding $\sigma_u^* 2s$; the head-on $2p_z$ orbitals yield bonding $\sigma_g 2p$ and antibonding $\sigma_u^* 2p$; and the side-by-side $2p_x$ and $2p_y$ pairs form two degenerate bonding $\pi_u 2p$ MOs and two degenerate antibonding $\pi_g^* 2p$ MOs (with asterisks marking antibonding orbitals). @Fig-Fig9c11 maps the four types of $2p$-derived MOs.
 
 ![Color maps of the molecular orbitals formed by the $2p$ atomic orbitals in a homonuclear diatomic molecule, in a plane that contains the two nuclei (black dots, bond axis horizontal). Color scheme: red (positive), blue (negative). Nodal surfaces are reported in purple.](img/MO_2p_maps.png){#fig-Fig9c11 fig-alt="Four color maps of molecular orbitals formed from 2p atomic orbitals: sigma bonding with density between the nuclei, sigma antibonding with a node between them, pi bonding with lobes above and below the bond axis, and pi antibonding with an additional node between the nuclei." width="80%"}
 
+Because the $2p_z$ orbitals point directly toward each other, their overlap exceeds the side-by-side overlap of $2p_x$ or $2p_y$, generally producing a wider bonding–antibonding split for $\sigma 2p$ than for $\pi 2p$. As before, every antibonding orbital introduces an extra nodal plane bisecting the bond axis, while $\pi$ orbitals additionally possess a nodal plane *containing* the bond axis—confining $\pi$ electron density above and below the axis. Notice also how inversion symmetry reverses between $\sigma$ and $\pi$ MOs: inverting the $\pi$ bonding orbital sends the positive upper lobe into the negative lower lobe (sign flip, hence $u$), whereas inverting $\pi^*$ preserves its sign (hence $g$), the opposite of $\sigma_g$ and $\sigma_u^*$.
 
-Notice three things in these orbitals:
+### Molecular Orbital Diagrams of N$_2$ and O$_2$
 
-1. **$\sigma$ versus $\pi$ overlap**: the $2p_z$ orbitals point directly at each other and overlap strongly along the bond axis. The $2p_x$ orbitals overlap side by side, above and below the axis, and their overlap is smaller. As a consequence, the splitting between $\pi_u$ and $\pi_g^*$ is usually smaller than the splitting between $\sigma_g 2p$ and $\sigma_u^* 2p$.
-
-2. **Nodes**: as always, the antibonding orbitals have an extra nodal plane perpendicular to the bond axis, halfway between the nuclei. The $\pi$ orbitals also have a nodal plane that *contains* the bond axis, so the electrons in a $\pi$ bond are found above and below the axis, never on it.
-
-3. **Symmetry labels**: if we invert the $\pi$ bonding orbital through the center of the molecule, the upper positive lobe goes into the lower negative lobe, so the orbital changes sign and is labeled $u$. The $\pi$ antibonding orbital, instead, does not change sign, and is labeled $g$. Notice that this is the opposite of what happens for $\sigma$ orbitals, where the bonding orbital is $g$ and the antibonding one is $u$.
-
-### Molecular orbital diagrams of N$_2$ and O$_2$
-
-Once we know the molecular orbitals and their approximate order, we can use them to describe the valence electrons of the molecule, at most two electrons (with opposite spins) for each orbital, starting from the lowest, and following the Pauli exclusion principle as we did for many-electron atoms. The resulting MO diagrams for $\mathrm{N}_2$ (10 valence electrons) and $\mathrm{O}_2$ (12 valence electrons) are shown in @fig-Fig10c11.
-
+Assigning the valence electrons pairwise (opposite spins) from lowest to highest MO energy under the Pauli exclusion principle yields the MO diagrams for $\mathrm{N}_2$ (10 valence electrons) and $\mathrm{O}_2$ (12 valence electrons) in @fig-Fig10c11.
 
 ![Qualitative valence molecular orbital diagrams of N$_2$ (left) and O$_2$ (right). The atomic orbitals of the two atoms are on the sides, and the molecular orbitals in the middle (blue: bonding, red: antibonding). The $1s$ core orbitals are not shown.](img/MO_N2_O2.png){#fig-Fig10c11 fig-alt="Molecular orbital diagrams of N2 and O2. In N2 the pi bonding orbitals lie below the sigma 2p orbital and all ten valence electrons are paired. In O2 the sigma 2p orbital lies below the pi orbitals, and the last two electrons are described by the two pi antibonding orbitals, one each, with parallel spins." width="100%"}
 
+The orbital ordering shifts between the two molecules: in $\mathrm{N}_2$, $\pi_u 2p$ lies *below* $\sigma_g 2p$, whereas in $\mathrm{O}_2$ that order reverses. This inversion arises from **$2s$–$2p_z$ mixing**. Because $\sigma_g 2s$ and $\sigma_g 2p$ share the same symmetry, they interact whenever the $2s$ and $2p$ atomic orbitals are sufficiently close in energy, pushing the lower orbital down and pushing $\sigma_g 2p$ *up* above $\pi_u 2p$. Across the second row, rising nuclear charge amplifies the core-penetration energy advantage of $2s$ over $2p$ (@sec-Atoms), widening the $2s$–$2p$ energy gap steadily from Li to Ne. From $\mathrm{Li}_2$ through $\mathrm{N}_2$, the gap remains small enough for strong $s$–$p$ mixing to lift $\sigma_g 2p$ above $\pi_u 2p$; by $\mathrm{O}_2$ and $\mathrm{F}_2$, the gap is too wide for strong mixing, leaving $\sigma_g 2p$ below $\pi_u 2p$. Photoelectron spectroscopy, which measures orbital ionization energies directly, confirms this crossover experimentally.
 
-The two diagrams are not identical: in $\mathrm{N}_2$ the $\pi_u 2p$ orbitals are *below* the $\sigma_g 2p$ orbital, while in $\mathrm{O}_2$ the order is reversed. The reason is a mixing between the $2s$ and $2p_z$ orbitals, which we neglected in the simple picture above. The $\sigma_g 2s$ and $\sigma_g 2p$ orbitals have the same symmetry, so, according to the second rule, they can interact. When they do, the lower orbital is pushed further down, and the upper one, $\sigma_g 2p$, is pushed up, above the $\pi_u 2p$ orbitals. According to the first rule, this mixing is important only if the $2s$ and $2p$ atomic orbitals are close in energy. As we saw in @sec-Atoms, the $2s$ orbitals are lower than the $2p$ orbitals because they penetrate the core. This effect grows across the row, as the nuclear charge increases (see the difference between $Z_\text{eff}(2s)$ and $Z_\text{eff}(2p)$ in @tbl-tab1c9, multiplied by the larger charges). For the first part of the row (from $\mathrm{Li}_2$ to $\mathrm{N}_2$), the $2s$–$2p$ gap is small, the mixing is strong, and $\pi_u 2p$ is below $\sigma_g 2p$. For $\mathrm{O}_2$ and $\mathrm{F}_2$, the gap is large, the mixing is small, and $\sigma_g 2p$ is the lower of the two. This change in order is confirmed experimentally by photoelectron spectroscopy, which measures the energies needed to remove electrons from each orbital.
+### Bond Order and Magnetic Properties
 
-### Bond order and magnetic properties
-
-A simple way of summarizing an MO diagram is the **bond order**:
+The net bonding implied by an MO diagram is quantified by the **bond order**:
 
 $$
 \text{bond order} = \frac{1}{2}\left(n_\text{bonding} - n_\text{antibonding}\right),
 $$ {#eq-bondorder}
 
-where $n_\text{bonding}$ and $n_\text{antibonding}$ are the numbers of electrons described by bonding and antibonding orbitals, respectively. Since each electron described by a bonding orbital stabilizes the molecule and each electron described by an antibonding orbital destabilizes it by a similar (slightly larger) amount, the bond order measures the net number of bonds between the two atoms. For $\mathrm{H}_2$ it is $\frac{1}{2}(2-0)=1$, a single bond. From @fig-Fig10c11 we obtain:
+where $n_\text{bonding}$ and $n_\text{antibonding}$ count the electrons described by bonding and antibonding orbitals, respectively. For $\mathrm{H}_2$, this gives $\frac{1}{2}(2 - 0) = 1$ (a single bond). From @fig-Fig10c11, $\mathrm{N}_2$ has 8 valence electrons described by bonding orbitals ($\sigma_g 2s, \pi_u 2p, \sigma_g 2p$) and 2 by antibonding orbitals ($\sigma_u^* 2s$), giving bond order $\frac{1}{2}(8 - 2) = 3$—matching the triple bond $\mathrm{N}\equiv\mathrm{N}$ (one $\sigma$ plus two $\pi$ bonds). Similarly, $\mathrm{O}_2$ has 8 bonding and 4 antibonding electrons ($\sigma_u^* 2s, \pi_g^* 2p$), giving bond order $\frac{1}{2}(8 - 4) = 2$, matching the double bond $\mathrm{O}=\mathrm{O}$.
 
-- $\mathrm{N}_2$: 8 electrons described by bonding orbitals ($\sigma_g 2s$, $\pi_u 2p$, $\sigma_g 2p$) and 2 by antibonding orbitals ($\sigma_u^* 2s$), so the bond order is $\frac{1}{2}(8-2)=3$. This is the triple bond of the Lewis structure, $\mathrm{N}\equiv\mathrm{N}$, made of one $\sigma$ and two $\pi$ bonds.
-- $\mathrm{O}_2$: 8 electrons described by bonding orbitals and 4 by antibonding orbitals ($\sigma_u^* 2s$ and $\pi_g^* 2p$), so the bond order is $\frac{1}{2}(8-4)=2$, the double bond of the Lewis structure, $\mathrm{O}=\mathrm{O}$.
+Where MO theory dramatically outperforms simple Lewis structures is in the last two electrons of $\mathrm{O}_2$, which are described by the two degenerate $\pi_g^*$ orbitals. Just as Hund's rule predicts for open-shell atoms, describing each electron by a different $\pi_g^*$ orbital, with *parallel* spins, minimizes electron–electron repulsion—both by describing the electrons with distinct spatial orbitals and through the antisymmetry-driven exchange stabilization introduced in @sec-Molecules. Molecular oxygen therefore possesses two unpaired electrons and is **paramagnetic** (attracted into a magnetic field). In a famous lecture demonstration, liquid $\mathrm{O}_2$ poured between the poles of a strong magnet clings suspended in the gap, whereas *diamagnetic* liquid $\mathrm{N}_2$ (all electrons paired) falls straight through. Simple Lewis structures pair every electron in $\mathrm{O}_2$ and miss this behavior completely; explaining oxygen's paramagnetism was one of the earliest triumphs of molecular orbital theory.
 
-So far, the MO diagrams agree with the Lewis structures. The most interesting difference is in the last two electrons of $\mathrm{O}_2$. They are described by two orbitals with exactly the same energy, the two $\pi_g^*$ orbitals, and there are two ways of doing so: using the same orbital for both electrons, with opposite spins, or a different orbital for each electron. As for the many-electron atoms (where this is known as Hund's rule), the lowest energy is obtained by describing the two electrons with different orbitals, with *parallel* spins. Electrons described by different orbitals are, on average, farther apart and repel each other less, and electrons with the same spin are kept even farther apart by the antisymmetry of the wave function, which is the origin of the exchange term that we saw in the Fock operator in @sec-Molecules. Molecular oxygen, therefore, has two unpaired electrons. Since each unpaired electron behaves like a tiny magnet (@sec-Spin), the molecule is attracted by a magnetic field: it is **paramagnetic**. This can be seen in a classic demonstration, in which liquid oxygen poured between the poles of a strong magnet stays suspended between them, while liquid nitrogen, which has no unpaired electrons (it is *diamagnetic*), flows straight through. The Lewis structure of $\mathrm{O}_2$, which pairs all electrons, cannot explain this behavior, while the MO diagram predicts it naturally. This was one of the earliest and most convincing successes of molecular orbital theory.
-
-The same procedure can be applied to all the homonuclear diatomic molecules of the second row, and the results are summarized in @tbl-tab1c11.
+Notice how the experimental data follow the predicted bond orders: as the bond order increases from $\mathrm{Li}_2$ to $\mathrm{N}_2$, the bonds get shorter and stronger, and as it decreases from $\mathrm{N}_2$ to $\mathrm{F}_2$, they get longer and weaker. The molecules with a bond order of zero, $\mathrm{Be}_2$ and $\mathrm{Ne}_2$, are not chemically bound (they exist only as extremely weak van der Waals complexes at very low temperatures). Notice also that MO theory correctly predicts that $\mathrm{B}_2$, like $\mathrm{O}_2$, is paramagnetic: because of the $2s$–$2p$ mixing, its last two electrons are described by the two degenerate $\pi_u$ orbitals, with parallel spins.
 
 |Molecule | Valence electrons | Bond order | Unpaired electrons | Bond length (pm) | Bond energy (kJ/mol) |
 |:--------|:-----------------:|:----------:|:------------------:|:----------------:|:--------------------:|
@@ -270,68 +230,49 @@ The same procedure can be applied to all the homonuclear diatomic molecules of t
 
 : Bond orders predicted by MO theory for the homonuclear diatomic molecules of the second row, compared with approximate experimental bond lengths and bond energies. {#tbl-tab1c11}
 
-Notice how the experimental data follow the predicted bond orders: as the bond order increases from $\mathrm{Li}_2$ to $\mathrm{N}_2$, the bonds get shorter and stronger, and as it decreases from $\mathrm{N}_2$ to $\mathrm{F}_2$, they get longer and weaker. The molecules with a bond order of zero, $\mathrm{Be}_2$ and $\mathrm{Ne}_2$, are not chemically bound (they exist only as extremely weak van der Waals complexes at very low temperatures). Notice also that MO theory correctly predicts that $\mathrm{B}_2$, like $\mathrm{O}_2$, is paramagnetic: because of the $2s$–$2p$ mixing, its last two electrons are described by the two degenerate $\pi_u$ orbitals, with parallel spins.
-
 ::: {#tip-removing-an-electron-from-O .callout-tip collapse="true" icon="false"}
 ## Removing an electron from O$_2$
 
-What happens to the bond of $\mathrm{O}_2$ when we remove one electron to form $\mathrm{O}_2^+$?
+Predict how ionizing $\mathrm{O}_2$ to $\mathrm{O}_2^+$ affects its bond length, bond strength, and magnetism.
 
-**Step 1: which electron is removed?** The highest occupied orbitals of $\mathrm{O}_2$ are the two $\pi_g^*$ antibonding orbitals, which describe the last two electrons (@fig-Fig10c11). The electron that is removed is one of these.
-
-**Step 2: new bond order.** $\mathrm{O}_2^+$ has $8$ electrons described by bonding orbitals and $3$ by antibonding orbitals:
+*Solution:* The highest occupied orbitals of $\mathrm{O}_2$ are the antibonding $\pi_g^*$ orbitals (@fig-Fig10c11), so ionization removes an antibonding electron. That leaves $8$ bonding and $3$ antibonding electrons, increasing the bond order from $2$ to:
 
 $$
-\text{bond order}=\frac{8-3}{2}=2.5,
+\text{bond order}=\frac{8-3}{2}=2.5.
 $$
 
-larger than the bond order of $\mathrm{O}_2$, $2$.
-
-**Step 3: predictions.** Since an antibonding electron was removed, the bond becomes *stronger and shorter*: experimentally, the bond length decreases from $121\;\text{pm}$ in $\mathrm{O}_2$ to $112\;\text{pm}$ in $\mathrm{O}_2^+$. With one unpaired electron, $\mathrm{O}_2^+$ is still paramagnetic. Notice how different this is from removing an electron from $\mathrm{N}_2$, where the electron comes from a bonding orbital and the bond becomes weaker.
+Removing an antibonding electron makes the bond *stronger and shorter*—experimentally, the bond length contracts from $121\;\text{pm}$ in $\mathrm{O}_2$ to $112\;\text{pm}$ in $\mathrm{O}_2^+$—while the single remaining $\pi_g^*$ electron keeps $\mathrm{O}_2^+$ paramagnetic. By contrast, ionizing $\mathrm{N}_2$ removes a bonding electron, weakening and lengthening its bond.
 :::
 
 ## Heteronuclear Diatomic Molecules
 
-When the two atoms of a diatomic molecule are different, the two rules that we used to build the molecular orbitals still apply, but with an important difference: the atomic orbitals of the two atoms no longer have the same energy. Recall from @sec-Atoms that the energy of an atomic orbital depends on the effective nuclear charge, which increases across a row of the periodic table. Orbitals of more electronegative atoms are therefore lower in energy. This has two consequences, which we can understand by going back to the $2\times2$ secular determinant of $\mathrm{H}_2^+$, with $H_{aa}\neq H_{bb}$:
-
-1. **Smaller splitting.** The larger the energy difference between the two atomic orbitals, the less they mix, and the smaller the stabilization of the bonding orbital. Orbitals that are very far apart in energy do not mix at all, even if they have the same symmetry.
-2. **Unequal sharing.** The bonding orbital is closer in energy to the lower atomic orbital, and it has a larger coefficient on the more electronegative atom. The antibonding orbital, instead, resembles the higher atomic orbital, and it is concentrated on the less electronegative atom. In other words, an electron described by the bonding orbital is more likely to be found near the more electronegative atom: the bond is **polar**.
-
-These ideas are illustrated by the MO diagrams of hydrogen fluoride and carbon monoxide in @fig-Fig11c11.
-
+When the two bonded atoms differ, symmetry and energy matching still govern MO formation, but the starting atomic orbitals no longer lie at equal energy: higher effective nuclear charge pulls the valence orbitals of more electronegative atoms lower (@sec-Atoms). Returning to the $2 \times 2$ secular determinant with $H_{aa} \neq H_{bb}$ introduces two key changes. First, a wider energy gap between the two atomic orbitals reduces their mixing and narrows the bonding stabilization—orbitals very far apart in energy barely interact even if symmetry allows. Second, the electrons are shared unequally: the bonding MO lies closer in energy to the lower atomic orbital and carries a larger coefficient on the more electronegative atom, while the antibonding MO resembles the higher atomic orbital and concentrates on the less electronegative atom, producing a **polar** covalent bond. @Fig-Fig11c11 illustrates these features for hydrogen fluoride and carbon monoxide.
 
 ![Qualitative valence molecular orbital diagrams of HF (left) and CO (right). The atomic levels are placed at the approximate energies of the valence atomic orbitals, and the occupied molecular orbitals of CO at the negative of the experimental ionization energies (blue: bonding, red: antibonding, black: nonbonding).](img/MO_HF_CO.png){#fig-Fig11c11 fig-alt="Two molecular orbital diagrams. Left, HF: the hydrogen 1s level at minus 13.6 eV on the left and the much lower fluorine 2s and 2p levels on the right. The fluorine 2s and two of the 2p orbitals remain nonbonding; the hydrogen 1s and fluorine 2p z combine into a bonding 3 sigma orbital close to the fluorine level and an antibonding 4 sigma orbital close to the hydrogen level. Right, CO: carbon levels on the left are higher than oxygen levels on the right; the occupied orbitals 3 sigma, 4 sigma, and 1 pi lie closer to the oxygen levels, the highest occupied 5 sigma orbital is a carbon lone pair, and the lowest unoccupied orbital, 2 pi star, lies closer to the carbon levels." width="100%"}
 
+In **hydrogen fluoride**, fluorine's large effective nuclear charge pulls its $2s$ orbital down to roughly $-40\;\text{eV}$ and its $2p$ orbitals to about $-19\;\text{eV}$, well below hydrogen's $1s$ orbital at $-13.6\;\text{eV}$. By symmetry, hydrogen $1s$ can combine only with fluorine's $\sigma$-symmetry orbitals ($2s$ and $2p_z$), and fluorine $2s$ sits too low to mix appreciably. The bond therefore forms primarily between hydrogen $1s$ and fluorine $2p_z$, producing a bonding MO ($3\sigma$) polarized heavily toward fluorine and an antibonding MO ($4\sigma^*$) concentrated on hydrogen. Meanwhile, fluorine's $2s$ ($2\sigma$) and perpendicular $2p_x, 2p_y$ ($1\pi$) orbitals lack symmetry- or energy-matched partners on hydrogen and remain *nonbonding*, corresponding to the three lone pairs of the HF Lewis structure. Filling $2\sigma$, $3\sigma$, and $1\pi$ with eight valence electrons yields bond order $\frac{1}{2}(2 - 0) = 1$, with strong polarization toward fluorine giving HF a large dipole moment ($1.83\;\text{D}$, negative end on F).
 
-**Hydrogen fluoride.** The $1s$ orbital of hydrogen ($-13.6\;\text{eV}$) is much higher in energy than the valence orbitals of fluorine, whose large effective nuclear charge pulls the $2s$ orbital down to about $-40\;\text{eV}$ and the $2p$ orbitals to about $-19\;\text{eV}$. By symmetry, the hydrogen $1s$ orbital can only combine with the fluorine orbitals of $\sigma$ symmetry, $2s$ and $2p_z$, and the $2s$ is too low in energy to mix significantly. The bond is therefore formed by the hydrogen $1s$ and the fluorine $2p_z$ orbitals, which give a bonding orbital ($3\sigma$) much closer to the fluorine level, and therefore mostly localized on fluorine, and an antibonding orbital ($4\sigma^*$) mostly localized on hydrogen. The fluorine $2s$ ($2\sigma$) and the two fluorine $2p$ orbitals perpendicular to the bond ($1\pi$) have no partner on hydrogen, and they remain *nonbonding*: they are the three lone pairs of the Lewis structure of HF. The eight valence electrons are described by $2\sigma$, $3\sigma$, and $1\pi$, so the bond order is $\frac{1}{2}(2-0)=1$, a single bond. Since the two bonding electrons are found mostly near fluorine, the molecule has a large dipole moment ($1.83\;\text{D}$), with the negative end on fluorine.
-
-**Carbon monoxide.** CO has the same number of valence electrons as $\mathrm{N}_2$ (it is *isoelectronic* with it), and its MO diagram looks similar: the bond order is $\frac{1}{2}(8-2)=3$, a triple bond, and CO is, in fact, one of the strongest bonds known ($1{,}072\;\text{kJ/mol}$). The orbitals of oxygen are lower in energy than those of carbon, so the bonding orbitals ($3\sigma$, $4\sigma$, and $1\pi$) are concentrated on oxygen, and the antibonding orbitals on carbon. Two orbitals deserve special attention, since they control the chemistry of CO. They are shown in @fig-Fig12c11.
-
+**Carbon monoxide** is *isoelectronic* with $\mathrm{N}_2$ (10 valence electrons) and shares its bond order of $\frac{1}{2}(8 - 2) = 3$, making CO one of the strongest chemical bonds known ($1{,}072\;\text{kJ/mol}$). Because oxygen's atomic orbitals lie below carbon's, the lower occupied MOs ($3\sigma$, $4\sigma$, and $1\pi$) are weighted toward oxygen, whereas the antibonding orbitals are weighted toward carbon. Two frontier orbitals—mapped in @fig-Fig12c11—govern CO's distinctive chemistry. The highest occupied orbital (HOMO, $5\sigma$) is primarily a carbon $2s$–$2p_z$ hybrid pointing *away* from oxygen, acting as the carbon lone pair of the Lewis structure $:\mathrm{C}\equiv\mathrm{O}:$. The lowest unoccupied orbitals (LUMO, $2\pi^*$) are the pair of antibonding $\pi$ orbitals, whose larger lobes likewise sit on carbon.
 
 ![Schematic color maps of the frontier orbitals of CO, in a plane that contains the bond axis (red: positive, blue: negative). Left: the highest occupied orbital, $5\sigma$, is a lone pair on carbon pointing away from oxygen. Right: the lowest unoccupied orbital, $2\pi^*$, has its largest lobes on carbon. The maps are drawn from simple combinations of atomic orbitals and are meant to show the qualitative shape only.](img/CO_frontier.png){#fig-Fig12c11 fig-alt="Two color maps around a carbon and an oxygen nucleus. Left: the 5 sigma orbital is a large positive lobe on the outer side of the carbon atom, away from the oxygen, with a small negative region near oxygen. Right: the 2 pi star orbital has a large two-lobed shape perpendicular to the bond on carbon, positive above and negative below, and a smaller lobe pair of opposite signs on oxygen." width="85%"}
 
+Together, these frontier orbitals explain why CO coordinates to transition metals through carbon rather than through the more electronegative oxygen—whether in metal carbonyls such as $\mathrm{Ni(CO)_4}$ or in hemoglobin iron (the molecular basis of CO toxicity). The carbon-centered $5\sigma$ HOMO donates electron density into an empty metal orbital ($\sigma$ donation), while filled metal $d$ orbitals simultaneously donate electron density back into CO's carbon-centered $2\pi^*$ LUMO ($\pi$ back-donation). Populating the antibonding $2\pi^*$ orbital weakens the C–O bond, lowering its vibrational frequency from $2{,}143\;\text{cm}^{-1}$ in free CO to roughly $2{,}000\;\text{cm}^{-1}$ in metal carbonyls (@sec-Spectroscopy). This orbital picture also resolves a classic puzzle: despite oxygen's far higher electronegativity, CO has a tiny dipole moment ($0.11\;\text{D}$) pointing with its negative end on *carbon*, because electron density projecting outward in the carbon $5\sigma$ lone pair slightly overcompensates the oxygen-directed polarization of the lower orbitals.
 
-1. **The HOMO ($5\sigma$)** is mostly a carbon orbital, a combination of carbon $2s$ and $2p_z$ that points *away* from the oxygen atom. It is essentially a lone pair on carbon, the same lone pair that appears in the Lewis structure $:\mathrm{C}\equiv\mathrm{O}:$.
-2. **The LUMO ($2\pi^*$)** is a pair of antibonding $\pi$ orbitals, which, as the antibonding orbitals of a polar bond, have their largest lobes on carbon.
-
-These two orbitals explain why CO binds to metal atoms through carbon, and not through the more electronegative oxygen. In metal carbonyls, such as $\mathrm{Ni(CO)_4}$, and in the binding of CO to the iron atom of hemoglobin (which is why CO is so toxic), the carbon lone pair donates electron density to an empty orbital on the metal ($\sigma$ donation), while filled $d$ orbitals of the metal donate electron density back into the $2\pi^*$ orbitals of CO ($\pi$ back-donation). Both interactions involve orbitals that are concentrated on carbon, so carbon is the end that binds. The back-donation also weakens the C–O bond, since it adds electron density to an antibonding orbital, which is observed experimentally as a lower C–O vibrational frequency in metal carbonyls (around $2{,}000\;\text{cm}^{-1}$) than in free CO ($2{,}143\;\text{cm}^{-1}$, @sec-Spectroscopy).
-
-The MO picture also explains a famous puzzle: despite the much larger electronegativity of oxygen, the dipole moment of CO is very small ($0.11\;\text{D}$), and its negative end is on *carbon*. The polarization of the bonding orbitals towards oxygen is almost exactly compensated by the carbon lone pair ($5\sigma$), which places electron density on the outer side of the carbon atom.
-
-These qualitative MO diagrams are the starting point of molecular orbital theory, but they only work so well for diatomic molecules. For a molecule with more than two atoms, such as water, we cannot easily guess the order and shape of the molecular orbitals, and we need to solve the Hartree–Fock equations explicitly, as we will do in the next chapter.
+While qualitative MO diagrams work remarkably well for diatomics, guessing the orbitals and their energy ordering breaks down quickly in polyatomic molecules such as water; for those systems, we turn to explicit numerical solutions of the Hartree–Fock equations in the next chapter.
 
 ## Chapter Review {#sec-rev11}
+
 ### Key Ideas
 
-- In $\mathrm{H}_2^+$, the in-phase combination of two $1s$ orbitals is bonding and the out-of-phase one antibonding; the antibonding orbital is destabilized more.
-- Hartree–Fock describes the $\mathrm{H}_2$ bond well near equilibrium, but fails at dissociation; configuration interaction fixes this.
-- Atomic orbitals interact strongly only if they have similar energies and the same symmetry with respect to the bond axis.
-- The bond order, $\frac{1}{2}(n_\text{bonding}-n_\text{antibonding})$, predicts bond strengths and lengths, and MO theory explains why $\mathrm{O}_2$ is paramagnetic.
-- In heteronuclear molecules, electrons are shared unequally, and the composition of the frontier orbitals explains reactivity, as for CO binding to metals through carbon.
+- In $\mathrm{H}_2^+$, in-phase LCAO combination of two $1s$ orbitals produces a bonding $\sigma_g$ orbital that builds electron density between the nuclei, while out-of-phase combination produces a nodal antibonding $\sigma_u$ orbital destabilized by more than $\sigma_g$ is stabilized.
+- Restricted Hartree–Fock qualitatively describes $\mathrm{H}_2$ near equilibrium but fails at dissociation because it locks covalent and ionic ($\mathrm{H}^+\mathrm{H}^-$) terms at equal weight; mixing in the doubly excited determinant (configuration interaction) restores proper dissociation.
+- Atomic orbitals mix strongly only when they have comparable energies and the same rotational symmetry around the bond axis ($\sigma$ vs. $\pi$).
+- Bond order, $\frac{1}{2}(n_\text{bonding} - n_\text{antibonding})$, tracks experimental bond lengths and strengths across the second row, and MO theory naturally explains the paramagnetism of $\mathrm{O}_2$ and $\mathrm{B}_2$.
+- In heteronuclear diatomics, atomic orbital energy differences polarize bonding MOs toward the more electronegative atom and antibonding MOs toward the less electronegative atom, explaining both dipole moments and CO's carbon-end binding to metals.
 
 ### Study Questions {#sec-quest11}
 
-**1. In the bonding orbital of $\mathrm{H}_2^+$, $\varphi_+=(a+b)/\sqrt{2+2S}$:**
+**1. In the bonding orbital of $\mathrm{H}_2^+$, $\phi_+=(a+b)/\sqrt{2+2S}$:**
 
 a. the two atomic orbitals cancel between the nuclei  
 b. the electron is found only near nucleus $a$  

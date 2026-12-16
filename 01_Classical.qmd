@@ -4,30 +4,33 @@ aliases:
 ---
 
 # Brief Summary of Classical Physics {#sec-Classical}
-Quantum mechanics cannot be derived from classical physics, but it was built by physicists who knew classical physics very well, and many of its ideas and equations are borrowed from it. Before discussing, in the next chapter, the experiments that classical physics could not explain, we will review the classical concepts that we will need the most: the description of motion through forces and through energy, the electrostatic interaction between charged particles, and the physics of waves.
+
+Quantum mechanics cannot be derived from classical physics, but it was built by physicists who knew classical physics very well, and it borrows many of its ideas and equations. Before we look, in the next chapter, at the experiments that classical physics could not explain, we will review the classical tools that we will need the most: describing motion through forces and through energy, the electrostatic interaction between charges, and the physics of waves.
 
 ## Classical Mechanics
+
 ### Newtonian Formulation
-Classical mechanics as formulated by Isaac Newton (1643–1727) is all about forces. Newtonian mechanics works well for problems where we know the forces and have a reasonable coordinate system. In these cases, the net force acting on a system at position $\mathbf{r}$ in Cartesian 3-dimensional space $\left\{ x,y,z \right\}$ is simply:
+
+Classical mechanics as formulated by Isaac Newton (1643–1727) is built around forces. When we know the forces acting on a system and have a convenient coordinate system, Newton's second law relates the net force at position $\mathbf{r}$ in three-dimensional Cartesian space $\{x, y, z\}$ to the acceleration:
 
 $$
 F_{\mathrm{net}}(\mathbf{r}) = m\ddot{\mathbf{r}} = m \frac{d^2 \mathbf{r}}{dt^2}.
 $$ {#eq-newt1}
 
-Or, in other words, if we know the net force acting on a system of mass $m$ at position $\mathbf{r}$ at some time $t_0$, we can use @eq-newt1 to calculate the position of the system at any future (or past) time. We have completely determined the dynamical evolution of the system.^[Notice that $\mathbf{r}$ $\in$ $\mathbb{R}^{3}$ is the position vector and $\dot{\mathbf{r}}$ $\in$ $\mathbb{R}^{3}$ is the velocity vector. As such, all the equations of classical mechanics are vector equations in 3-dimensional space, and not just simple numerical equations. To simplify the picture, we can restrict ourselves to a 1-dimensional space, replace $\mathbf{r}$ with $x$, and forget the complications of vector algebra, as we do in the examples.]
+If we know the net force acting on a particle of mass $m$ together with its position and velocity at some initial time $t_0$, integrating @eq-newt1 yields the particle's position at any future (or past) instant—completely determining its dynamical evolution.^[Here $\mathbf{r} \in \mathbb{R}^{3}$ is the position vector and $\dot{\mathbf{r}} \in \mathbb{R}^{3}$ is the velocity vector, so the equations of motion are three-dimensional vector equations. In the examples below, we restrict motion to one dimension and replace $\mathbf{r}$ with the scalar coordinate $x$.]
 
 ::: {#tip-newtonianEx .callout-tip collapse="true" icon="false"}
 ## A ball tossed straight up (Newton)
 
-A ball of mass $m$ is at ground level and tossed straight up from an initial position $x_0$ with an initial velocity $\dot{x}_0$ and subject to gravity alone. Calculate the equation of motion for the ball (i.e. where is the ball going to be after some time $t$?).^[This example is based on [Rhett Allain's blog post on classical mechanics](https://rhettallain.com/2018/10/31/classical-mechanics-newtonian-lagrangian-and-hamiltonian/).]
+A ball of mass $m$ is tossed straight up from an initial height $x_0$ with an initial velocity $\dot{x}_0$ and moves under gravity alone. Find its equation of motion $x(t)$.^[This example is adapted from [Rhett Allain's blog post on classical mechanics](https://rhettallain.com/2018/10/31/classical-mechanics-newtonian-lagrangian-and-hamiltonian/).]
 
-*Solution:* Since the only force acting on the ball is gravity, we can use the equation for the gravitational force to start our derivation:
+*Solution:* Since gravity is the only force acting on the ball, we start with:
 
 $$
 F_{\mathrm{gravity}}=-mg,
 $$ {#eq-newt2}
 
-with $g$ the gravitational acceleration ($g=9.8\; \mathrm{m}/\mathrm{s}^{2}$). We can then replace this expression into @eq-newt1, to obtain:
+where $g = 9.8\;\mathrm{m}/\mathrm{s}^{2}$ is the gravitational acceleration. Substituting this force into @eq-newt1 gives:
 
 $$
 \begin{aligned}
@@ -37,7 +40,7 @@ $$
 \end{aligned}
 $$ {#eq-newt3}
 
-Working in a 1-dimensional case, we can replace $\mathbf{r}$ with position $x$ to obtain:
+Restricting the motion to the vertical coordinate $x$:
 
 $$
 \begin{aligned}
@@ -47,7 +50,7 @@ $$
 \end{aligned}
 $$ {#eq-newt4}
 
-which can then be integrated with respect to time, to obtain:
+Integrating once with respect to time gives the velocity:
 
 $$
 \begin{aligned}
@@ -57,7 +60,7 @@ $$
 \end{aligned}
 $$ {#eq-newt5}
 
-which can be further integrated with respect to time, to give:
+and integrating a second time gives the position as a function of time:
 
 $$
 \begin{aligned}
@@ -66,42 +69,40 @@ x &= x_0 + \dot{x}_0 t -\frac{1}{2}gt^2.
 \end{aligned}
 $$ {#eq-newt6}
 
-This final equation is the equation of motion for the ball, from which we can calculate the position of the ball at any time $t$. Notice how the equation of motion does not depend on the mass of the ball!
+Notice that the mass of the ball cancels out completely: the trajectory is independent of $m$.
 
-*Numerical problem:* How much time will a ball ejected from a height of $1 \;\mathrm{m}$ at an initial velocity of $10 \;\mathrm{m/s}$ take to hit the floor?
+*Numerical problem:* How long does a ball launched from a height of $1\;\mathrm{m}$ with an initial upward velocity of $10\;\mathrm{m/s}$ take to hit the floor?
 
-We can use the equation of motion obtained above to solve this problem, and obtain for this specific case $t\simeq2.14\;\mathrm{s}$.^[Can you write a python program to do this calculation?]
+Setting $x = 0$ in @eq-newt6 and solving the quadratic equation for $t > 0$ gives $t \simeq 2.14\;\mathrm{s}$.^[Can you write a short Python script to solve this equation?]
 :::
 
-Newton's equation is not the only way of writing the laws of classical mechanics. Physicists have developed other, equivalent formulations, which give exactly the same results but are more convenient for some problems. The most famous are the *Lagrangian* formulation, based on the difference between the kinetic and the potential energy of a system, and the *Hamiltonian* formulation, based on their sum.^[The Lagrangian formulation is very powerful for complicated mechanical systems, such as a pendulum hanging from a moving support, but we will not need it in this textbook. Interested readers can find an introduction in the [Wikipedia article on Lagrangian mechanics](https://en.wikipedia.org/wiki/Lagrangian_mechanics).] Only the second one will be important for us, because it is the one that quantum mechanics is built upon.
+Newton's equation is not the only way to formulate classical mechanics. Physicists later developed equivalent energy-based formulations—most notably *Lagrangian* mechanics, built from the difference between kinetic and potential energy, and *Hamiltonian* mechanics, built from their sum.^[The Lagrangian formulation is especially effective for constrained systems such as a pendulum attached to a moving support, though we will not need it here; see the [Wikipedia article on Lagrangian mechanics](https://en.wikipedia.org/wiki/Lagrangian_mechanics) for an overview.] We focus on the Hamiltonian formulation because quantum mechanics is built directly upon it.
 
 ### Hamiltonian Formulation
 
-Newton's mechanics is built around *forces*. Hamiltonian mechanics, instead, is built around *energy*. Its goal is to describe the motion of a system starting from a single function, the total energy, written in terms of where the particle is and how much momentum it has. This is exactly the starting point that we will use in quantum mechanics, which is why we need to get familiar with it now.
-
-The first ingredient is the **momentum** of a particle of mass $m$ moving with velocity $\dot{x}$ (we will work in one dimension to keep things simple):
+Whereas Newtonian mechanics centers on *forces*, Hamiltonian mechanics centers on *energy*, expressing the dynamics of a system through a single total-energy function written in terms of position and momentum. Working in one dimension for simplicity, the **momentum** of a particle of mass $m$ moving with velocity $\dot{x}$ is:
 
 $$
 p = m\dot{x}.
 $$ {#eq-ham1}
 
-Momentum carries the same information as velocity, but, as we will see in the next chapter, it is the quantity that appears naturally when we describe particles in quantum mechanics.
+Momentum carries the same dynamical information as velocity, but—as we will see in the next chapter—it is the quantity that connects naturally to waves in quantum mechanics.
 
-The second ingredient is the total energy of the system, which is the sum of the kinetic energy, $K$, and the potential energy, $V$:
+The total energy of the particle is the sum of its kinetic energy $K$ and potential energy $V$:
 
 $$
 H = K + V.
 $$ {#eq-hamdef}
 
-When we write this total energy as a function of the position, $x$, and the momentum, $p$, we call it the **Hamiltonian** of the system, and we use the symbol $H$. Since the kinetic energy is $K=\frac{1}{2}m\dot{x}^2$, and $\dot{x}=p/m$, we can write $K=\frac{p^2}{2m}$, and the Hamiltonian of a particle becomes:
+When written as a function of position $x$ and momentum $p$, this total energy is called the **Hamiltonian**, $H$. Using $K = \frac{1}{2}m\dot{x}^2$ and $\dot{x} = p/m$, we can write $K = \frac{p^2}{2m}$, so the Hamiltonian of a particle in one dimension becomes:
 
 $$
 H(x,p) = \frac{p^2}{2m} + V(x).
 $$ {#eq-ham2}
 
-This equation is the most important result of this section. The first term depends only on the momentum, and it is the same for every system. The second term depends only on the position, and it is what makes each system different: a ball in the gravitational field of the Earth, an electron attracted by a nucleus, or two atoms connected by a chemical bond differ only in their potential energy, $V(x)$.
+@Eq-ham2 is the central formula of this section. The kinetic-energy term $\frac{p^2}{2m}$ has the exact same form for every particle, while the potential-energy term $V(x)$ encodes the specific physical system—whether a ball in Earth's gravitational field, an electron bound to a nucleus, or two atoms joined by a chemical bond.
 
-Once we know the Hamiltonian, the motion of the system can be obtained from two simple equations, called **Hamilton's equations**:
+Given $H(x,p)$, the time evolution of position and momentum follows from **Hamilton's equations**:
 
 $$
 \begin{aligned}
@@ -110,20 +111,18 @@ $$
 \end{aligned}
 $$ {#eq-ham3}
 
-These two equations are less mysterious than they look. If we apply them to @eq-ham2, the first one gives $\dot{x}=\frac{p}{m}$, which is just the definition of momentum, @eq-ham1, read backwards. The second one gives $\dot{p}=-\frac{dV}{dx}$. Since $\dot{p}=m\ddot{x}$, and since minus the derivative of the potential energy is the force, $F=-\frac{dV}{dx}$, this is just Newton's equation, $F=m\ddot{x}$, written in a different form. Hamilton's equations, in other words, contain no new physics: they are a different way of organizing the same information, starting from the energy instead of the forces.
+Applying @eq-ham3 to @eq-ham2 recovers familiar results: the first equation gives $\dot{x} = p/m$, which is simply the definition of momentum (@eq-ham1), and the second gives $\dot{p} = -dV/dx$, which—since $\dot{p} = m\ddot{x}$ and $F = -dV/dx$—is just Newton's second law $F = m\ddot{x}$ rewritten. Hamilton's equations contain no new physics; they reorganize the same mechanics around energy rather than force.
 
 ::: {#tip-hamex1 .callout-tip collapse="true" icon="false"}
 ## The same ball, using the Hamiltonian
 
-Let's apply the Hamiltonian formulation to the same problem as in the previous example: a ball of mass $m$ tossed straight up and subject only to gravity.
-
-The potential energy of the ball at height $x$ is $V(x)=mgx$, so the Hamiltonian, @eq-ham2, is:
+We can solve the same vertical ball-toss problem using the Hamiltonian formulation. At height $x$, the gravitational potential energy is $V(x) = mgx$, so @eq-ham2 becomes:
 
 $$
 H=\frac{p^2}{2m}+mgx.
 $$ {#eq-ham4}
 
-Hamilton's equations, @eq-ham3, give:
+Hamilton's equations (@eq-ham3) then give:
 
 $$
 \begin{aligned}
@@ -132,7 +131,7 @@ $$
 \end{aligned}
 $$ {#eq-ham5}
 
-The second equation tells us that the momentum of the ball decreases at a constant rate, $p(t)=p_0-mgt$, where $p_0=m\dot{x}_0$ is the initial momentum. Replacing it in the first equation, we obtain $\dot{x}=\dot{x}_0-gt$, and integrating once more we obtain the same equation of motion that we found with Newton's method:
+The second equation shows that the momentum decreases linearly in time, $p(t) = p_0 - mgt$, where $p_0 = m\dot{x}_0$. Substituting $p(t)$ into the first equation yields $\dot{x} = \dot{x}_0 - gt$, and integrating once more recovers the exact equation of motion found via Newton's law:
 
 $$
 x = x_0 + \dot{x}_0 t -\frac{1}{2}gt^2.
@@ -146,163 +145,148 @@ So, if the Hamiltonian gives the same answers as Newton's equation, why do we bo
 2. **The Hamiltonian is the bridge to quantum mechanics.** In quantum mechanics we will not be able to talk about the trajectory of a particle, so Newton's equation will be of little use. The Hamiltonian, on the other hand, will survive almost unchanged. In @sec-Operators, we will see that the central equation of quantum mechanics, the Schrödinger equation, is obtained by taking @eq-ham2 and replacing the momentum, $p$, with a mathematical operation (a derivative) acting on a wave function.
 
 ## Coulomb's Law
-Chemistry is, in the end, all about charged particles: positive nuclei and negative electrons. The force between them is described by **Coulomb's law**, discovered by Charles-Augustin de Coulomb in 1785. For two point charges $q_1$ and $q_2$ at a distance $r$ from each other, the force is:
+
+At the atomic scale, chemistry is governed by electrostatic interactions between positively charged nuclei and negatively charged electrons. Charles-Augustin de Coulomb established in 1785 that the electrostatic force between two point charges $q_1$ and $q_2$ separated by a distance $r$ is:
 
 $$
 F = \frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r^{2}},
 $$ {#eq-coulomb1}
 
-where $\varepsilon_0=8.854\times10^{-12}\;\mathrm{C^2\,J^{-1}\,m^{-1}}$ is the *vacuum permittivity*, a constant that sets the strength of electric forces. The force acts along the line that joins the two charges, and @eq-coulomb1 tells us two things:
+where $\varepsilon_0 = 8.854 \times 10^{-12}\;\mathrm{C^2\,J^{-1}\,m^{-1}}$ is the *vacuum permittivity*. The force acts along the line connecting the two charges and obeys an inverse-square law (doubling $r$ reduces the force by a factor of four). When $q_1$ and $q_2$ carry the same sign, $q_1 q_2 > 0$ and the force is repulsive; when they carry opposite signs, such as an electron and a nucleus, $q_1 q_2 < 0$ and the force is attractive.
 
-- **The sign.** If the two charges have the same sign, $q_1q_2>0$ and the force is positive: the charges repel each other. If they have opposite signs, as for an electron and a nucleus, $q_1q_2<0$ and the force is negative: the charges attract each other.
-- **The distance dependence.** The force decreases with the *square* of the distance: doubling the distance between the charges makes the force four times weaker.
+The same interaction can also be phrased in terms of the **electric field**, $\mathbf{E}$: one charge establishes an electric field throughout space, and a second charge $q$ experiences a force $\mathbf{F} = q\,\mathbf{E}$. Both descriptions are completely equivalent; we will return to the electric-field picture when we study how light interacts with molecules in @sec-Spectroscopy.
 
-You may also find the same law written in terms of the **electric field**, $\mathbf{E}$. We can think of each charge as creating a field around itself, and of the other charge as feeling a force $\mathbf{F}=q\,\mathbf{E}$ from that field. The two descriptions are equivalent, and we will mention the electric field again only when we discuss how light interacts with molecules (@sec-Spectroscopy).
+### Electrostatic Potential Energy
 
-### Electrostatic potential energy
-
-In quantum mechanics, as we will see in @sec-Schrodinger, we do not work with forces, but with energies. So what we really need is the **potential energy** of two charges, $V(r)$. This is the energy stored in the pair of charges, and it is equal to the work that we have to do to bring them from very far apart (where they do not interact, and $V=0$) to the distance $r$. Since the force changes with the distance, this work is an integral:
+Because quantum mechanics works with energies rather than forces (@sec-Schrodinger), the quantity we actually need in the Hamiltonian is the **electrostatic potential energy**, $V(r)$. Taking the zero of potential energy at infinite separation ($V(\infty) = 0$), $V(r)$ equals the work required to bring the two charges from infinity to a separation $r$ against the electrostatic force:
 
 $$
 V(r) = -\int_{\infty}^{r} F(r')\,dr' = -\frac{q_1q_2}{4\pi\varepsilon_0}\int_{\infty}^{r}\frac{dr'}{r'^2} = \frac{1}{4\pi\varepsilon_0}\frac{q_1q_2}{r}.
 $$ {#eq-coulomb5}
 
-(The minus sign is there because we push *against* the force: for two charges that repel, we need to do work to bring them closer, and the potential energy is positive.)
+The minus sign in front of the integral reflects pushing *against* the internal force: bringing two like charges closer requires positive work and stores positive potential energy.
 
-@Eq-coulomb5 is the most important result of this section, and it will appear in almost every chapter of this book. Notice how similar it is to @eq-coulomb1, but with $r$ instead of $r^2$ in the denominator. As a consequence, the potential energy decreases with distance more slowly than the force does.
-
-For an electron ($q_1=-e$) and a proton ($q_2=+e$), with $e=1.602\times10^{-19}\;\mathrm{C}$, the potential energy is always negative, and it becomes more and more negative as the two particles get closer:
+@Eq-coulomb5 will reappear in nearly every chapter of this book. Notice that $V(r)$ falls off as $1/r$ rather than $1/r^2$, decaying with distance more slowly than the force. For an electron ($q_1 = -e$) and a proton ($q_2 = +e$), with elementary charge $e = 1.602 \times 10^{-19}\;\mathrm{C}$, the potential energy is everywhere negative and grows deeper as the particles approach each other:
 
 $$
 V(r) = -\frac{e^2}{4\pi\varepsilon_0\,r}.
 $$ {#eq-coulomb6}
 
-To get a feeling for the numbers, at a distance of $0.529\;\text{Å}$ (the typical size of a hydrogen atom, as we will see in @sec-Motivation), @eq-coulomb6 gives $V=-4.36\times10^{-18}\;\mathrm{J}$ per electron–proton pair, or $-2625\;\text{kJ/mol}$. This is several times larger than the energy of a typical chemical bond (a few hundred kJ/mol), which tells us that the Coulomb interaction is more than strong enough to hold atoms and molecules together.
+At $r = 0.529\;\text{Å}$ (the characteristic radius of a hydrogen atom, which we will meet in @sec-Motivation), @eq-coulomb6 gives $V = -4.36 \times 10^{-18}\;\mathrm{J}$ per electron–proton pair, or $-2625\;\text{kJ/mol}$—several times larger than a typical covalent bond energy (a few hundred kJ/mol), confirming that Coulomb attraction easily holds atoms and molecules together.
 
 ## Classical Waves {#sec-ClassicalWaves}
-The last ingredient of classical physics that we need is the description of waves. Waves are everywhere: on the surface of water, in a vibrating guitar string, in sound, and in light. As we will see in the next two chapters, the central idea of quantum mechanics is that particles such as electrons also behave like waves, and the mathematics of quantum mechanics is, to a large extent, the mathematics of waves.
 
-### Describing a wave
+The final classical topic we need is wave physics. From ripples on water and vibrating guitar strings to sound and light, wave motion follows universal mathematical rules—and as we will see in the next two chapters, microscopic particles such as electrons also exhibit wave behavior.
 
-A wave is a disturbance that repeats itself in space and time. Think of a long rope that you shake up and down at one end: a pattern of crests and troughs travels along the rope, even though each piece of rope only moves up and down. A snapshot of such a wave is shown in @fig-Fig1c1. We can describe it with a few quantities:
+### Describing a Wave
 
-- The **amplitude**, $A$, is the maximum displacement from the rest position.
-- The **wavelength**, $\lambda$, is the distance between two neighboring crests (or troughs).
-- The **frequency**, $\nu$, is the number of crests that pass by a fixed point every second. Its inverse, $1/\nu$, is the **period**, the time between two crests.
-- The **speed**, $v$, is how fast the crests move. Since one wavelength passes by every period, the three quantities are related by:
+A wave is a disturbance that propagates through space and time while oscillating periodically. If you shake one end of a taut rope up and down, a pattern of crests and troughs travels down the rope even though each segment of rope moves only transversely. For a snapshot of such a wave (@fig-Fig1c1), we define four basic parameters:
+
+- **Amplitude ($A$):** the maximum displacement from the equilibrium (rest) position.
+- **Wavelength ($\lambda$):** the spatial distance between two consecutive crests (or troughs).
+- **Frequency ($\nu$):** the number of complete cycles passing a fixed point per second; its reciprocal, $1/\nu$, is the **period**.
+- **Speed ($v$):** the rate at which a crest advances; because the wave travels one wavelength in one period,
 
 $$
 v = \lambda\nu.
 $$ {#eq-wave1}
 
-
 ![A traveling wave at $t=0$ (solid line) and a short time later (dashed line), showing its wavelength and amplitude. The pattern moves to the right with speed $v$.](img/Wave_traveling.png){#fig-Fig1c1 fig-alt="A sine wave at time zero and the same wave shifted slightly to the right a moment later, with arrows marking the wavelength between two crests, the amplitude from the axis to a crest, and the direction of travel." width="90%"}
 
-
-Mathematically, the displacement $y$ of the rope at position $x$ and time $t$ for a wave moving to the right can be written as:
+For a sinusoidal wave traveling in the $+x$ direction, the displacement $y$ at position $x$ and time $t$ is:
 
 $$
 y(x,t) = A\sin(kx-\omega t),
 $$ {#eq-wave2}
 
-where we have introduced two quantities that make the formulas simpler: the **wave vector**, $k=\frac{2\pi}{\lambda}$, which tells us how many radians the wave advances per unit length, and the **angular frequency**, $\omega=2\pi\nu$, which tells us how many radians it advances per unit time. You can check that @eq-wave2 repeats itself every time $x$ increases by $\lambda$ (at fixed $t$) or $t$ increases by $1/\nu$ (at fixed $x$), and that the crests move with speed $v=\omega/k=\lambda\nu$.
+where the **wave number** (or wave vector magnitude) $k = \frac{2\pi}{\lambda}$ measures radians of phase per unit length, and the **angular frequency** $\omega = 2\pi\nu$ measures radians of phase per unit time. Increasing $x$ by $\lambda$ (at fixed $t$) or $t$ by $1/\nu$ (at fixed $x$) shifts the phase by $2\pi$ and leaves $y(x,t)$ unchanged, while crests of constant phase ($kx - \omega t = \text{const.}$) move at speed $v = \omega/k = \lambda\nu$.
 
-#### A useful mathematical tool: complex waves {.unnumbered}
-In quantum mechanics, waves are usually written using complex numbers instead of sines and cosines. The reason is **Euler's formula**, which connects the exponential function with the trigonometric functions:
+In quantum mechanics, waves are almost always written as complex exponentials rather than sines and cosines by using **Euler's formula**:
 
 $$
 e^{i\theta}=\cos\theta + i\sin\theta,
 $$ {#eq-euler}
 
-where $i=\sqrt{-1}$ is the imaginary unit (complex numbers are reviewed in @sec-MathComplex). Using this formula, we can write a wave as:
+where $i = \sqrt{-1}$ is the imaginary unit (complex numbers are reviewed in @sec-MathComplex). Applying @eq-euler lets us express a traveling wave as:
 
 $$
 y(x,t) = A\,e^{i(kx-\omega t)} = A\cos(kx-\omega t) + iA\sin(kx-\omega t),
 $$ {#eq-wave3}
 
-which contains both a cosine wave (the real part) and a sine wave (the imaginary part). The advantage is that exponentials are much easier to differentiate than sines and cosines: taking a derivative with respect to $x$ simply multiplies the function by $ik$, since $\frac{d}{dx}e^{ikx}=ike^{ikx}$. We will start from exactly this form of a wave when we introduce the Schrödinger equation in @sec-Schrodinger.
+whose real and imaginary parts are cosine and sine waves. Complex exponentials are far easier to differentiate than trigonometric functions—differentiating $e^{ikx}$ with respect to $x$ simply multiplies the function by $ik$—which is why we start directly from @eq-wave3 when introducing the Schrödinger equation in @sec-Schrodinger.
 
-### The wave equation
+### The Wave Equation
 
-Just as Newton's equation describes the motion of a particle, there is an equation that describes the motion of a wave. For a wave moving along a string, it is called the **classical wave equation**:
+Just as Newton's second law governs particle trajectories, the **classical wave equation** governs the propagation of a wave along a string:
 
 $$
 \frac{\partial^2 y}{\partial x^2} = \frac{1}{v^2}\frac{\partial^2 y}{\partial t^2}.
 $$ {#eq-waveeq}
 
-The left-hand side measures how curved the string is at a given point, and the right-hand side measures how fast that point accelerates up or down. In words, the equation says that the more a piece of string is curved, the faster it accelerates back towards a straight line. We can check that @eq-wave2 is a solution: taking two derivatives with respect to $x$ gives $-k^2y$, and taking two derivatives with respect to $t$ gives $-\omega^2y$. Replacing them in @eq-waveeq, we obtain $-k^2y=-\frac{\omega^2}{v^2}y$, which is true as long as $v=\omega/k$, the relation between speed, frequency, and wavelength that we already found.
+Physically, $\partial^2 y / \partial x^2$ measures the local curvature of the string and $\partial^2 y / \partial t^2$ measures its vertical acceleration: more sharply curved segments snap back faster toward equilibrium. Differentiating @eq-wave2 twice with respect to $x$ gives $-k^2 y$, and differentiating twice with respect to $t$ gives $-\omega^2 y$; substituting both into @eq-waveeq gives $-k^2 y = -(\omega^2 / v^2)y$, which is satisfied whenever $v = \omega/k$.
 
-An important property of the wave equation is that it is **linear**: if $y_1(x,t)$ and $y_2(x,t)$ are two solutions, their sum, $y_1+y_2$, is also a solution. This is called the **principle of superposition**, and it means that when two waves meet, their displacements simply add up. If the crests of the two waves coincide (they are *in phase*), they reinforce each other and produce a larger wave, which is called **constructive interference**. If the crests of one wave coincide with the troughs of the other (they are *out of phase*), they cancel each other, which is called **destructive interference**. The two cases are shown in @fig-Fig2c1. Interference is the signature of wave behavior, and we will see in @sec-Weirdness that it is also observed for electrons.
-
+Crucially, @eq-waveeq is **linear**: if $y_1(x,t)$ and $y_2(x,t)$ are both solutions, their sum $y_1 + y_2$ is also a solution. This **principle of superposition** means that overlapping waves simply add their displacements. When two waves arrive *in phase* (crest aligned with crest), their amplitudes reinforce in **constructive interference**; when they arrive *out of phase* (crest aligned with trough), they cancel in **destructive interference** (@fig-Fig2c1). Interference is the hallmark of wave motion, and in @sec-Weirdness we will see that electrons display it too.
 
 ![Superposition of two waves with the same wavelength. Left: when the waves are in phase, they add up to a wave with twice the amplitude (constructive interference). Right: when they are out of phase, they cancel each other (destructive interference).](img/Wave_interference.png){#fig-Fig2c1 fig-alt="Two panels. Left: two identical sine waves in phase add to a wave of twice the amplitude. Right: two sine waves out of phase cancel, giving a flat line." width="100%"}
 
+### Standing Waves on a String
 
-### Standing waves on a string
+When a wave is confined to a finite interval—such as a guitar string of length $L$ clamped at both ends—waves reflect off the boundaries and interfere with themselves. Most wavelengths cancel out, leaving only discrete stationary oscillation patterns called **standing waves**, whose profiles oscillate up and down in place without traveling.
 
-Something very interesting happens when a wave is confined, as on a guitar string of length $L$ fixed at both ends. The waves travel along the string, bounce back at the ends, and interfere with themselves. Most of them cancel out, and only a few special patterns survive. These patterns do not travel along the string; they just oscillate up and down in place, and they are called **standing waves**.
-
-To find them, we look for solutions of the wave equation in which the shape of the string does not change, but only its size, which oscillates in time:
+To find these patterns, we separate space and time by trying a solution of the form:
 
 $$
-y(x,t) = \psi(x)\cos(\omega t).
+y(x,t) = \psi(x)\cos(\omega t),
 $$ {#eq-standing1}
 
-Here $\psi(x)$ describes the shape of the string, and $\cos(\omega t)$ describes how it oscillates. Replacing @eq-standing1 in the wave equation, @eq-waveeq, the time-dependent factor cancels out, and we are left with an equation for the shape only:
+where $\psi(x)$ describes the spatial shape of the string and $\cos(\omega t)$ describes its oscillation in time. Substituting @eq-standing1 into @eq-waveeq cancels the $\cos(\omega t)$ factor and leaves an ordinary differential equation for $\psi(x)$:
 
 $$
 \frac{d^2 \psi}{d x^2} = -k^2\psi(x), \qquad k=\frac{\omega}{v}.
 $$ {#eq-standing2}
 
-The solutions of this equation are sines and cosines, $\psi(x)=a\sin(kx)+b\cos(kx)$. Now we use the fact that the string is fixed at both ends, which gives two **boundary conditions**:
+The general solution is $\psi(x) = a\sin(kx) + b\cos(kx)$. Clamping the string at both ends imposes two **boundary conditions**:
 
-- At $x=0$, the string cannot move, so $\psi(0)=0$. Since $\sin(0)=0$ and $\cos(0)=1$, this requires $b=0$, and $\psi(x)=a\sin(kx)$.
-- At $x=L$, the string cannot move either, so $\psi(L)=a\sin(kL)=0$. If $a=0$ the string does not vibrate at all, so we need $\sin(kL)=0$, which is only true when $kL$ is a whole multiple of $\pi$.
+- At $x = 0$, the string cannot move, so $\psi(0) = 0$. Since $\sin(0) = 0$ and $\cos(0) = 1$, this forces $b = 0$, leaving $\psi(x) = a\sin(kx)$.
+- At $x = L$, the string is also fixed, so $\psi(L) = a\sin(kL) = 0$. Aside from the trivial motionless case $a = 0$, this requires $\sin(kL) = 0$, meaning $kL$ must be an integer multiple of $\pi$.
 
-The second condition can only be satisfied by special values of $k$, and therefore of the wavelength, $\lambda=2\pi/k$, and of the frequency, $\nu=v/\lambda$:
+Consequently, only discrete values of $k$, wavelength $\lambda = 2\pi/k$, and frequency $\nu = v/\lambda$ are allowed:
 
 $$
 k_n = \frac{n\pi}{L}, \qquad \lambda_n = \frac{2L}{n}, \qquad \nu_n = \frac{nv}{2L}, \qquad n = 1, 2, 3, \ldots
 $$ {#eq-standing3}
 
-and the corresponding shapes are:
+with spatial profiles:
 
 $$
 \psi_n(x) = a\sin\left(\frac{n\pi x}{L}\right).
 $$ {#eq-standing4}
 
-The first four standing waves are shown in @fig-Fig3c1.
+The first four standing waves are plotted in @fig-Fig3c1.
 
+![The first four standing waves on a string of length $L$ fixed at both ends (black squares). The solid and dashed lines show the string at its two extreme positions, and the light lines show intermediate positions. The nodes are shown as purple dots.](img/Wave_standing.png){#fig-Fig3c1 fig-alt="The first four standing waves on a string fixed at both ends, stacked vertically. They have one, two, three, and four half-wavelengths between the ends, and zero, one, two, and three nodes, marked as dots." width="70%"}
 
-![The first four standing waves on a string of length $L$ fixed at both ends (black squares). The solid and dashed lines show the string at its two extreme positions, and the light lines show intermediate positions. The nodes are reported as purple dots.](img/Wave_standing.png){#fig-Fig3c1 fig-alt="The first four standing waves on a string fixed at both ends, stacked vertically. They have one, two, three, and four half-wavelengths between the ends, and zero, one, two, and three nodes, marked as dots." width="70%"}
+Notice how **quantization** arises here: nothing in the wave equation (@eq-waveeq) restricts $k$ or $\lambda$, yet confining the wave between two boundaries permits only integer-indexed wavelengths and frequencies—the *fundamental* ($n = 1$) and its *overtones* ($n = 2, 3, \ldots$) that give a guitar string its musical pitches. Each standing wave of index $n$ also has $n - 1$ interior stationary points called **nodes** where $\psi_n(x) = 0$, so higher frequencies exhibit more nodes. In @sec-Models, solving the Schrödinger equation for an electron trapped in a one-dimensional box will yield the exact same sine functions (@eq-standing4) and wavelength condition: quantized atomic and molecular energy levels arise for the very same mathematical reason as the discrete harmonics of a vibrating string.
 
+### Light as an Electromagnetic Wave
 
-Three things in these results are worth noticing:
-
-1. **Quantization**: a confined wave can only have certain wavelengths and frequencies, labeled by a whole number, $n$. This is why a guitar string plays a definite note (the frequency with $n=1$, called the *fundamental*) together with its *overtones* ($n=2,3,\ldots$), and not any frequency at all. Notice that nothing in the wave equation itself is quantized: the quantization comes entirely from the boundary conditions, i.e., from confining the wave.
-
-2. **Nodes**: the standing wave with quantum number $n$ has $n-1$ points between the two ends where the string never moves, called **nodes**. The higher the frequency, the more nodes the wave has.
-
-3. **The link with quantum mechanics**: in @sec-Models, we will solve the Schrödinger equation for an electron confined in a one-dimensional box, and we will obtain *exactly* the same functions as in @eq-standing4, with the same conditions on the wavelength. The quantization of the energy of atoms and molecules has the same origin as the quantization of the notes of a guitar: a wave that is confined in a region of space.
-
-### Light as an electromagnetic wave
-
-One more type of wave will be important for us: light. In the 19th century, James Clerk Maxwell showed that light is a wave of oscillating electric and magnetic fields, called an *electromagnetic wave*. In a vacuum, all electromagnetic waves travel at the same speed, the speed of light, $c=2.998\times10^8\;\text{m/s}$, so @eq-wave1 becomes:
+In the nineteenth century, James Clerk Maxwell demonstrated that light is an *electromagnetic wave*—coupled electric and magnetic fields oscillating perpendicularly to each other and to the direction of propagation. In a vacuum, all electromagnetic waves travel at the speed of light, $c = 2.998 \times 10^8\;\text{m/s}$, so @eq-wave1 becomes:
 
 $$
 c = \lambda\nu.
 $$ {#eq-light1}
 
-Different wavelengths correspond to different types of radiation, which together form the *electromagnetic spectrum*: from radio waves (wavelengths of meters or more), to microwaves (millimeters to centimeters), infrared (micrometers), visible light ($400$–$700\;\text{nm}$), ultraviolet, X-rays, and gamma rays (shorter than a billionth of a meter). In classical physics, the energy carried by an electromagnetic wave depends on its amplitude (the brighter the light, the more energy it carries), and not on its frequency. As we will see in the next chapter, this classical picture of light is one of the first things that quantum mechanics had to change.
+Across the *electromagnetic spectrum*, wavelength spans from meters or more in radio waves down through microwaves (millimeters to centimeters), infrared (micrometers), visible light ($400$–$700\;\text{nm}$), ultraviolet, and X-rays to gamma rays (shorter than $10^{-9}\;\text{m}$). According to classical electromagnetism, the energy delivered by a light wave depends solely on its intensity (the square of its amplitude), not on its frequency. As we will see in the next chapter, experiments on light and matter quickly overturned that classical assumption.
 
 ## Chapter Review {#sec-rev1}
+
 ### Key Ideas
 
-- Newton's equation, $F=m\ddot{x}$, determines the trajectory of a particle once we know the forces and the initial conditions.
-- The Hamiltonian, $H=\frac{p^2}{2m}+V(x)$, describes the same physics through the total energy, which is conserved. It is the bridge to quantum mechanics.
-- Charged particles interact through the Coulomb potential energy, $V(r)=\frac{q_1q_2}{4\pi\varepsilon_0 r}$, which is negative (attractive) for an electron and a nucleus.
-- Waves are described by their wavelength, frequency, and speed, $v=\lambda\nu$, and they are conveniently written as complex exponentials using Euler's formula.
-- A wave confined between two fixed points can only have certain wavelengths: confinement leads to quantization, and higher frequencies mean more nodes.
+- Newton's equation, $F = m\ddot{x}$, determines the trajectory of a particle once the forces and initial position and velocity are known.
+- The Hamiltonian, $H = \frac{p^2}{2m} + V(x)$, expresses the same mechanics in terms of conserved total energy and serves as the starting point for quantum mechanics.
+- Charged particles interact via the Coulomb potential energy, $V(r) = \frac{q_1 q_2}{4\pi\varepsilon_0 r}$, which is negative (attractive) between an electron and a nucleus.
+- Waves satisfy $v = \lambda\nu$ and are conveniently written as complex exponentials via Euler's formula, $e^{i\theta} = \cos\theta + i\sin\theta$.
+- Confining a wave between fixed boundaries quantizes its allowed wavelengths and frequencies, producing standing waves with $n - 1$ interior nodes.
 
 ### Study Questions {#sec-quest1}
 
