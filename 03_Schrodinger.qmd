@@ -215,7 +215,7 @@ $$ {#eq-FP7}
 
 Its real and imaginary parts are cosine and sine waves of wavelength $\lambda = 2\pi/k = h/p$, yet its probability density is completely uniform: $|\psi(x)|^2 = |A|^2[\cos^2(kx) + \sin^2(kx)] = |A|^2$ (@fig-fig1c3).
 
-![Top: a free-particle plane wave, $\psi(x)=e^{ikx}$, with its real part, $\cos(kx)$, in the vertical plane (blue) and its imaginary part, $\sin(kx)$, in a horizontal plane drawn in perspective (red). Bottom: its probability density, which is the same everywhere.](img/FP_planewave.png){#fig-fig1c3 fig-alt="Top: a plane wave along a horizontal x axis, seen from the front. A blue cosine wave oscillates up and down in a vertical plane, and a red sine wave, shifted by a quarter wavelength, lies on a horizontal plane drawn in perspective; the areas between each curve and the axis are shaded. Bottom: the probability density is a flat horizontal band, the same at every position." width="85%"}
+![Top: a free-particle plane wave, $\psi(x)=e^{ikx}$, with its real part, $\cos(kx)$, in the vertical plane (black) and its imaginary part, $\sin(kx)$, in a horizontal plane drawn in perspective (dark red, dashed). Bottom: its probability density, which is the same everywhere.](img/FP_planewave.png){#fig-fig1c3 fig-alt="Top: a plane wave along a horizontal x axis, seen from the front. A black cosine wave oscillates up and down in a vertical plane, and a dashed dark red sine wave, shifted by a quarter wavelength, lies on a horizontal plane drawn in perspective; the areas between each curve and the axis are shaded. Bottom: the probability density is a flat horizontal band, the same at every position." width="85%"}
 
 A particle described by a pure plane wave therefore has a perfectly exact momentum $p = \hbar k$, but zero positional localization: it is equally likely to be found anywhere from $-\infty$ to $+\infty$. Moreover, $\int_{-\infty}^{\infty} |\psi(x)|^2\,dx$ diverges, so a single plane wave cannot be normalized. Because any real free particle—such as an electron leaving an electron gun—starts out in a finite region of space, individual plane waves serve as mathematical building blocks rather than physical states on their own.
 
@@ -223,7 +223,7 @@ A particle described by a pure plane wave therefore has a perfectly exact moment
 
 Because the Schrödinger equation is linear, the classical superposition principle (@sec-Classical) applies: any sum of plane waves with different wave vectors is still a valid solution. Combining plane waves with slightly different wavelengths produces constructive interference in some regions and destructive interference elsewhere (@fig-fig2c3).
 
-![Superposition of plane waves with wave vectors close to $k_0$. Two waves produce a periodic pattern of beats; five waves produce sharper but still repeating bunches; many waves with a smooth distribution of wave vectors produce a single, localized wave packet. The thin line is the real part of the sum, and the thick line is its envelope.](img/FP_buildpacket.png){#fig-fig2c3 fig-alt="Three panels. Top: the sum of two plane waves shows regularly repeating beats. Middle: the sum of five waves shows sharper bunches that still repeat. Bottom: the sum of 41 waves shows a single localized bunch of oscillations, with the wave canceling to zero everywhere else." width="85%"}
+![Superposition of plane waves with wave vectors close to $k_0$. Two waves produce a periodic pattern of beats; five waves produce sharper but still repeating bunches; many waves with a smooth distribution of wave vectors produce a single, localized wave packet. The thin line is the real part of the sum, and the thick line is its envelope.](img/FP_buildpacket.png){#fig-fig2c3 fig-alt="Three panels. Top: the sum of two plane waves shows regularly repeating beats. Middle: the sum of five waves shows sharper bunches that still repeat. Bottom: the sum of 41 waves shows a single localized bunch of oscillations, with the wave canceling to zero everywhere else." width="80%"}
 
 ::: {.content-visible when-format="html"}
 **Try it yourself.** Add plane waves one at a time and watch the wave packet form. Each wave has a wave vector near $k_0$ with a Gaussian amplitude weight (right). A few waves produce repeating beats; adding more waves pushes the repetitions apart until a single localized packet remains.
@@ -247,11 +247,11 @@ viewof nWaves = Inputs.range([1, 61], {step: 1, value: 2, label: "number of plan
   const data = xs.map((x, i) => ({x, re: re[i], env: env[i], menv: -env[i]}));
   const narrow = width < 600, w = narrow ? width : Math.floor((width - 16) * 0.64), w2 = narrow ? width : Math.floor((width - 16) * 0.36);
   const p1 = Plot.plot({style: {fontSize: "14px", color: "var(--bs-body-color)", background: "transparent"}, marginLeft: 60, marginBottom: 45, marginTop: 35, width: w, height: 260, grid: true, y: {domain: [-1.1, 1.1], label: "Ψ(x)"}, x: {label: "position x"},
-    caption: `Sum of ${N} plane wave${N > 1 ? "s" : ""}: real part (blue) and envelope (orange)`,
-    marks: [Plot.line(data, {x: "x", y: "re", stroke: "steelblue", strokeWidth: 1}), Plot.line(data, {x: "x", y: "env", stroke: "darkorange", strokeWidth: 2}), Plot.line(data, {x: "x", y: "menv", stroke: "darkorange", strokeWidth: 2}), Plot.ruleY([0])]});
+    caption: `Sum of ${N} plane wave${N > 1 ? "s" : ""}: real part (thin line) and envelope (blue)`,
+    marks: [Plot.line(data, {x: "x", y: "re", stroke: "currentColor", strokeWidth: 1}), Plot.line(data, {x: "x", y: "env", stroke: "var(--c6-cyan)", strokeWidth: 2}), Plot.line(data, {x: "x", y: "menv", stroke: "var(--c6-cyan)", strokeWidth: 2}), Plot.ruleY([0])]});
   const p2 = Plot.plot({style: {fontSize: "14px", color: "var(--bs-body-color)", background: "transparent"}, marginLeft: 60, marginBottom: 45, marginTop: 35, width: w2, height: 260, grid: true, x: {domain: [3.5, 6.5], label: "wave vector k"}, y: {domain: [0, 1.1], label: "amplitude"},
     caption: "Wave vectors in the sum",
-    marks: [Plot.ruleX(ks.map((k, j) => ({k, a: wts[j]})), {x: "k", y1: 0, y2: "a", stroke: "teal", strokeWidth: 2}), Plot.dot(ks.map((k, j) => ({k, a: wts[j]})), {x: "k", y: "a", fill: "teal", r: 3}), Plot.ruleY([0])]});
+    marks: [Plot.ruleX(ks.map((k, j) => ({k, a: wts[j]})), {x: "k", y1: 0, y2: "a", stroke: "currentColor", strokeWidth: 2}), Plot.dot(ks.map((k, j) => ({k, a: wts[j]})), {x: "k", y: "a", fill: "currentColor", r: 3}), Plot.ruleY([0])]});
   return htl.html`<div style="display: flex; flex-wrap: ${narrow ? "wrap" : "nowrap"}; gap: 16px; align-items: flex-start;">${p1}${p2}</div>`;
 }
 ```
@@ -271,7 +271,7 @@ Localizing a particle this way carries an unavoidable trade-off: narrowing the p
 
 In time, the center of the wave packet travels at the *group velocity* $v = \frac{d\omega}{dk} = \frac{\hbar k_0}{m} = \frac{p_0}{m}$, matching the classical speed of a particle with momentum $p_0$ (@fig-fig4c3). Although individual crests inside the packet move at a different phase speed, the envelope—and thus the probability distribution—follows the classical trajectory.
 
-![Probability density of a free-particle wave packet at four different times (in units where $\hbar=m=1$). The center of the packet (purple triangles) moves at the classical velocity $p/m$, while the packet spreads out.](img/FP_packet_motion.png){#fig-fig4c3 fig-alt="Four bell-shaped probability curves at increasing times, each centered farther to the right at equal steps, showing the packet moving at constant speed. Each later curve is lower and wider than the previous one, showing the packet spreading." width="95%"}
+![Probability density of a free-particle wave packet at four different times (in units where $\hbar=m=1$). The center of the packet (indigo triangles) moves at the classical velocity $p/m$, while the packet spreads out.](img/FP_packet_motion.png){#fig-fig4c3 fig-alt="Four bell-shaped probability curves at increasing times, each centered farther to the right at equal steps, showing the packet moving at constant speed. Each later curve is lower and wider than the previous one, showing the packet spreading." width="85%"}
 
 At the same time, the packet broadens as it travels because components with larger $k$ move faster than components with smaller $k$. For an initial width $\Delta x_0$, significant spreading occurs on a timescale of order $2m\Delta x_0^2/\hbar$. For an electron localized to $1\;\text{Å}$, this takes roughly $10^{-16}\;\text{s}$, so free electrons delocalize almost instantaneously; for a baseball localized to one micrometer, the same timescale is roughly $10^{15}\;\text{years}$—vastly longer than the age of the universe—which is why macroscopic objects keep sharp positions.
 
@@ -315,7 +315,7 @@ t3 = {
                                                        P0: Math.exp(-((x - x0) ** 2) / (2 * s03 * s03)) / (s03 * Math.sqrt(2 * Math.PI))}));
   return Plot.plot({style: {fontSize: "14px", color: "var(--bs-body-color)", background: "transparent"}, marginLeft: 60, marginBottom: 45, marginTop: 35, height: 300, grid: true, y: {domain: [0, 0.82], label: "|ψ(x,t)|²"}, x: {label: "position x"},
     caption: `t = ${t3.toFixed(1)}: center at x = ${xc.toFixed(1)}, width σ = ${st.toFixed(2)} (dashed: t = 0)`,
-    marks: [Plot.line(data, {x: "x", y: "P0", stroke: "gray", strokeDasharray: "4,4"}), Plot.areaY(data, {x: "x", y: "P", fill: "steelblue", fillOpacity: 0.3}), Plot.line(data, {x: "x", y: "P", stroke: "steelblue", strokeWidth: 2}), Plot.ruleX([xc], {stroke: "purple", strokeDasharray: "6,4"}), Plot.ruleY([0])]});
+    marks: [Plot.line(data, {x: "x", y: "P0", stroke: "gray", strokeDasharray: "4,4"}), Plot.areaY(data, {x: "x", y: "P", fill: "var(--c6-cyan)", fillOpacity: 0.3}), Plot.line(data, {x: "x", y: "P", stroke: "var(--c6-cyan)", strokeWidth: 2}), Plot.ruleX([xc], {stroke: "var(--c6-indigo)", strokeDasharray: "6,4"}), Plot.ruleY([0])]});
 }
 ```
 :::

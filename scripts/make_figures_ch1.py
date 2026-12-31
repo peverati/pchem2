@@ -1,96 +1,47 @@
-"""Figures for the classical waves section of chapter 1.
-
-Usage (from the project root):  python3 scripts/make_figures_ch1.py img
-"""
+"""Figures for the classical waves section of chapter 1. Usage (from the project root): python3 scripts/make_figures_ch1.py img"""
 import sys
-import numpy as np
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+from drawing import *
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "img"
-plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 16,
-                     "axes.labelsize": 20, "legend.fontsize": 16, "figure.dpi": 100})
-PURPLE = "purple"
-C = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+out = sys.argv[1] if len(sys.argv) > 1 else "img"
 
-# ---------------------------------------------------------------- traveling wave
-lam, A = 2.0, 1.0
-k = 2 * np.pi / lam
+# ---------- traveling wave ----------
+lam, k = 2.0, np.pi
 x = np.linspace(0, 6, 800)
-fig, ax = plt.subplots(figsize=(11, 5))
-ax.plot(x, A * np.sin(k * x), color=C[0], lw=2.5, label=r"$t=0$")
-ax.plot(x, A * np.sin(k * (x - 0.4)), color=C[0], lw=2, ls="--", alpha=0.6, label=r"a short time later")
-ax.axhline(0, color="k", lw=0.8)
-# wavelength arrow between two crests
-x1, x2 = lam / 4, lam / 4 + lam
-ax.annotate("", xy=(x2, 1.18), xytext=(x1, 1.18), arrowprops=dict(arrowstyle="<->", lw=1.6))
-ax.text((x1 + x2) / 2, 1.25, r"wavelength $\lambda$", ha="center", va="bottom")
-# amplitude arrow
-xa = 2 * lam + lam / 4
-ax.annotate("", xy=(xa, A), xytext=(xa, 0), arrowprops=dict(arrowstyle="<->", lw=1.6, color=C[3]))
-ax.text(xa + 0.08, A / 2, r"amplitude $A$", color=C[3], va="center")
-# direction of motion
-ax.annotate("", xy=(5.9, -1.35), xytext=(4.9, -1.35), arrowprops=dict(arrowstyle="->", lw=2, color="0.3"))
-ax.text(5.4, -1.25, r"speed $v$", ha="center", va="bottom", color="0.3")
-ax.set_xlabel(r"Position $x$")
-ax.set_ylabel(r"Displacement $y(x,t)$")
-ax.set_xlim(0, 6)
-ax.set_ylim(-1.6, 1.7)
-ax.set_yticks([-1, 0, 1])
-ax.set_xticks([])
-ax.grid(alpha=0.3)
-ax.legend(loc="lower left")
-fig.tight_layout()
-fig.savefig(f"{OUT}/Wave_traveling.png", dpi=100)
-plt.close(fig)
+fig, ax = new(0.75, 1.9)
+ax.plot(x, np.sin(k * x), **look(1), label="$t=0$")
+ax.plot(x, np.sin(k * (x - 0.4)), **look(2), label="a short time later")
+zero(ax)
+arr(ax, (0.5, 1.2), (2.5, 1.2), SPECIAL, style="<|-|>", lw=0.9, size=7); ax.text(1.5, 1.27, r"wavelength $\lambda$", ha="center", va="bottom", color=SPECIAL)
+arr(ax, (4.5, 0), (4.5, 1), SPECIAL, style="<|-|>", lw=0.9, size=7); ax.text(4.62, 1.27, r"amplitude $A$", color=SPECIAL, ha="center", va="bottom")
+arr(ax, (4.9, -1.4), (5.95, -1.4)); ax.text(4.8, -1.4, "speed $v$", ha="right", va="center")
+ax.set(xlabel="$x$", ylabel="$y(x,t)$", xlim=(0, 6), ylim=(-1.6, 1.75), xticks=[], yticks=[-1, 0, 1], yticklabels=["$-A$", "0", "$A$"])
+ax.legend(loc="lower left", ncol=2, bbox_to_anchor=(-0.02, -0.03), columnspacing=1.2)
+save(fig, f"{out}/Wave_traveling.png")
 
-# ---------------------------------------------------------------- standing waves on a string
-L = 1.0
-x = np.linspace(0, L, 600)
-fig, ax = plt.subplots(figsize=(9, 9))
+# ---------- standing waves on a string ----------
+x = np.linspace(0, 1, 600)
+fig, ax = new(0.6, 2.9)
 for n in range(1, 5):
-    base = 2.6 * (n - 1)
-    psi = np.sin(n * np.pi * x / L)
-    for phase in np.linspace(-1, 1, 5):
-        ax.plot(x, base + phase * psi, color=C[0], lw=1, alpha=0.25)
-    ax.plot(x, base + psi, color=C[0], lw=2.5)
-    ax.plot(x, base - psi, color=C[0], lw=2.5, ls="--")
-    ax.hlines(base, 0, L, color="k", lw=0.8)
-    nodes = [j * L / n for j in range(1, n)]
-    ax.plot(nodes, [base] * len(nodes), "o", color=PURPLE, ms=9, zorder=5)
-    ax.plot([0, L], [base, base], "s", color="k", ms=9, zorder=5)
-    ax.text(1.04, base, f"$n={n}$,  $\\lambda_{n}=" + {1: "2L", 2: "L", 3: "2L/3", 4: "L/2"}[n] + "$", va="center", fontsize=17)
-ax.set_xlim(-0.05, 1.45)
-ax.set_ylim(-1.5, 2.6 * 3 + 1.5)
-ax.set_xticks([0, L])
-ax.set_xticklabels(["$0$", "$L$"])
-ax.set_yticks([])
-ax.set_xlabel("Position along the string $x$")
-for sp in ("top", "right", "left"):
-    ax.spines[sp].set_visible(False)
-fig.tight_layout()
-fig.savefig(f"{OUT}/Wave_standing.png", dpi=100)
-plt.close(fig)
+    base, psi = 2.6 * (n - 1), np.sin(n * np.pi * x)
+    for f in (-0.5, 0.5):
+        ax.plot(x, base + f * psi, color="#BBBBBB", ls="-", lw=0.6)
+    ax.plot(x, base + psi, **look(1)); ax.plot(x, base - psi, **look(2))
+    ax.plot([0, 1], [base, base], color=REF, ls=":", lw=0.7)
+    ax.plot([j / n for j in range(1, n)], [base] * (n - 1), clip_on=False, **point())
+    ax.plot([0, 1], [base, base], clip_on=False, **mark(2, BLACK))
+    ax.text(1.06, base, f"$n={n}$,  $\\lambda_{n}=" + {1: "2L", 2: "L", 3: "2L/3", 4: "L/2"}[n] + "$", va="center")
+ax.set(xlim=(0, 1), ylim=(-1.2, 9.0), xticks=[0, 1], xticklabels=["0", "$L$"], yticks=[], xlabel="$x$"); ax.spines["left"].set_visible(False)
+save(fig, f"{out}/Wave_standing.png")
 
-# ---------------------------------------------------------------- superposition / interference
+# ---------- interference ----------
 x = np.linspace(0, 4, 800)
-w1 = np.sin(2 * np.pi * x)
-fig, axs = plt.subplots(1, 2, figsize=(13, 4.5), sharey=True)
+fig, axs = new(1.0, 1.75, 1, 2, sharey=True)
 for ax, ph, title in ((axs[0], 0, "constructive (in phase)"), (axs[1], np.pi, "destructive (out of phase)")):
-    w2 = np.sin(2 * np.pi * x + ph)
-    ax.plot(x, w1, color=C[0], lw=1.5, ls="--", label="wave 1")
-    ax.plot(x, w2, color=C[1], lw=1.5, ls=":", label="wave 2")
-    ax.plot(x, w1 + w2, color=C[3], lw=2.5, label="sum")
-    ax.axhline(0, color="k", lw=0.8)
-    ax.set_title(title, fontsize=18)
-    ax.set_xticks([])
-    ax.set_xlabel("Position $x$")
-    ax.grid(alpha=0.3)
-axs[0].set_ylabel("Displacement")
-axs[0].set_ylim(-2.3, 2.6)
-axs[1].legend(loc="upper right", fontsize=14)
-fig.tight_layout()
-fig.savefig(f"{OUT}/Wave_interference.png", dpi=100)
-plt.close(fig)
-print("done")
+    w1, w2 = np.sin(2 * np.pi * x), np.sin(2 * np.pi * x + ph)
+    zero(ax)
+    ax.plot(x, w1 + w2, **look(1), label="sum")
+    ax.plot(x, w1, **look(2), label="wave 1"); ax.plot(x, w2, **look(3), label="wave 2")
+    ax.set(title=title, xticks=[], yticks=[], xlabel="$x$", xlim=(0, 4), ylim=(-2.2, 2.2))
+axs[0].set_ylabel("$y$")
+fig.legend(*axs[0].get_legend_handles_labels(), loc="outside lower center", ncol=3)
+save(fig, f"{out}/Wave_interference.png")

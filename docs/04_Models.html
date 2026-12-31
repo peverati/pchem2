@@ -659,11 +659,11 @@ E_1 = \frac{\pi^2 \hbar^2 }{2 m a^2}\neq 0.
 <img src="img/PIB.png" class="img-fluid figure-img" style="width:80.0%" alt="The first five particle-in-a-box wave functions drawn at heights equal to their energies, which get farther apart as n increases. Each wave function is a sine wave with n minus 1 nodes inside the box, shown with its probability density.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig1c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.1: The first five eigenfunctions and energy levels of a particle confined inside a box by walls with infinite potential energy. The nodes of the wave functions are shown as purple dots. The probability density for each level is also plotted in cyan.
+Figure&nbsp;4.1: The first five eigenfunctions and energy levels of a particle confined inside a box by walls with infinite potential energy. The nodes of the wave functions are shown as indigo dots. The wave functions are the black lines, filled in dark red where they are positive and in blue where they are negative; the blue dashed lines are the probability densities.
 </figcaption>
 </figure>
 </div>
-<p>These wave functions are identical in shape to the standing waves of a clamped string (<a href="01_Classical.html#eq-standing4" class="quarto-xref">Eq.&nbsp;<span>1.25</span></a> in <a href="01_Classical.html" class="quarto-xref"><span>Chapter 1</span></a>): confining any wave between two fixed zero points permits only wavelengths that fit an integer number of half-cycles inside the interval, quantizing frequency for a string and energy for a particle. Because <span class="math inline">\(E_n \propto n^2\)</span>, consecutive energy gaps grow linearly with <span class="math inline">\(n\)</span> (<span class="math inline">\(E_{n+1} - E_n \propto 2n + 1\)</span>), spacing the levels farther apart at higher energy. Each wave function <span class="math inline">\(\psi_n\)</span> vanishes at <span class="math inline">\(n - 1\)</span> interior <strong>nodes</strong> (purple dots in <a href="#fig-fig1c4" class="quarto-xref">Fig.&nbsp;<span>4.1</span></a>; the walls themselves are fixed by boundary conditions and are not counted as nodes). This pattern—higher energy brings more nodes—reappears in every bound quantum system.</p>
+<p>These wave functions are identical in shape to the standing waves of a clamped string (<a href="01_Classical.html#eq-standing4" class="quarto-xref">Eq.&nbsp;<span>1.25</span></a> in <a href="01_Classical.html" class="quarto-xref"><span>Chapter 1</span></a>): confining any wave between two fixed zero points permits only wavelengths that fit an integer number of half-cycles inside the interval, quantizing frequency for a string and energy for a particle. Because <span class="math inline">\(E_n \propto n^2\)</span>, consecutive energy gaps grow linearly with <span class="math inline">\(n\)</span> (<span class="math inline">\(E_{n+1} - E_n \propto 2n + 1\)</span>), spacing the levels farther apart at higher energy. Each wave function <span class="math inline">\(\psi_n\)</span> vanishes at <span class="math inline">\(n - 1\)</span> interior <strong>nodes</strong> (indigo dots in <a href="#fig-fig1c4" class="quarto-xref">Fig.&nbsp;<span>4.1</span></a>; the walls themselves are fixed by boundary conditions and are not counted as nodes). This pattern—higher energy brings more nodes—reappears in every bound quantum system.</p>
 <p>The probability distributions <span class="math inline">\(|\psi_n(x)|^2\)</span> depart sharply from classical intuition. In the ground state (<span class="math inline">\(n = 1\)</span>), the particle is most likely to be found at the center (<span class="math inline">\(x = a/2\)</span>), whereas in the first excited state (<span class="math inline">\(n = 2\)</span>), the center is a node where the particle is never found, with probability peaking at <span class="math inline">\(x = a/4\)</span> and <span class="math inline">\(x = 3a/4\)</span>. A classical particle bouncing back and forth at constant speed spends equal time everywhere in the box, giving a uniform probability density <span class="math inline">\(1/a\)</span>. Using <span class="math inline">\(\sin^2\theta = \frac{1 - \cos(2\theta)}{2}\)</span>, <a href="#eq-PIB14" class="quarto-xref">Eq.&nbsp;<span>4.17</span></a> becomes:</p>
 <p><span id="eq-PIB15"><span class="math display">\[
 |\psi_n(x)|^2 = \frac{1}{a} \left[1 - \cos\left(\frac{2n\pi x}{a}\right)\right],
@@ -768,7 +768,7 @@ E_{m_\ell} = \frac{\hbar^2 m_\ell^2}{2mr^2} = \frac{\hbar^2 m_\ell^2}{2I}.
 <img src="img/PIR_levels.png" class="img-fluid figure-img" style="width:90.0%" alt="Energy level diagram for the particle on a ring: a single level for m equals 0 and doubly degenerate levels for plus and minus m above it, each drawn with small polar plots of the real and imaginary parts of the wave function.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig5c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.2: Energy level diagram and degeneracy pattern for the particle-on-a-ring. Both the real and imaginary parts of the wave functions of the first five energy levels are represented using polar plots (see text for explanation), with nodes shown as purple diameters of the physical ring (black circle).
+Figure&nbsp;4.2: Energy level diagram and degeneracy pattern for the particle-on-a-ring. Both the real and imaginary parts of the wave functions of the first five energy levels are represented using polar plots (see text for explanation), with nodes shown as indigo diameters of the physical ring (black circle).
 </figcaption>
 </figure>
 </div>
@@ -799,14 +799,14 @@ Figure&nbsp;4.3: Real (left) and imaginary (right) parts of the particle-on-a-ri
 </figcaption>
 </figure>
 </div>
-<p>Alternatively, the same information can be displayed as a top-down color map on the ring (<a href="#fig-fig3c4" class="quarto-xref">Fig.&nbsp;<span>4.4</span></a>, red for positive and blue for negative) or as a polar plot (<a href="#fig-fig4c4" class="quarto-xref">Fig.&nbsp;<span>4.5</span></a>), where the radial distance from the origin represents the amplitude of the function at angle <span class="math inline">\(\phi\)</span>. Although polar plots closely resemble the orbital diagrams of general chemistry, the lobes do <em>not</em> show where the particle resides: the particle is strictly confined to the circle and is equally likely to be found anywhere along it. The lobes simply graph the angular variation of the real and imaginary parts.</p>
+<p>Alternatively, the same information can be displayed as a top-down color map on the ring (<a href="#fig-fig3c4" class="quarto-xref">Fig.&nbsp;<span>4.4</span></a>, dark red for positive and blue for negative) or as a polar plot (<a href="#fig-fig4c4" class="quarto-xref">Fig.&nbsp;<span>4.5</span></a>), where the radial distance from the origin represents the amplitude of the function at angle <span class="math inline">\(\phi\)</span>. Although polar plots closely resemble the orbital diagrams of general chemistry, the lobes do <em>not</em> show where the particle resides: the particle is strictly confined to the circle and is equally likely to be found anywhere along it. The lobes simply graph the angular variation of the real and imaginary parts.</p>
 <div id="fig-fig3c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Top-down color maps of particle-on-a-ring wave functions for m equals 0, plus and minus 1, and plus and minus 2, real parts on the left and imaginary parts on the right, with positive and negative regions alternating around the ring.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fig3c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <img src="img/PIR_top.png" class="img-fluid figure-img" style="width:50.0%" alt="Top-down color maps of particle-on-a-ring wave functions for m equals 0, plus and minus 1, and plus and minus 2, real parts on the left and imaginary parts on the right, with positive and negative regions alternating around the ring.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig3c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.4: The same wave functions as in <a href="#fig-fig2c4" class="quarto-xref">Fig.&nbsp;<span>4.3</span></a>, seen from above as color maps on the ring (red: positive, blue: negative, white: zero).
+Figure&nbsp;4.4: The same wave functions as in <a href="#fig-fig2c4" class="quarto-xref">Fig.&nbsp;<span>4.3</span></a>, seen from above as color maps on the ring (dark red: positive, blue: negative, white: zero).
 </figcaption>
 </figure>
 </div>
@@ -886,24 +886,24 @@ Y_2^{2}(\theta,\phi) &amp;= \frac{1}{4}\sqrt{\frac{15}{2\pi}}\, e^{2i\phi} \sin^
 </div>
 </div>
 </div>
-<p>As on the ring, states with <span class="math inline">\(m_\ell \neq 0\)</span> are complex, so we visualize their real and imaginary parts separately as color maps on the sphere (<a href="#fig-fig6c4" class="quarto-xref">Fig.&nbsp;<span>4.7</span></a> and <a href="#fig-fig7c4" class="quarto-xref">Fig.&nbsp;<span>4.8</span></a>): red for positive, blue for negative, and white along the angular nodal lines. Each real or imaginary component possesses exactly <span class="math inline">\(\ell\)</span> angular nodes, extending the same energy–node progression seen in the box and on the ring.</p>
-<div id="fig-fig6c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Color maps on spheres of the real part of the spherical harmonics for l equals 0, 1, and 2, with red positive and blue negative regions separated by nodal lines whose number equals l.">
+<p>As on the ring, states with <span class="math inline">\(m_\ell \neq 0\)</span> are complex, so we visualize their real and imaginary parts separately as color maps on the sphere (<a href="#fig-fig6c4" class="quarto-xref">Fig.&nbsp;<span>4.7</span></a> and <a href="#fig-fig7c4" class="quarto-xref">Fig.&nbsp;<span>4.8</span></a>): dark red for positive, blue for negative, and white along the angular nodal lines. Each real or imaginary component possesses exactly <span class="math inline">\(\ell\)</span> angular nodes, extending the same energy–node progression seen in the box and on the ring.</p>
+<div id="fig-fig6c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Color maps on spheres of the real part of the spherical harmonics for l equals 0, 1, and 2, with dark red positive and blue negative regions separated by nodal lines whose number equals l.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fig6c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/SH_Re.png" class="img-fluid figure-img" style="width:90.0%" alt="Color maps on spheres of the real part of the spherical harmonics for l equals 0, 1, and 2, with red positive and blue negative regions separated by nodal lines whose number equals l.">
+<img src="img/SH_Re.png" class="img-fluid figure-img" style="width:90.0%" alt="Color maps on spheres of the real part of the spherical harmonics for l equals 0, 1, and 2, with dark red positive and blue negative regions separated by nodal lines whose number equals l.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig6c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.7: Real parts of the spherical harmonics for <span class="math inline">\(\ell=0,1,2\)</span>, as color maps on the sphere (red: positive, blue: negative, white: nodes).
+Figure&nbsp;4.7: Real parts of the spherical harmonics for <span class="math inline">\(\ell=0,1,2\)</span>, as color maps on the sphere (dark red: positive, blue: negative, white: nodes).
 </figcaption>
 </figure>
 </div>
-<div id="fig-fig7c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Color maps on spheres of the imaginary part of the spherical harmonics for l equals 0, 1, and 2, with red positive and blue negative regions separated by nodal lines. Functions with m equal to 0 have no imaginary part, so their boxes are empty.">
+<div id="fig-fig7c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Color maps on spheres of the imaginary part of the spherical harmonics for l equals 0, 1, and 2, with dark red positive and blue negative regions separated by nodal lines. Functions with m equal to 0 have no imaginary part, and are marked as zero.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fig7c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/SH_Im.png" class="img-fluid figure-img" style="width:90.0%" alt="Color maps on spheres of the imaginary part of the spherical harmonics for l equals 0, 1, and 2, with red positive and blue negative regions separated by nodal lines. Functions with m equal to 0 have no imaginary part, so their boxes are empty.">
+<img src="img/SH_Im.png" class="img-fluid figure-img" style="width:90.0%" alt="Color maps on spheres of the imaginary part of the spherical harmonics for l equals 0, 1, and 2, with dark red positive and blue negative regions separated by nodal lines. Functions with m equal to 0 have no imaginary part, and are marked as zero.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig7c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.8: Imaginary parts of the spherical harmonics for <span class="math inline">\(\ell=0,1,2\)</span>, as color maps on the sphere (red: positive, blue: negative, white: nodes).
+Figure&nbsp;4.8: Imaginary parts of the spherical harmonics for <span class="math inline">\(\ell=0,1,2\)</span>, as color maps on the sphere (dark red: positive, blue: negative, white: nodes).
 </figcaption>
 </figure>
 </div>
@@ -924,23 +924,23 @@ Figure&nbsp;4.9: Probability density <span class="math inline">\(|Y_\ell^{m_\ell
 </figure>
 </div>
 <p>Spherical harmonics are also frequently plotted as three-dimensional polar surfaces (<a href="#fig-fig9c4" class="quarto-xref">Fig.&nbsp;<span>4.10</span></a> and <a href="#fig-fig10c4" class="quarto-xref">Fig.&nbsp;<span>4.11</span></a>), where the distance from the origin along direction <span class="math inline">\((\theta, \phi)\)</span> equals the magnitude of the real (or imaginary) part and the color indicates its sign, displaying nodes as flat planes or cones (as for <span class="math inline">\(Y_2^0\)</span>). Because these shapes look just like familiar atomic-orbital drawings, the same caution applies: <strong>the lobes are not physical regions occupied by the particle.</strong> The particle remains strictly on the sphere of radius <span class="math inline">\(r\)</span>; the lobes merely plot the angular amplitude of the wave function. We will revisit this distinction when combining spherical harmonics with radial functions for the hydrogen atom in <a href="05_Hydrogen.html" class="quarto-xref"><span>Chapter 5</span></a>.</p>
-<div id="fig-fig9c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three-dimensional lobe shapes of the real part of the spherical harmonics for l equals 0, 1, and 2: a sphere, dumbbell shapes, and four-lobed and ring shapes, colored red where positive and blue where negative, with nodal surfaces marked.">
+<div id="fig-fig9c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three-dimensional lobe shapes of the real part of the spherical harmonics for l equals 0, 1, and 2: a sphere, dumbbell shapes, and four-lobed and ring shapes, colored dark red where positive and blue where negative, with nodal surfaces marked.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fig9c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/SH_Re_def.png" class="img-fluid figure-img" style="width:90.0%" alt="Three-dimensional lobe shapes of the real part of the spherical harmonics for l equals 0, 1, and 2: a sphere, dumbbell shapes, and four-lobed and ring shapes, colored red where positive and blue where negative, with nodal surfaces marked.">
+<img src="img/SH_Re_def.png" class="img-fluid figure-img" style="width:90.0%" alt="Three-dimensional lobe shapes of the real part of the spherical harmonics for l equals 0, 1, and 2: a sphere, dumbbell shapes, and four-lobed and ring shapes, colored dark red where positive and blue where negative, with nodal surfaces marked.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig9c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.10: Real parts of the spherical harmonics drawn as deformed spheres: the distance from the center is proportional to the absolute value of the function, the color gives its sign, and the nodal planes and cones are shown in purple. The lobes do not represent where the particle is: it is always on the surface of the sphere.
+Figure&nbsp;4.10: Real parts of the spherical harmonics drawn as deformed spheres: the distance from the center is proportional to the absolute value of the function, the color gives its sign, and the nodal planes and cones are shown in indigo. The lobes do not represent where the particle is: it is always on the surface of the sphere.
 </figcaption>
 </figure>
 </div>
-<div id="fig-fig10c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three-dimensional lobe shapes of the imaginary part of the spherical harmonics for l equals 1 and 2, colored red where positive and blue where negative, with nodal surfaces marked.">
+<div id="fig-fig10c4" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Three-dimensional lobe shapes of the imaginary part of the spherical harmonics for l equals 1 and 2, colored dark red where positive and blue where negative, with nodal surfaces marked.">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-fig10c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="img/SH_Im_def.png" class="img-fluid figure-img" style="width:90.0%" alt="Three-dimensional lobe shapes of the imaginary part of the spherical harmonics for l equals 1 and 2, colored red where positive and blue where negative, with nodal surfaces marked.">
+<img src="img/SH_Im_def.png" class="img-fluid figure-img" style="width:90.0%" alt="Three-dimensional lobe shapes of the imaginary part of the spherical harmonics for l equals 1 and 2, colored dark red where positive and blue where negative, with nodal surfaces marked.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig10c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.11: Imaginary parts of the spherical harmonics drawn as deformed spheres: the distance from the center is proportional to the absolute value of the function, the color gives its sign, and the nodal planes and cones are shown in purple. The lobes do not represent where the particle is: it is always on the surface of the sphere.
+Figure&nbsp;4.11: Imaginary parts of the spherical harmonics drawn as deformed spheres: the distance from the center is proportional to the absolute value of the function, the color gives its sign, and the nodal planes and cones are shown in indigo. The lobes do not represent where the particle is: it is always on the surface of the sphere.
 </figcaption>
 </figure>
 </div>
@@ -981,7 +981,7 @@ E_0 = \frac{1}{2} \hbar \omega \neq 0.
 <img src="img/HarmOsc.png" class="img-fluid figure-img" style="width:90.0%" alt="The first five harmonic oscillator wave functions drawn inside a parabolic potential at heights equal to their equally spaced energies, each with n nodes and its probability density.">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-fig11c4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4.12: The first five eigenfunctions and energy levels of a particle confined inside a harmonic oscillator potential. The nodes of the wave functions are shown as purple dots. The probability density for each level is also plotted in cyan.
+Figure&nbsp;4.12: The first five eigenfunctions and energy levels of a particle confined inside a harmonic oscillator potential. The nodes of the wave functions are shown as indigo dots. The wave functions are the black lines, filled in dark red where they are positive and in blue where they are negative; the blue dashed lines are the probability densities. The gray line is the potential energy.
 </figcaption>
 </figure>
 </div>

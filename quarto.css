@@ -55,6 +55,10 @@ body.quarto-dark #quarto-header .navbar .quarto-navigation-tool, body.quarto-dar
   #quarto-header .navbar-brand-container { margin-left: auto !important; }
 }
 
+/* Coulomb6 colors of the interactive figures (light and dark mode) */
+body { --c6-cyan: #138EBD; --c6-wine: #8A010E; --c6-orange: #F26B06; --c6-green: #2C6C53; --c6-indigo: #4600FD; }
+body.quarto-dark { --c6-cyan: #2FDBFE; --c6-wine: #E92698; --c6-orange: #F4A231; --c6-green: #367F2C; --c6-indigo: #6686FF; }
+
 /* Interactive (Observable Plot) figures: axes and labels follow the text color, also in dark mode */
 svg[class^="plot-"] { color: inherit; background: transparent !important; }
 body.quarto-dark svg[class^="plot-"] { color: #e8e8e8 !important; }

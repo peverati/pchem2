@@ -1,19 +1,10 @@
 """Figures for chapter 2: black-body radiation, photoelectric effect, hydrogen spectrum.
-
-Usage (from the project root):  python3 scripts/make_figures_ch2.py img
-"""
+Usage (from the project root): python3 scripts/make_figures_ch2.py img
+The visible spectrum keeps its real colors."""
 import sys
-import numpy as np
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle
+from drawing import *
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "img"
-plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 16,
-                     "axes.labelsize": 20, "legend.fontsize": 15, "figure.dpi": 100})
-PURPLE = "purple"
-C = plt.rcParams["axes.prop_cycle"].by_key()["color"]
+out = sys.argv[1] if len(sys.argv) > 1 else "img"
 h, c, kB = 6.62607e-34, 2.99792e8, 1.380649e-23
 
 
@@ -30,93 +21,58 @@ def wl_to_rgb(wl):
     return (r * f, g * f, b * f)
 
 
-# ---------------------------------------------------------------- black body
+def visible(ax, edges, to_nm):
+    """Visible band in its real colors."""
+    for lo, hi in zip(edges[:-1], edges[1:]):
+        ax.axvspan(lo, hi, color=tint(wl_to_rgb(to_nm((lo + hi) / 2)), 0.25), lw=0, zorder=-1)
+
+
+# ---------- black body ----------
 lam = np.linspace(50e-9, 3000e-9, 1500)
-def planck(l, T):
-    return 2 * h * c**2 / l**5 / np.expm1(h * c / (l * kB * T))
-def rj(l, T):
-    return 2 * c * kB * T / l**4
-fig, ax = plt.subplots(figsize=(11, 6.5))
-for i, wl in enumerate(np.arange(380, 750, 2)):
-    ax.add_patch(Rectangle((wl, 0), 2, 1e3, color=wl_to_rgb(wl), alpha=0.25, lw=0))
-scale = 1e-9 * 1e-3  # W m^-3 sr^-1 -> kW m^-2 sr^-1 nm^-1
-for T, col in ((5800, C[0]), (4500, C[1]), (3000, C[3])):
-    ax.plot(lam * 1e9, planck(lam, T) * scale, color=col, lw=2.5, label=f"Planck, $T={T}$ K")
-    lmax = 2.898e-3 / T
-    ax.plot(lmax * 1e9, planck(lmax, T) * scale, "o", color=PURPLE, ms=8, zorder=5)
-ax.plot(lam * 1e9, rj(lam, 5800) * scale, color="k", ls="--", lw=2, label="Rayleigh–Jeans, $T=5800$ K")
-ax.text(565, 31, "visible", ha="center", fontsize=15)
-ax.set_xlabel(r"Wavelength $\lambda$ (nm)")
-ax.set_ylabel(r"Intensity (kW m$^{-2}$ sr$^{-1}$ nm$^{-1}$)")
-ax.set_xlim(50, 3000)
-ax.set_ylim(0, 33)
-ax.grid(alpha=0.3)
+planck = lambda l, T: 2 * h * c**2 / l**5 / np.expm1(h * c / (l * kB * T)) * 1e-12      # kW m^-2 sr^-1 nm^-1
+rj = lambda l, T: 2 * c * kB * T / l**4 * 1e-12
+fig, ax = new(0.8, 2.3)
+visible(ax, np.linspace(380, 750, 120), lambda v: v)
+for k, T in enumerate((5800, 4500, 3000), 1):
+    ax.plot(lam * 1e9, planck(lam, T), **look(k), label=f"Planck, {T} K")
+    lmax = 2.898e-3 / T; ax.plot(lmax * 1e9, planck(lmax, T), **point())
+ax.plot(lam * 1e9, rj(lam, 5800), **look(4), label="Rayleigh–Jeans, 5800 K")
+ax.text(565, 32.5, "visible", ha="center", va="top", fontsize=8)
+ax.set(xlabel=r"$\lambda/\mathrm{nm}$", ylabel=r"$I/(\mathrm{kW\,m^{-2}\,sr^{-1}\,nm^{-1}})$", xlim=(0, 3000), ylim=(0, 33))
 ax.legend(loc="upper right")
-fig.tight_layout()
-fig.savefig(f"{OUT}/Blackbody.png", dpi=100)
-plt.close(fig)
+save(fig, f"{out}/Blackbody.png")
 
-# ---------------------------------------------------------------- photoelectric effect
+# ---------- photoelectric effect ----------
 heV = 4.135668e-15
-nu = np.linspace(0, 1.6e15, 400)
-fig, ax = plt.subplots(figsize=(11, 6.5))
-for f in np.arange(4.0e14, 7.9e14, 0.5e13):
-    ax.add_patch(Rectangle((f / 1e14, 0), 0.05, 10, color=wl_to_rgb(c / f * 1e9), alpha=0.25, lw=0))
-for name, phi, col in (("cesium", 2.1, C[0]), ("sodium", 2.3, C[1]), ("zinc", 4.3, C[2])):
-    nu0 = phi / heV
-    nn = nu[nu >= nu0]
-    ax.plot(nn / 1e14, heV * nn - phi, color=col, lw=2.5, label=f"{name} ($\\phi={phi}$ eV)")
-    ax.plot(nn / 1e14, heV * nn - phi, color=col, lw=2.5)
-    ax.plot(nu0 / 1e14, 0, "o", color=PURPLE, ms=9, zorder=5)
-ax.text(5.9, 3.6, "visible", ha="center", fontsize=15)
-ax.annotate(r"slope $=h$", xy=(13.0, heV * 13e14 - 4.3), xytext=(13.6, 0.7), fontsize=16,
-            arrowprops=dict(arrowstyle="->", lw=1.3))
-ax.set_xlabel(r"Frequency of the light $\nu$ ($10^{14}$ Hz)")
-ax.set_ylabel(r"$K_\mathrm{max}$ of the electrons (eV)")
-ax.set_xlim(0, 16)
-ax.set_ylim(0, 4)
-ax.grid(alpha=0.3)
-ax.legend(loc="upper left")
-fig.tight_layout()
-fig.savefig(f"{OUT}/Photoelectric.png", dpi=100)
-plt.close(fig)
+fig, ax = new(0.8, 2.3)
+visible(ax, np.linspace(4.0, 7.9, 120), lambda f: c / (f * 1e14) * 1e9)
+for k, (name, phi) in enumerate((("cesium", 2.1), ("sodium", 2.3), ("zinc", 4.3)), 1):
+    nn = np.array([phi / heV, 1.6e15])
+    ax.plot(nn / 1e14, heV * nn - phi, **look(k), label=f"{name}, $\\phi={phi}$ eV"); ax.plot(phi / heV / 1e14, 0, clip_on=False, **point())
+ax.text(5.95, 3.95, "visible", ha="center", va="top", fontsize=8)
+ax.annotate("slope $=h$", xy=(13.0, heV * 13e14 - 4.3), xytext=(13.7, 0.45), va="center", arrowprops=arrow(lw=0.7, size=7))
+ax.set(xlabel=r"$\nu/10^{14}\,\mathrm{Hz}$", ylabel=r"$K_{\mathrm{max}}/\mathrm{eV}$", xlim=(0, 16), ylim=(0, 4))
+ax.legend(loc="upper left", bbox_to_anchor=(-0.01, 0.9), handlelength=2.2)
+save(fig, f"{out}/Photoelectric.png")
 
-# ---------------------------------------------------------------- hydrogen spectrum
-fig = plt.figure(figsize=(12, 9.5))
-ax = fig.add_axes([0.1, 0.27, 0.86, 0.7])
+# ---------- hydrogen spectrum ----------
+fig, (ax, ax2) = new(0.85, 3.5, 2, 1, height_ratios=[1, 0.1])
 E = lambda n: -13.6057 / n**2
+wave = lambda lo, up: 1 / (1.09678e7 * (1 / lo**2 - 1 / up**2)) * 1e9
 for n in range(1, 8):
-    ax.hlines(E(n), 0, 10, color="k", lw=1.5)
+    level(ax, E(n), 0, 10, lw=0.9)
     if n <= 4:
-        ax.text(10.15, E(n), f"$n={n}$", va="center", fontsize=15)
-ax.hlines(0, 0, 10, color="k", lw=1, ls="--")
-ax.text(10.15, 0.3, r"$n=5,6,\ldots,\infty$", va="center", fontsize=15)
-series = [("Lyman (UV)", 1, 0.6, "0.4"), ("Balmer (visible)", 2, 4.0, None), ("Paschen (IR)", 3, 7.6, "0.4")]
-for name, nlow, x0, col in series:
-    for j, nup in enumerate(range(nlow + 1, nlow + 6)):
-        wl = 1 / (1.09678e7 * (1 / nlow**2 - 1 / nup**2)) * 1e9
-        cc = wl_to_rgb(wl) if col is None and wl < 700 else (col or "0.4")
-        if col is None and wl < 380:
-            cc = "0.4"
-        ax.annotate("", xy=(x0 + 0.45 * j, E(nlow)), xytext=(x0 + 0.45 * j, E(nup)),
-                    arrowprops=dict(arrowstyle="-|>", lw=2.2, color=cc))
-    ax.text(x0 + 0.9, E(nlow) - 0.5, name, ha="center", va="top", fontsize=15)
-ax.set_xlim(0, 11.2)
-ax.set_ylim(-14.5, 1.0)
-ax.set_xticks([])
-ax.set_ylabel("Energy (eV)")
-for sp in ("top", "right", "bottom"):
-    ax.spines[sp].set_visible(False)
-# Balmer line strip
-ax2 = fig.add_axes([0.1, 0.07, 0.86, 0.1])
-ax2.set_facecolor("black")
-for nup in range(3, 8):
-    wl = 1 / (1.09678e7 * (1 / 4 - 1 / nup**2)) * 1e9
-    ax2.axvline(wl, color=wl_to_rgb(wl), lw=4)
-    ax2.text(wl, 1.08, f"{wl:.0f}", ha="center", va="bottom", fontsize=13, transform=ax2.get_xaxis_transform())
-ax2.set_xlim(380, 700)
-ax2.set_yticks([])
-ax2.set_xlabel("Balmer lines: wavelength (nm)", fontsize=16)
-fig.savefig(f"{OUT}/H_spectrum.png", dpi=100)
-plt.close(fig)
-print("done")
+        ax.text(10.15, E(n), f"$n={n}$", va="center", fontsize=8)
+ax.plot([0, 10], [0, 0], color=REF, ls=":", lw=0.8); ax.text(10.15, 0.12, r"$n=5,6,\ldots,\infty$", va="center", fontsize=8)
+for name, lo, x0 in [("Lyman (UV)", 1, 0.6), ("Balmer (visible)", 2, 4.0), ("Paschen (IR)", 3, 7.6)]:
+    for j, up in enumerate(range(lo + 1, lo + 6)):
+        w = wave(lo, up)
+        arr(ax, (x0 + 0.45 * j, E(up)), (x0 + 0.45 * j, E(lo)), wl_to_rgb(w) if 380 <= w <= 700 else "#777777", 1.2, 7)
+    ax.text(x0 + 0.9, E(lo) - 0.35, name, ha="center", va="top", fontsize=8)
+ax.set(xlim=(0, 10), ylim=(-14.7, 0.6), xticks=[], ylabel=r"$E/\mathrm{eV}$"); ax.spines["bottom"].set_visible(False)
+ax2.set_facecolor("black"); bare(ax2)
+for up in range(3, 8):
+    w = wave(2, up); ax2.axvline(w, color=wl_to_rgb(w), ls="-", lw=1.5)
+    ax2.text(w, 1.1, f"{w:.0f}", ha="center" if up != 7 else "right", va="bottom", fontsize=7.5, transform=ax2.get_xaxis_transform())
+ax2.set(xlim=(380, 700), xticks=[400, 500, 600, 700], xlabel=r"Balmer lines, $\lambda/\mathrm{nm}$")
+save(fig, f"{out}/H_spectrum.png")

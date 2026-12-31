@@ -135,7 +135,7 @@ $$
 
 @Fig-fig1c5 plots these six radial functions. While $R_{10}$ ($1s$) stays positive everywhere, $R_{20}$ ($2s$) changes sign at $r = 2a_0$, forming a spherical *radial node* centered on the nucleus. In general, $R_{n\ell}(r)$ has $n - \ell - 1$ radial nodes. Combining these with the $\ell$ angular nodes contributed by the spherical harmonic $Y_\ell^{m_\ell}$ (@sec-Models; seen directly in the real orbitals below) gives a total of $(n - \ell - 1) + \ell = n - 1$ nodes—once again increasing strictly with energy. For instance, $2s$ has one radial node and zero angular nodes, $2p$ has zero radial nodes and one angular node, and $3d$ has two angular nodes. Notice also their behavior at $r = 0$: only the $s$ orbitals ($\ell = 0$) are nonzero at the nucleus, whereas all orbitals with $\ell \ge 1$ vanish there due to the $r^\ell$ factor imposed by the centrifugal barrier in @eq-HA4.
 
-![The radial wave functions of the hydrogen atom orbitals in the first three energy levels. The radial nodes are highlighted with purple dots.](img/H_r.png){#fig-fig1c5 fig-alt="Radial wave functions of the 1s, 2s, 2p, 3s, 3p, and 3d orbitals of hydrogen versus distance from the nucleus, with radial nodes marked as dots." width="90%"}
+![The radial wave functions of the hydrogen atom orbitals in the first three energy levels. The radial nodes are highlighted with indigo dots.](img/H_r.png){#fig-fig1c5 fig-alt="Radial wave functions of the 1s, 2s, 2p, 3s, 3p, and 3d orbitals of hydrogen versus distance from the nucleus, with radial nodes marked as dots." width="90%"}
 
 To find the probability of locating the electron at distance $r$ regardless of direction, we integrate $|\psi|^2$ over a thin spherical shell of radius $r$ and thickness $dr$, whose volume is $4\pi r^2\,dr$. Since the spherical harmonics are already normalized over all angles (absorbing the $4\pi$), this yields the **radial probability distribution**:
 
@@ -145,7 +145,7 @@ $$ {#eq-HA8}
 
 where $P(r)\,dr$ is the probability of finding the electron between $r$ and $r + dr$ (@fig-fig2c5).
 
-![The radial probability functions of the hydrogen atom orbitals in the first three energy levels. The radial nodes are highlighted with purple dots.](img/H_rpf.png){#fig-fig2c5 fig-alt="Radial probability distributions of the 1s, 2s, 2p, 3s, 3p, and 3d orbitals of hydrogen versus distance from the nucleus. The 1s curve peaks at one Bohr radius; higher orbitals peak farther out, and s orbitals show small inner peaks separated by radial nodes." width="90%"}
+![The radial probability functions of the hydrogen atom orbitals in the first three energy levels. The radial nodes are highlighted with indigo dots.](img/H_rpf.png){#fig-fig2c5 fig-alt="Radial probability distributions of the 1s, 2s, 2p, 3s, 3p, and 3d orbitals of hydrogen versus distance from the nucleus. The 1s curve peaks at one Bohr radius; higher orbitals peak farther out, and s orbitals show small inner peaks separated by radial nodes." width="90%"}
 
 Notice how different $P(r)$ is from $|R_{n\ell}|^2$. For the $1s$ orbital, $|R_{10}|^2$ is largest at the nucleus, but there is very little volume close to the nucleus, so $P(r)$ is zero there. Its maximum, the most probable distance of the electron from the nucleus, is at exactly $r=a_0$, the radius of the Bohr model, although now the electron can be found at any distance. The $2s$ distribution has two maxima, at about $0.76\,a_0$ and $5.24\,a_0$, separated by the radial node at $2a_0$: even though the $2s$ electron is mostly found far from the nucleus, it has a small but important probability of being found close to it. We will see in @sec-Atoms that this small inner maximum is what makes the $2s$ orbital lower in energy than $2p$ in atoms with more than one electron.
 
@@ -182,7 +182,7 @@ hydrogenPlot = {
     height: 320, grid: true,
     x: {label: "r (Bohr radii, a₀)"}, y: {label: "P(r)"},
     caption: `Radial probability distribution of the ${n}${names[l]} orbital of hydrogen` + (hl > n - 1 ? ` (ℓ reduced to ${l}, since ℓ ≤ n − 1)` : ""),
-    marks: [Plot.areaY(data, {x: "r", y: "P", fill: "steelblue", fillOpacity: 0.25}), Plot.line(data, {x: "r", y: "P", stroke: "steelblue", strokeWidth: 2}), Plot.ruleY([0])]
+    marks: [Plot.areaY(data, {x: "r", y: "P", fill: "var(--c6-cyan)", fillOpacity: 0.25}), Plot.line(data, {x: "r", y: "P", stroke: "var(--c6-cyan)", strokeWidth: 2}), Plot.ruleY([0])]
   });
 }
 ```
@@ -196,9 +196,9 @@ The angular factors $Y_\ell^{m_\ell}(\theta, \phi)$ are the same spherical harmo
 
 The full wave function in @eq-HA6 encodes everything knowable about the electron's spatial state, combining its radial spread with its angular distribution. Visualizing $\psi_{n\ell m_\ell}(r, \theta, \phi)$ is tricky, however: a complex function of three spatial variables requires four dimensions for its real part and another four for its imaginary part. One standard compromise colors three-dimensional space according to the value of the function with one quadrant cut away to expose interior nodes, shown in @fig-fig3c5 (real parts) and @fig-fig4c5 (imaginary parts).
 
-![Real parts of some hydrogen orbitals, drawn as points around the nucleus colored by the value of the function, with a quarter of the space cut away (red: positive, blue: negative, white: nodes; distances in units of $a_0$).](img/H_Re.png){#fig-fig3c5 fig-alt="Three-dimensional point clouds around the nucleus, with a quarter cut away, showing the real part of several hydrogen orbitals, with red positive and blue negative regions separated by nodal surfaces." width="90%"}
+![Real parts of some hydrogen orbitals, drawn as points around the nucleus colored by the value of the function, with a quarter of the space cut away (dark red: positive, blue: negative, white: nodes; each row has its own scale).](img/H_Re.png){#fig-fig3c5 fig-alt="Three-dimensional point clouds around the nucleus, with a quarter cut away, showing the real part of several hydrogen orbitals, with dark red positive and blue negative regions separated by nodal surfaces." width="90%"}
 
-![Imaginary parts of the same hydrogen orbitals as in @fig-fig3c5 (red: positive, blue: negative, white: nodes).](img/H_Im.png){#fig-fig4c5 fig-alt="Three-dimensional point clouds around the nucleus, with a quarter cut away, showing the imaginary part of several hydrogen orbitals, with red positive and blue negative regions separated by nodal surfaces. Orbitals with m equal to 0 have no imaginary part, so their boxes are empty." width="90%"}
+![Imaginary parts of the same hydrogen orbitals as in @fig-fig3c5 (dark red: positive, blue: negative, white: nodes; each row has its own scale).](img/H_Im.png){#fig-fig4c5 fig-alt="Three-dimensional point clouds around the nucleus, with a quarter cut away, showing the imaginary part of several hydrogen orbitals, with dark red positive and blue negative regions separated by nodal surfaces. Orbitals with m equal to 0 have no imaginary part, so their boxes are empty." width="90%"}
 
 ### Real Orbitals
 
@@ -220,7 +220,7 @@ Plots of $\psi$ such as @fig-fig3c5 and @fig-fig4c5 carry **no direct physical r
 
 Physical meaning belongs strictly to the probability density $|\psi_{n\ell m_\ell}|^2$, which predicts the likelihood of locating the electron at each point upon measurement. Probability density is commonly rendered in three ways: as *isosurfaces* enclosing a chosen fraction (such as $80\%$) of total probability (@fig-fig5c5), as *volumetric clouds* whose opacity scales with $|\psi|^2$ (@fig-fig6c5), or as *dot-density plots* (@fig-fig7c5), where each dot represents one possible position measurement—perhaps the most faithful depiction of all, since repeated position measurements on identically prepared atoms would build up that exact distribution.
 
-![Surfaces that enclose 80% of the probability $|\psi|^2$ for a few hydrogen orbitals. Following the usual convention, the surfaces are colored by the sign of the wave function (red: positive, blue: negative), even though the probability itself is never negative.](img/H_dens1.png){#fig-fig5c5 fig-alt="Three-dimensional surfaces enclosing 80 percent of the electron probability for several hydrogen orbitals: a sphere for s orbitals, two lobes for p orbitals, and four lobes or a lobe pair with a ring for d orbitals, colored by the sign of the wave function." width="90%"}
+![Surfaces that enclose 80% of the probability $|\psi|^2$ for a few hydrogen orbitals. Following the usual convention, the surfaces are colored by the sign of the wave function (dark red: positive, blue: negative), even though the probability itself is never negative.](img/H_dens1.png){#fig-fig5c5 fig-alt="Three-dimensional surfaces enclosing 80 percent of the electron probability for several hydrogen orbitals: a sphere for s orbitals, two lobes for p orbitals, and four lobes or a lobe pair with a ring for d orbitals, colored by the sign of the wave function." width="90%"}
 
 ![Volumetric plots of $|\psi|^2$ for a few hydrogen orbitals: the denser the color, the more likely the electron is to be found there. Colors give the sign of the wave function, as in @fig-fig5c5.](img/H_dens2.png){#fig-fig6c5 fig-alt="Volumetric cloud plots of several hydrogen orbitals, with denser color where the electron is more likely to be found, colored by the sign of the wave function." width="90%"}
 

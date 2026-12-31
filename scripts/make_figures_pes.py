@@ -7,16 +7,10 @@ along the eigenvector of the Hessian with negative curvature.
 Usage (from the project root):  python3 scripts/make_figures_pes.py img
 """
 import sys
-import numpy as np
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 from scipy.optimize import minimize
+from drawing import *
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "img"
-plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 16,
-                     "axes.labelsize": 18, "legend.fontsize": 14, "figure.dpi": 100})
-PURPLE = "purple"
+out = sys.argv[1] if len(sys.argv) > 1 else "img"
 
 A = [-200, -100, -170, 15]; aa = [-1, -1, -6.5, 0.7]; bb = [0, 0, 11, 0.6]
 cc = [-10, -10, -6.5, 0.7]; x0 = [1, 0, -0.5, -1]; y0 = [0, 0.5, 1.5, 1]
@@ -75,51 +69,30 @@ s = np.concatenate([[0], np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1)
 s = s / s[-1]
 Epath = np.array([V(p) for p in path])
 
-# ---------------------------------------------------------------- figure
-fig = plt.figure(figsize=(17, 7))
-ax = fig.add_axes([0.05, 0.11, 0.42, 0.83])
-X, Y = np.meshgrid(np.linspace(-1.5, 1.2, 400), np.linspace(-0.4, 2.0, 400))
-Z = V((X, Y))
-cs = ax.contourf(X, Y, np.minimum(Z, 100), levels=40, cmap="viridis")
-ax.contour(X, Y, np.minimum(Z, 100), levels=40, colors="k", linewidths=0.3)
-ax.plot(path[:, 0], path[:, 1], color="white", lw=3, ls="--")
-labels = ["A", "B", "C"]
-for m, lab in zip(mins, labels):
-    ax.plot(*m, "o", color="white", mec="k", ms=12, zorder=5)
-offs = {"A": (0.07, 0.05), "B": (0.06, 0.06), "C": (0.05, 0.07)}
-for m, lab in zip(mins, labels):
-    ax.text(m[0] + offs[lab][0], m[1] + offs[lab][1], lab, color="white", fontsize=17, weight="bold")
-for ts, lab, off in zip(saddles, ["TS$_1$", "TS$_2$"], [(-0.38, -0.02), (0.07, 0.03)]):
-    ax.plot(*ts, "X", color="red", mec="k", ms=15, zorder=5)
-    ax.text(ts[0] + off[0], ts[1] + off[1], lab, color="white", fontsize=16)
-ax.set_xlabel(r"Nuclear coordinate $q_1$")
-ax.set_ylabel(r"Nuclear coordinate $q_2$")
-ax.set_title("(a) potential energy surface", fontsize=18)
-cb = fig.colorbar(cs, ax=ax, fraction=0.045, pad=0.02)
-cb.set_label("Energy (arbitrary units)")
-
-ax2 = fig.add_axes([0.66, 0.11, 0.32, 0.83])
-ax2.plot(s, Epath, color="k", lw=2.5)
-idx_min = [np.argmin(np.linalg.norm(path - m, axis=1)) for m in mins]
-idx_ts = [np.argmin(np.linalg.norm(path - t, axis=1)) for t in saddles]
-for i, lab in zip(idx_min, labels):
-    ax2.plot(s[i], Epath[i], "o", color="white", mec="k", ms=12, zorder=5)
-    ax2.text(s[i], Epath[i] - 9, lab, ha="center", va="top", fontsize=17, weight="bold")
-for i, lab in zip(idx_ts, ["TS$_1$", "TS$_2$"]):
-    ax2.plot(s[i], Epath[i], "X", color="red", mec="k", ms=15, zorder=5)
-    ax2.text(s[i], Epath[i] + 7, lab, ha="center", va="bottom", fontsize=16)
-# activation energy for A -> B
-iA, iT = idx_min[0], idx_ts[0]
-xa = s[iT] + 0.04
-ax2.annotate("", xy=(xa, Epath[iT]), xytext=(xa, Epath[iA]), arrowprops=dict(arrowstyle="<->", lw=1.6, color=PURPLE))
-ax2.hlines(Epath[iA], s[iA], xa, color=PURPLE, ls=":", lw=1.2)
-ax2.text(xa + 0.02, (Epath[iA] + Epath[iT]) / 2, r"$E_a$ (A$\rightarrow$B)", color=PURPLE, va="center", fontsize=15)
-ax2.set_xlabel("Reaction coordinate")
-ax2.set_ylabel("Energy (arbitrary units)")
-ax2.set_xticks([])
-ax2.set_title("(b) energy along the reaction coordinate", fontsize=18)
-ax2.set_ylim(Epath.min() - 25, Epath.max() + 25)
-ax2.grid(alpha=0.3)
-fig.savefig(f"{OUT}/PES_2D.png", dpi=100)
-plt.close(fig)
+# ---------- figure ----------
+labels, ts_labels = ["A", "B", "C"], [r"TS$_1$", r"TS$_2$"]
+MIN = {**mark(1, BLACK, open=True), "markersize": 5}                      # minima: open circles; transition states: filled diamonds
+TS = {**mark(3, WINE), "markersize": 4.6, "markeredgecolor": "white", "markeredgewidth": 0.6}
+fig, (ax, ax2) = new(1.0, 2.25, 1, 2, width_ratios=[1.25, 1]); fig.get_layout_engine().set(wspace=0.06)
+X, Y = np.meshgrid(np.linspace(-1.5, 1.2, 400), np.linspace(-0.4, 2.0, 400)); Z = np.minimum(V((X, Y)), 100)
+shades = LinearSegmentedColormap.from_list("coulomb6_energy", ["#0B4A63", CYAN, tint(CYAN, 0.35), "#FFFFFF"])
+cs = ax.contourf(X, Y, Z, levels=40, cmap=shades); ax.contour(X, Y, Z, levels=40, colors=INK, linewidths=0.2)
+ax.plot(path[:, 0], path[:, 1], color=BLACK, ls=LONG, lw=1.2)
+for m, lab, off in zip(mins, labels, [(7, 3), (6, 5), (1, 7)]):
+    ax.plot(*m, **MIN); ax.annotate(lab, m, xytext=off, textcoords="offset points", weight="bold")
+for ts, lab, off in zip(saddles, ts_labels, [(-21, -3), (6, 3)]):
+    ax.plot(*ts, **TS); ax.annotate(lab, ts, xytext=off, textcoords="offset points", color=WINE)
+ax.set(xlabel="$q_1$", ylabel="$q_2$", title="(a) potential energy surface")
+cb = fig.colorbar(cs, ax=ax, fraction=0.05, pad=0.02, ticks=[-150, -100, -50, 0, 50, 100]); cb.set_label("$E$ (arbitrary units)", fontsize=8.5); cb.ax.tick_params(labelsize=7.5)
+ax2.plot(s, Epath, **look(1))
+idx = lambda pts: [np.argmin(np.linalg.norm(path - p, axis=1)) for p in pts]
+for i, lab in zip(idx(mins), labels):
+    ax2.plot(s[i], Epath[i], clip_on=False, **MIN); ax2.annotate(lab, (s[i], Epath[i]), xytext=(0, -6), textcoords="offset points", ha="center", va="top", weight="bold")
+for i, lab in zip(idx(saddles), ts_labels):
+    ax2.plot(s[i], Epath[i], **TS); ax2.annotate(lab, (s[i], Epath[i]), xytext=(0, 5), textcoords="offset points", ha="center", va="bottom", color=WINE)
+iA, iT = idx(mins)[0], idx(saddles)[0]; xa = s[iT] + 0.05                 # activation energy for A -> B
+arr(ax2, (xa, Epath[iA]), (xa, Epath[iT]), SPECIAL, 0.9, 7, "<|-|>"); ax2.plot([s[iA], xa], [Epath[iA]] * 2, color=REF, ls=":", lw=0.7); ax2.plot([s[iT], xa], [Epath[iT]] * 2, color=REF, ls=":", lw=0.7)
+ax2.text(xa + 0.03, Epath[iA] * 0.72 + Epath[iT] * 0.28, r"$E_{\mathrm{a}}$", color=SPECIAL, va="center")
+ax2.set(xlabel="reaction coordinate", ylabel="$E$ (arbitrary units)", xticks=[], title="(b) energy along the path", ylim=(Epath.min() - 22, Epath.max() + 20))
+save(fig, f"{out}/PES_2D.png")
 print("minima energies", [round(V(m), 1) for m in mins], "TS energies", [round(V(t), 1) for t in saddles])

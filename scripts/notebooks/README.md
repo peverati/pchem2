@@ -1,5 +1,7 @@
 # Figure notebooks
 
+**Since December 2026, the figures of the book come from `scripts/make_figures_ch4.py` and `scripts/make_figures_ch5.py`** (Coulomb6 colors, drawn at the printed size). These notebooks draw the earlier versions and are kept for teaching and for trying things in Colab. They now save in `img_notebooks/`, so running them does not replace the book's figures. The earlier images themselves are in the git history of `img/`.
+
 These Jupyter notebooks draw the hydrogen-atom, spherical-harmonic, and model figures (Ch. 4–5). They were written in Google Colab. The copies here have their outputs stripped.
 
 To regenerate the figures, run each notebook from the top, with the book's folder as the working directory (in Colab, upload the notebook and download the `img/` folder at the end). The first cell defines `save_for_print`, which every figure cell calls before showing the figure. It:

@@ -1,175 +1,94 @@
-"""Figures for chapter 7 (spin).
-
-Usage (from the project root):  python3 scripts/make_figures_ch7.py img
-"""
+"""Figures for chapter 7: spin (Stern-Gerlach), vector model of spin, parity. Usage (from the project root): python3 scripts/make_figures_ch7.py img"""
 import sys
-import numpy as np
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-from matplotlib.patches import Polygon, Rectangle, FancyBboxPatch, Ellipse
+from matplotlib.patches import FancyBboxPatch, Polygon
+from drawing import *
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else "img"
-plt.rcParams.update({"font.family": "serif", "mathtext.fontset": "cm", "font.size": 16,
-                     "axes.labelsize": 20, "figure.dpi": 100})
-PURPLE = "purple"
-C = plt.rcParams["axes.prop_cycle"].by_key()["color"]
-UP, DN = C[3], C[0]
+out = sys.argv[1] if len(sys.argv) > 1 else "img"
+UP, DN = POS, NEG
+box = lambda x, y, w, h, **k: FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", **{"ec": INK, "lw": 0.8, **k})
 
-# ---------------------------------------------------------------- Stern-Gerlach apparatus
-fig = plt.figure(figsize=(15, 6))
-ax = fig.add_axes([0.0, 0.0, 0.62, 1.0])
-ax.set_xlim(0, 10); ax.set_ylim(-3, 3); ax.axis("off")
-# oven
-ax.add_patch(FancyBboxPatch((0.2, -0.7), 1.2, 1.4, boxstyle="round,pad=0.05", fc="#f4c27a", ec="k", lw=1.5))
-ax.text(0.8, -1.05, "oven\n(Ag atoms)", ha="center", va="top", fontsize=14)
-# collimator slits
+# ---------- Stern-Gerlach apparatus ----------
+fig, axs = plt.subplots(1, 3, figsize=(TEXTWIDTH, 1.75), width_ratios=[6.2, 1.05, 1.9])
+ax = canvas(axs[0], (0, 10), (-3.3, 2.9))
+ax.add_patch(box(0.15, -0.7, 1.3, 1.4, fc=tint(ORANGE, 0.35))); ax.text(0.85, -1.0, "oven\n(Ag)", ha="center", va="top", fontsize=8)
 for xs in (2.0, 2.6):
-    ax.add_patch(Rectangle((xs, 0.12), 0.08, 1.0, color="0.3"))
-    ax.add_patch(Rectangle((xs, -1.12), 0.08, 1.0, color="0.3"))
-# magnet: pointed north pole on top, flat south pole on bottom
-ax.add_patch(Polygon([[3.6, 2.4], [6.4, 2.4], [6.4, 1.3], [5.0, 0.55], [3.6, 1.3]], closed=True, fc="#d9534f", ec="k", lw=1.5))
-ax.add_patch(Rectangle((3.6, -2.4), 2.8, 1.5, fc="#5b8fd9", ec="k", lw=1.5))
-ax.text(5.0, 1.75, "N", ha="center", va="center", fontsize=22, color="w", weight="bold")
-ax.text(5.0, -1.65, "S", ha="center", va="center", fontsize=22, color="w", weight="bold")
-ax.text(5.0, -2.75, "inhomogeneous magnet", ha="center", fontsize=14)
-# beams
-ax.plot([1.4, 3.6], [0, 0], color="0.2", lw=3)
-xs = np.linspace(3.6, 8.6, 100)
-for sgn, col in ((1, UP), (-1, DN)):
-    ys = sgn * 0.06 * (xs - 3.6) ** 2
-    ax.plot(xs, ys, color=col, lw=3)
-# screen
-ax.add_patch(Rectangle((8.6, -2.2), 0.15, 4.4, fc="0.85", ec="k"))
-ax.text(8.67, -2.5, "screen", ha="center", fontsize=14)
-ax.annotate("", xy=(9.6, 1.2), xytext=(9.6, -1.2), arrowprops=dict(arrowstyle="->", lw=1.5))
-ax.text(9.7, 0, "$z$", fontsize=18, va="center")
-# insets: classical vs observed patterns
-for k, (title, pattern) in enumerate((("classical prediction", "smear"), ("observed", "spots"))):
-    axi = fig.add_axes([0.63 + k * 0.14, 0.15, 0.11, 0.7])
-    axi.set_facecolor("0.15")
-    zz = np.linspace(-1, 1, 400)
-    if pattern == "smear":
-        yy = np.linspace(-1, 1, 200)
-        Z = np.tile(np.exp(-(np.linspace(-1, 1, 60)[:, None] ** 2) / 0.05) * 0 + 1, (1, 1))
-        img = np.exp(-(np.linspace(-1, 1, 60)[None, :] ** 2) / 0.08) * (np.abs(np.linspace(-1, 1, 200))[:, None] < 0.75)
-        axi.imshow(img, extent=[-1, 1, -1, 1], cmap="gray", vmin=0, vmax=1, aspect="auto")
-    else:
-        img = np.zeros((200, 60))
-        Y, X = np.meshgrid(np.linspace(-1, 1, 200), np.linspace(-1, 1, 60), indexing="ij")
-        img = np.exp(-((Y - 0.6) ** 2 + X**2 * 0.5) / 0.012) + np.exp(-((Y + 0.6) ** 2 + X**2 * 0.5) / 0.012)
-        axi.imshow(img, extent=[-1, 1, -1, 1], cmap="gray", vmin=0, vmax=1, aspect="auto", origin="lower")
-        axi.text(1.15, 0.6, r"$m_s=+\frac{1}{2}$", color=UP, fontsize=15, va="center", transform=axi.transData)
-        axi.text(1.15, -0.6, r"$m_s=-\frac{1}{2}$", color=DN, fontsize=15, va="center", transform=axi.transData)
-    axi.set_xticks([]); axi.set_yticks([])
-    axi.set_title(title, fontsize=15)
-fig.savefig(f"{OUT}/SG_apparatus.png", dpi=100)
-plt.close(fig)
+    for y in (0.14, -1.14):
+        ax.add_patch(Rectangle((xs, y), 0.1, 1.0, color=INK, lw=0))
+ax.add_patch(Polygon([[3.6, 2.4], [6.4, 2.4], [6.4, 1.3], [5.0, 0.6], [3.6, 1.3]], fc=STEEL, ec=INK, lw=0.8)); ax.add_patch(Rectangle((3.6, -2.4), 2.8, 1.5, fc=STEEL, ec=INK, lw=0.8))
+ax.text(5.0, 1.75, "N", ha="center", va="center", weight="bold"); ax.text(5.0, -1.65, "S", ha="center", va="center", weight="bold")
+ax.text(5.0, -2.6, "inhomogeneous\nmagnet", ha="center", va="top", fontsize=8, linespacing=0.95)
+ax.plot([1.5, 3.6], [0, 0], color=INK, ls="-", lw=1.4); xs = np.linspace(3.6, 8.6, 100)
+ax.plot(xs, 0.06 * (xs - 3.6) ** 2, color=UP, ls="-", lw=1.4); ax.plot(xs, -0.06 * (xs - 3.6) ** 2, color=DN, ls=LONG, lw=1.4)
+ax.add_patch(Rectangle((8.6, -2.2), 0.18, 4.4, fc=REGION, ec=INK, lw=0.6)); ax.text(8.69, -2.6, "screen", ha="center", va="top", fontsize=8)
+arr(ax, (9.35, -1.0), (9.35, 1.0), lw=0.8, size=7); ax.text(9.5, 0, "$z$", va="center")
+Y, X = np.meshgrid(np.linspace(-1, 1, 400), np.linspace(-1, 1, 120), indexing="ij")
+smear = np.exp(-(X**2) / 0.08) * (np.abs(Y) < 0.75)
+spots = sum(np.exp(-((Y - s) ** 2 / 0.012 + X**2 / 0.08)) for s in (0.6, -0.6))
+for ax, img, title in ((axs[1], smear, "classical\nprediction"), (axs[2], spots, "observed")):
+    ax.imshow(img, extent=[-1, 1, -1, 1], cmap="gray", vmin=0, vmax=1, aspect="auto", origin="lower"); ax.set_title(title, fontsize=8); bare(ax)
+ax.set_xlim(-1, 2.6)
+ax.text(1.12, 0.6, r"$m_s=+\frac{1}{2}$", color=UP, va="center"); ax.text(1.12, -0.6, r"$m_s=-\frac{1}{2}$", color=DN, va="center"); ax.set_title("observed", fontsize=8, x=0.28)
+save(fig, f"{out}/SG_apparatus.png")
 
-# ---------------------------------------------------------------- sequential Stern-Gerlach experiments
-def sg_box(ax, x, y, label):
-    ax.add_patch(FancyBboxPatch((x, y - 0.5), 1.4, 1.0, boxstyle="round,pad=0.05", fc="#eeeeee", ec="k", lw=1.8))
-    ax.text(x + 0.7, y, label, ha="center", va="center", fontsize=19)
-def beam(ax, x1, y1, x2, y2, col, txt=None, tpos=None):
-    ax.annotate("", xy=(x2, y2), xytext=(x1, y1), arrowprops=dict(arrowstyle="-|>", lw=2.5, color=col))
+
+# ---------- sequential Stern-Gerlach experiments ----------
+def sg(ax, x, y, label):
+    ax.add_patch(box(x, y - 0.45, 1.3, 0.9, fc="#EEEEEE")); ax.text(x + 0.65, y, label, ha="center", va="center")
+
+
+def beam(ax, a, b, col, txt=None, pos=None):
+    arr(ax, a, b, col, 1.3, 8)
     if txt:
-        ax.text(*(tpos or ((x1 + x2) / 2, (y1 + y2) / 2 + 0.15)), txt, ha="center", va="bottom", fontsize=15, color=col)
+        ax.text(*(pos or ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 0.12)), txt, ha="center", va="bottom", fontsize=8.5, color=col)
+
+
 def blocked(ax, x, y, col, txt):
-    ax.annotate("", xy=(x + 0.8, y), xytext=(x, y), arrowprops=dict(arrowstyle="-[", lw=2.0, color=col))
-    ax.text(x + 1.0, y, txt, fontsize=14, color=col, va="center")
+    ax.plot([x, x + 0.6], [y, y], color=col, ls="-", lw=1.3); ax.plot([x + 0.65] * 2, [y - 0.22, y + 0.22], color=col, ls="-", lw=2.2)
+    ax.text(x + 0.85, y, txt, fontsize=8, color=col, va="center")
 
-fig, axs = plt.subplots(3, 1, figsize=(13, 10))
-for ax in axs:
-    ax.set_xlim(-0.3, 13); ax.set_ylim(-1.3, 1.3); ax.axis("off")
-# (a) single measurement
+
+fig, axs = new(1.0, 3.3, 3, 1)
+for ax, lab in zip(axs, "abc"):
+    canvas(ax, (-0.3, 13.6), (-1.2, 1.45)); ax.text(-0.3, 1.4, f"({lab})", weight="bold", fontsize=10, va="top")
+    beam(ax, (0, 0), (1.4, 0), INK, "$N$"); sg(ax, 1.5, 0, r"SG$_z$")
 ax = axs[0]
-ax.text(-0.3, 1.15, "(a)", fontsize=18, weight="bold")
-beam(ax, 0.0, 0, 1.4, 0, "0.3", "$N$")
-sg_box(ax, 1.5, 0, "SG$_z$")
-beam(ax, 3.0, 0.2, 4.6, 0.8, UP, r"$N/2$  $\uparrow_z$", (4.2, 0.85))
-beam(ax, 3.0, -0.2, 4.6, -0.8, DN, r"$N/2$  $\downarrow_z$", (4.2, -1.3))
-# (b) z then z
-ax = axs[1]
-ax.text(-0.3, 1.15, "(b)", fontsize=18, weight="bold")
-beam(ax, 0.0, 0, 1.4, 0, "0.3", "$N$")
-sg_box(ax, 1.5, 0, "SG$_z$")
-beam(ax, 3.0, 0.2, 5.1, 0.2, UP, r"$\uparrow_z$  $N/2$")
-blocked(ax, 3.0, -0.4, DN, r"$\downarrow_z$ blocked")
-sg_box(ax, 5.2, 0.2, "SG$_z$")
-beam(ax, 6.7, 0.4, 8.6, 0.9, UP, r"$N/2$  $\uparrow_z$", (8.2, 0.95))
-ax.text(10.0, 0.0, "no change:\nthe state was\nalready $\\uparrow_z$", fontsize=15, va="center")
-# (c) z then x then z
-ax = axs[2]
-ax.text(-0.3, 1.15, "(c)", fontsize=18, weight="bold")
-beam(ax, 0.0, 0, 1.4, 0, "0.3", "$N$")
-sg_box(ax, 1.5, 0, "SG$_z$")
-beam(ax, 3.0, 0.2, 5.1, 0.2, UP, r"$\uparrow_z$  $N/2$")
-blocked(ax, 3.0, -0.4, DN, r"$\downarrow_z$ blocked")
-sg_box(ax, 5.2, 0.2, "SG$_x$")
-beam(ax, 6.7, 0.4, 8.8, 0.4, C[2], r"$\rightarrow_x$  $N/4$")
-blocked(ax, 6.7, -0.2, C[1], r"$\leftarrow_x$ blocked")
-sg_box(ax, 8.9, 0.4, "SG$_z$")
-beam(ax, 10.4, 0.6, 12.2, 1.1, UP, r"$N/8$ $\uparrow_z$", (11.9, 1.1))
-beam(ax, 10.4, 0.2, 12.2, -0.3, DN, r"$N/8$ $\downarrow_z$", (11.9, -0.85))
-fig.tight_layout()
-fig.savefig(f"{OUT}/SG_sequential.png", dpi=100)
-plt.close(fig)
+beam(ax, (2.95, 0.2), (4.6, 0.75), UP); ax.text(4.75, 0.75, r"$N/2$  $\uparrow_z$", color=UP, va="center"); beam(ax, (2.95, -0.2), (4.6, -0.75), DN); ax.text(4.75, -0.75, r"$N/2$  $\downarrow_z$", color=DN, va="center")
+for ax, lab in ((axs[1], r"SG$_z$"), (axs[2], r"SG$_x$")):
+    beam(ax, (2.95, 0.2), (5.1, 0.2), UP, r"$N/2$  $\uparrow_z$"); blocked(ax, 2.95, -0.45, DN, r"$\downarrow_z$ blocked"); sg(ax, 5.55, 0.2, lab)
+ax = axs[1]; beam(ax, (7.0, 0.35), (8.6, 0.85), UP); ax.text(8.75, 0.85, r"$N/2$  $\uparrow_z$", color=UP, va="center"); ax.text(8.75, -0.1, "no change: the state\nwas already $\\uparrow_z$", fontsize=8.5, va="center")
+ax = axs[2]; beam(ax, (7.0, 0.4), (9.1, 0.4), GREEN, r"$N/4$  $\rightarrow_x$"); blocked(ax, 7.0, -0.3, ORANGE, r"$\leftarrow_x$ blocked"); sg(ax, 9.6, 0.4, r"SG$_z$")
+beam(ax, (11.05, 0.6), (12.1, 1.0), UP); ax.text(12.2, 1.0, r"$N/8$  $\uparrow_z$", color=UP, va="center"); beam(ax, (11.05, 0.2), (12.1, -0.2), DN); ax.text(12.2, -0.2, r"$N/8$  $\downarrow_z$", color=DN, va="center")
+save(fig, f"{out}/SG_sequential.png")
 
-# ---------------------------------------------------------------- spin vector cones
-fig = plt.figure(figsize=(10, 9))
-ax = fig.add_subplot(projection="3d")
-S = np.sqrt(3) / 2
-for mz, col, lab in ((0.5, UP, r"$\alpha$: $m_s=+\frac{1}{2}$"), (-0.5, DN, r"$\beta$: $m_s=-\frac{1}{2}$")):
-    rho = np.sqrt(S**2 - mz**2)
-    phi = np.linspace(0, 2 * np.pi, 80)
-    t = np.linspace(0, 1, 20)
-    P, T = np.meshgrid(phi, t)
-    ax.plot_surface(T * rho * np.cos(P), T * rho * np.sin(P), T * mz, color=col, alpha=0.18, lw=0)
-    ax.plot(rho * np.cos(phi), rho * np.sin(phi), mz * np.ones_like(phi), color=col, lw=1.5)
-    for ph0 in (0.6, 2.4, 4.3):
-        ax.quiver(0, 0, 0, rho * np.cos(ph0), rho * np.sin(ph0), mz, color=col, lw=2.2, arrow_length_ratio=0.08,
-                  alpha=1 if ph0 == 0.6 else 0.35)
-    ax.plot([0, 0], [0, 0], [0, mz], color=col, lw=4)
-    ax.text2D(0.08, 0.66 if mz > 0 else 0.37, f"$S_z=+\\hbar/2$" if mz > 0 else f"$S_z=-\\hbar/2$", color=col, fontsize=19, transform=ax.transAxes)
-    ax.text(rho * 0.9, rho * 0.9, mz * 1.05, lab, color=col, fontsize=17)
-ax.plot([0, 0], [0, 0], [-1.05, 1.05], color="k", lw=1)
-ax.text(0, 0, 1.12, "$z$", fontsize=20)
-ax.text(0.95, 0, 0, "$x$", fontsize=18)
-ax.text(0, 0.95, 0, "$y$", fontsize=18)
-ax.plot([-0.9, 0.9], [0, 0], [0, 0], color="0.6", lw=0.8)
-ax.plot([0, 0], [-0.9, 0.9], [0, 0], color="0.6", lw=0.8)
-ax.text2D(0.04, 0.9, r"length of each vector: $|\mathbf{S}|=\frac{\sqrt{3}}{2}\hbar$", transform=ax.transAxes, fontsize=18)
-ax.set_xlim(-0.9, 0.9); ax.set_ylim(-0.9, 0.9); ax.set_zlim(-1, 1)
-ax.set_box_aspect((1, 1, 1.1))
-ax.view_init(elev=14, azim=-60)
-ax.set_axis_off()
-fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
-fig.savefig(f"{OUT}/Spin_cones.png", dpi=100)
-plt.close(fig)
+# ---------- spin vector cones ----------
+fig = plt.figure(figsize=(0.6 * TEXTWIDTH, 2.5)); fig.set_layout_engine("none"); ax = fig.add_axes([-0.12, -0.2, 1.3, 1.3], projection="3d", computed_zorder=False)
+S, phi = np.sqrt(3) / 2, np.linspace(0, 2 * np.pi, 80)
+for a in ([-0.9, 0.9], [0, 0]), ([0, 0], [-0.9, 0.9]):
+    ax.plot(*a, [0, 0], color=REF, ls=":", lw=0.7)
+ax.text(0.98, 0, 0, "$x$"); ax.text(0, 0.98, 0, "$y$")
+for mz, col, ls in ((0.5, UP, "-"), (-0.5, DN, LONG)):
+    rho = np.sqrt(S**2 - mz**2); P, T = np.meshgrid(phi, np.linspace(0, 1, 20))
+    ax.plot_surface(T * rho * np.cos(P), T * rho * np.sin(P), T * mz, color=col, alpha=0.15, lw=0)
+    ax.plot(rho * np.cos(phi), rho * np.sin(phi), mz + 0 * phi, color=col, ls=ls, lw=1)
+    for p0 in (0.6, 2.4, 4.3):
+        ax.quiver(0, 0, 0, rho * np.cos(p0), rho * np.sin(p0), mz, color=col, lw=1.4 if p0 == 0.6 else 1.0, arrow_length_ratio=0.1, alpha=1 if p0 == 0.6 else 0.35, linestyle="-")
+    ax.plot([0, 0], [0, 0], [0, mz], color=col, ls="-", lw=2)
+    y = 0.80 if mz > 0 else 0.13
+    fig.text(0.02, y, r"$S_z=+\hbar/2$" if mz > 0 else r"$S_z=-\hbar/2$", color=col, va="center"); fig.text(0.98, y, r"$\alpha$: $m_s=+\frac{1}{2}$" if mz > 0 else r"$\beta$: $m_s=-\frac{1}{2}$", color=col, va="center", ha="right")
+ax.plot([0, 0], [0, 0], [-0.95, 0.95], color=BLACK, ls="-", lw=0.7); ax.text(0, 0, 1.0, "$z$", ha="center")
+fig.text(0.02, 0.95, r"length of each vector: $|\mathbf{S}|=\frac{\sqrt{3}}{2}\hbar$", va="center")
+ax.set(xlim=(-0.9, 0.9), ylim=(-0.9, 0.9), zlim=(-1, 1)); ax.set_box_aspect((1, 1, 1.1)); ax.view_init(elev=14, azim=-60); ax.set_axis_off()
+save(fig, f"{out}/Spin_cones.png")
 
-# ---------------------------------------------------------------- parity of particle-in-a-box states
-a = 1.0
-x = np.linspace(-a / 2, a / 2, 500)
-fig, ax = plt.subplots(figsize=(9, 8.5))
+# ---------- parity of particle-in-a-box states ----------
+x = np.linspace(-0.5, 0.5, 500)
+fig, ax = new(0.65, 2.9)
 for n in range(1, 5):
-    E = n**2
-    psi = np.sqrt(2 / a) * (np.cos(n * np.pi * x / a) if n % 2 else np.sin(n * np.pi * x / a))
-    ax.plot(x, E + 0.9 * psi, color=C[0], lw=2.5)
-    ax.hlines(E, -a / 2, a / 2, color="0.6", lw=0.8, ls=":")
-    lab = "even, $\\Pi=+1$" if n % 2 else "odd, $\\Pi=-1$"
-    ax.text(a / 2 + 0.04, E, f"$n={n}$: {lab}", va="center", fontsize=16, color=C[3] if n % 2 else C[0])
-ax.axvline(0, color=PURPLE, ls="--", lw=1.5)
-ax.text(0.01, 18.3, r"$x\rightarrow -x$", color=PURPLE, fontsize=16)
-ax.vlines([-a / 2, a / 2], 0, 18, color="k", lw=3)
-ax.set_xticks([-a / 2, 0, a / 2])
-ax.set_xticklabels(["$-a/2$", "$0$", "$+a/2$"])
-ax.set_yticks([])
-ax.set_ylabel("Energy")
-ax.set_xlim(-0.6, 1.15)
-ax.set_ylim(0, 19)
-for sp in ("top", "right"):
-    ax.spines[sp].set_visible(False)
-fig.tight_layout()
-fig.savefig(f"{OUT}/PIB_parity.png", dpi=100)
-plt.close(fig)
-print("done")
+    psi = np.sqrt(2) * (np.cos(n * np.pi * x) if n % 2 else np.sin(n * np.pi * x)); even = n % 2
+    ax.plot([-0.5, 0.5], [n**2] * 2, color=REF, ls=":", lw=0.7); ax.plot(x, n**2 + 0.9 * psi, **look(1))
+    ax.text(0.54, n**2, f"$n={n}$: " + (r"even, $\Pi=+1$" if even else r"odd, $\Pi=-1$"), va="center", color=UP if even else DN)
+ax.plot([0, 0], [0, 17.8], **look(6)); ax.text(0, 18.0, r"$x\rightarrow -x$", color=SPECIAL, ha="center", va="bottom")
+for s in (-0.5, 0.5):
+    ax.plot([s, s], [0, 18], color=BLACK, ls="-", lw=1.6)
+ax.set(xticks=[-0.5, 0, 0.5], xticklabels=["$-a/2$", "0", "$+a/2$"], yticks=[], ylabel="$E$", xlabel="$x$", xlim=(-0.55, 0.52), ylim=(0, 19.3)); ax.spines["bottom"].set_bounds(-0.5, 0.5); ax.spines["left"].set_visible(False)
+save(fig, f"{out}/PIB_parity.png")

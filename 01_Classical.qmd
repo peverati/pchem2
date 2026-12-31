@@ -191,7 +191,7 @@ $$
 v = \lambda\nu.
 $$ {#eq-wave1}
 
-![A traveling wave at $t=0$ (solid line) and a short time later (dashed line), showing its wavelength and amplitude. The pattern moves to the right with speed $v$.](img/Wave_traveling.png){#fig-Fig1c1 fig-alt="A sine wave at time zero and the same wave shifted slightly to the right a moment later, with arrows marking the wavelength between two crests, the amplitude from the axis to a crest, and the direction of travel." width="90%"}
+![A traveling wave at $t=0$ (solid line) and a short time later (dashed line), showing its wavelength and amplitude. The pattern moves to the right with speed $v$.](img/Wave_traveling.png){#fig-Fig1c1 fig-alt="A sine wave at time zero and the same wave shifted slightly to the right a moment later, with arrows marking the wavelength between two crests, the amplitude from the axis to a crest, and the direction of travel." width="75%"}
 
 For a sinusoidal wave traveling in the $+x$ direction, the displacement $y$ at position $x$ and time $t$ is:
 
@@ -264,7 +264,7 @@ $$ {#eq-standing4}
 
 The first four standing waves are plotted in @fig-Fig3c1.
 
-![The first four standing waves on a string of length $L$ fixed at both ends (black squares). The solid and dashed lines show the string at its two extreme positions, and the light lines show intermediate positions. The nodes are shown as purple dots.](img/Wave_standing.png){#fig-Fig3c1 fig-alt="The first four standing waves on a string fixed at both ends, stacked vertically. They have one, two, three, and four half-wavelengths between the ends, and zero, one, two, and three nodes, marked as dots." width="70%"}
+![The first four standing waves on a string of length $L$ fixed at both ends (black squares). The solid and dashed lines show the string at its two extreme positions, and the light lines show intermediate positions. The nodes are shown as indigo dots.](img/Wave_standing.png){#fig-Fig3c1 fig-alt="The first four standing waves on a string fixed at both ends, stacked vertically. They have one, two, three, and four half-wavelengths between the ends, and zero, one, two, and three nodes, marked as dots." width="60%"}
 
 Notice how **quantization** arises here: nothing in the wave equation (@eq-waveeq) restricts $k$ or $\lambda$, yet confining the wave between two boundaries permits only integer-indexed wavelengths and frequencies—the *fundamental* ($n = 1$) and its *overtones* ($n = 2, 3, \ldots$) that give a guitar string its musical pitches. Each standing wave of index $n$ also has $n - 1$ interior stationary points called **nodes** where $\psi_n(x) = 0$, so higher frequencies exhibit more nodes. In @sec-Models, solving the Schrödinger equation for an electron trapped in a one-dimensional box will yield the exact same sine functions (@eq-standing4) and wavelength condition: quantized atomic and molecular energy levels arise for the very same mathematical reason as the discrete harmonics of a vibrating string.
 
