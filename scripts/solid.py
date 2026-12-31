@@ -3,7 +3,7 @@ correctly (used with drawing.py). The isosurfaces need scikit-image."""
 from drawing import *
 
 ELEV, AZIM = 22, -58                                                       # default point of view
-PROBABILITY = LinearSegmentedColormap.from_list("coulomb6_probability", ["#FFFFFF", tint(CYAN, 0.45), CYAN, "#0A4A63"])
+PROBABILITY = WARM_MAP
 
 
 def panel(fig, x, y, w, h, lim, elev=ELEV, azim=AZIM, zoom=1.5):

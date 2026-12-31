@@ -7,6 +7,7 @@ along the eigenvector of the Hessian with negative curvature.
 Usage (from the project root):  python3 scripts/make_figures_pes.py img
 """
 import sys
+from matplotlib.patheffects import withStroke
 from scipy.optimize import minimize
 from drawing import *
 
@@ -75,13 +76,13 @@ MIN = {**mark(1, BLACK, open=True), "markersize": 5}                      # mini
 TS = {**mark(3, WINE), "markersize": 4.6, "markeredgecolor": "white", "markeredgewidth": 0.6}
 fig, (ax, ax2) = new(1.0, 2.25, 1, 2, width_ratios=[1.25, 1]); fig.get_layout_engine().set(wspace=0.06)
 X, Y = np.meshgrid(np.linspace(-1.5, 1.2, 400), np.linspace(-0.4, 2.0, 400)); Z = np.minimum(V((X, Y)), 100)
-shades = LinearSegmentedColormap.from_list("coulomb6_energy", ["#0B4A63", CYAN, tint(CYAN, 0.35), "#FFFFFF"])
-cs = ax.contourf(X, Y, Z, levels=40, cmap=shades); ax.contour(X, Y, Z, levels=40, colors=INK, linewidths=0.2)
-ax.plot(path[:, 0], path[:, 1], color=BLACK, ls=LONG, lw=1.2)
+halo = [withStroke(linewidth=2.0, foreground="white")]                    # letters on the map: white outline
+cs = ax.contourf(X, Y, Z, levels=40, cmap=COLD_MAP); ax.contour(X, Y, Z, levels=40, colors=INK, linewidths=0.2)
+ax.plot(path[:, 0], path[:, 1], color="white", ls=LONG, lw=1.2)
 for m, lab, off in zip(mins, labels, [(7, 3), (6, 5), (1, 7)]):
-    ax.plot(*m, **MIN); ax.annotate(lab, m, xytext=off, textcoords="offset points", weight="bold")
-for ts, lab, off in zip(saddles, ts_labels, [(-21, -3), (6, 3)]):
-    ax.plot(*ts, **TS); ax.annotate(lab, ts, xytext=off, textcoords="offset points", color=WINE)
+    ax.plot(*m, **MIN); ax.annotate(lab, m, xytext=off, textcoords="offset points", weight="bold", path_effects=halo)
+for ts, lab, off in zip(saddles, ts_labels, [(-21, -3), (7, 6)]):
+    ax.plot(*ts, **TS); ax.annotate(lab, ts, xytext=off, textcoords="offset points", color=WINE, path_effects=halo)
 ax.set(xlabel="$q_1$", ylabel="$q_2$", title="(a) potential energy surface")
 cb = fig.colorbar(cs, ax=ax, fraction=0.05, pad=0.02, ticks=[-150, -100, -50, 0, 50, 100]); cb.set_label("$E$ (arbitrary units)", fontsize=8.5); cb.ax.tick_params(labelsize=7.5)
 ax2.plot(s, Epath, **look(1))
